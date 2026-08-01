@@ -1,0 +1,160 @@
+[
+  {
+    "id": 1,
+    "artist": "Miles Davis",
+    "album": "Kind of Blue",
+    "price": 62000,
+    "condition": "Usado",
+    "genre": "Jazz",
+    "year": 1959,
+    "description": "Uno de los discos de jazz más influyentes de la historia. Edición reeditada, funda con leve desgaste en los bordes, vinilo en muy buen estado.",
+    "images": [
+      "https://picsum.photos/seed/kind-of-blue-1/800/800",
+      "https://picsum.photos/seed/kind-of-blue-2/800/800"
+    ],
+    "featured": true,
+    "createdAt": "2026-07-20"
+  },
+  {
+    "id": 2,
+    "artist": "Fleetwood Mac",
+    "album": "Rumours",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1977,
+    "description": "Reedición 180gr. Uno de los álbumes más vendidos de todos los tiempos, con clásicos como 'Dreams' y 'Go Your Own Way'.",
+    "images": [
+      "https://picsum.photos/seed/rumours-1/800/800",
+      "https://picsum.photos/seed/rumours-2/800/800",
+      "https://picsum.photos/seed/rumours-3/800/800"
+    ],
+    "featured": true,
+    "createdAt": "2026-07-25"
+  },
+  {
+    "id": 3,
+    "artist": "Astor Piazzolla",
+    "album": "Adiós Nonino",
+    "price": 54000,
+    "condition": "Usado",
+    "genre": "Tango",
+    "year": 1969,
+    "description": "Edición argentina de época. Uno de los tangos más emblemáticos del bandoneón de Piazzolla. Vinilo con muy buen sonido.",
+    "images": [
+      "https://picsum.photos/seed/adios-nonino-1/800/800",
+      "https://picsum.photos/seed/adios-nonino-2/800/800"
+    ],
+    "featured": true,
+    "createdAt": "2026-06-10"
+  },
+  {
+    "id": 4,
+    "artist": "Nina Simone",
+    "album": "I Put a Spell on You",
+    "price": 48000,
+    "condition": "Usado",
+    "genre": "Soul",
+    "year": 1965,
+    "description": "Funda original con leve marca de uso. Contiene el clásico que le da título al álbum.",
+    "images": [
+      "https://picsum.photos/seed/spell-on-you-1/800/800"
+    ],
+    "featured": false,
+    "createdAt": "2026-05-02"
+  },
+  {
+    "id": 5,
+    "artist": "Daft Punk",
+    "album": "Discovery",
+    "price": 85000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2001,
+    "description": "Reedición sellada de fábrica. Incluye 'One More Time' y 'Harder, Better, Faster, Stronger'.",
+    "images": [
+      "https://picsum.photos/seed/discovery-1/800/800",
+      "https://picsum.photos/seed/discovery-2/800/800"
+    ],
+    "featured": false,
+    "createdAt": "2026-07-28"
+  },
+  {
+    "id": 6,
+    "artist": "Nick Drake",
+    "album": "Pink Moon",
+    "price": 59000,
+    "condition": "Nuevo",
+    "genre": "Folk",
+    "year": 1972,
+    "description": "Reedición reciente. Disco íntimo y minimalista, imprescindible del folk británico.",
+    "images": [
+      "https://picsum.photos/seed/pink-moon-1/800/800",
+      "https://picsum.photos/seed/pink-moon-2/800/800"
+    ],
+    "featured": false,
+    "createdAt": "2026-07-15"
+  },
+  {
+    "id": 7,
+    "artist": "A Tribe Called Quest",
+    "album": "The Low End Theory",
+    "price": 67000,
+    "condition": "Usado",
+    "genre": "Hip-Hop",
+    "year": 1991,
+    "description": "Pieza clave del hip-hop de los 90. Vinilo en buen estado general, algunas marcas de reproducción sin afectar el sonido.",
+    "images": [
+      "https://picsum.photos/seed/low-end-theory-1/800/800"
+    ],
+    "featured": false,
+    "createdAt": "2026-04-18"
+  },
+  {
+    "id": 8,
+    "artist": "Bob Marley & The Wailers",
+    "album": "Legend",
+    "price": 71000,
+    "condition": "Nuevo",
+    "genre": "Reggae",
+    "year": 1984,
+    "description": "Recopilatorio esencial de Bob Marley. Edición nueva, doble vinilo con los grandes éxitos.",
+    "images": [
+      "https://picsum.photos/seed/legend-1/800/800",
+      "https://picsum.photos/seed/legend-2/800/800"
+    ],
+    "featured": true,
+    "createdAt": "2026-07-29"
+  },
+  {
+    "id": 9,
+    "artist": "Ludwig van Beethoven / Karajan",
+    "album": "Symphony No. 9",
+    "price": 52000,
+    "condition": "Usado",
+    "genre": "Clásica",
+    "year": 1963,
+    "description": "Grabación histórica de Herbert von Karajan con la Filarmónica de Berlín. Funda con desgaste, vinilo cuidado.",
+    "images": [
+      "https://picsum.photos/seed/symphony-9-1/800/800"
+    ],
+    "featured": false,
+    "createdAt": "2026-03-11"
+  },
+  {
+    "id": 10,
+    "artist": "Charly García",
+    "album": "Clics Modernos",
+    "price": 64000,
+    "condition": "Usado",
+    "genre": "Rock Nacional",
+    "year": 1983,
+    "description": "Uno de los discos más importantes del rock argentino. Edición original, funda con desgaste leve.",
+    "images": [
+      "https://picsum.photos/seed/clics-modernos-1/800/800",
+      "https://picsum.photos/seed/clics-modernos-2/800/800"
+    ],
+    "featured": false,
+    "createdAt": "2026-07-30"
+  }
+]
