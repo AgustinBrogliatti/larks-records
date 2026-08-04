@@ -23,10 +23,11 @@ onMounted(() => {
       <section class="mb-16">
         <h2 class="mb-6 text-xl font-semibold">Discos destacados</h2>
         <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
-          <article
+          <RouterLink
             v-for="record in recordsStore.featuredRecords"
             :key="record.id"
-            class="group"
+            :to="{ name: 'record-detail', params: { id: record.id } }"
+            class="group block"
           >
             <img
               :src="record.images[0]"
@@ -37,17 +38,18 @@ onMounted(() => {
             <p class="text-sm font-medium">{{ record.artist }}</p>
             <p class="text-sm text-neutral-600">{{ record.album }}</p>
             <p class="mt-1 text-sm">$ {{ record.price.toLocaleString('es-AR') }}</p>
-          </article>
+          </RouterLink>
         </div>
       </section>
 
       <section>
         <h2 class="mb-6 text-xl font-semibold">Últimos ingresos</h2>
         <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
-          <article
+          <RouterLink
             v-for="record in recordsStore.latestRecords(8)"
             :key="record.id"
-            class="group"
+            :to="{ name: 'record-detail', params: { id: record.id } }"
+            class="group block"
           >
             <img
               :src="record.images[0]"
@@ -58,7 +60,7 @@ onMounted(() => {
             <p class="text-sm font-medium">{{ record.artist }}</p>
             <p class="text-sm text-neutral-600">{{ record.album }}</p>
             <p class="mt-1 text-sm">$ {{ record.price.toLocaleString('es-AR') }}</p>
-          </article>
+          </RouterLink>
         </div>
       </section>
     </template>

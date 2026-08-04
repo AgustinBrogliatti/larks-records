@@ -7,6 +7,14 @@ interface RecordsState {
   loading: boolean
   error: string | null
   hasLoaded: boolean
+  searchQuery: string
+}
+
+function normalize(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
 }
 
 export const useRecordsStore = defineStore('records', {
@@ -15,6 +23,7 @@ export const useRecordsStore = defineStore('records', {
     loading: false,
     error: null,
     hasLoaded: false,
+    searchQuery: '',
   }),
 
   getters: {
@@ -25,6 +34,13 @@ export const useRecordsStore = defineStore('records', {
         [...state.records]
           .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
           .slice(0, limit),
+    filteredRecords: (state): VinylRecord[] => {
+      const query = normalize(state.searchQuery.trim())
+      if (!query) return state.records
+      return state.records.filter((record) =>
+        [record.artist, record.album, record.genre].some((field) => normalize(field).includes(query)),
+      )
+    },
   },
 
   actions: {

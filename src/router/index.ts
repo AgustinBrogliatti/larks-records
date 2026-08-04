@@ -13,6 +13,12 @@ const router = createRouter({
       name: 'catalog',
       component: () => import('@/views/CatalogView.vue'),
     },
+    {
+      path: '/discos/:id',
+      name: 'record-detail',
+      component: () => import('@/views/RecordDetailView.vue'),
+      props: (route) => ({ id: Number(route.params.id) }),
+    },
   ],
 })
 
