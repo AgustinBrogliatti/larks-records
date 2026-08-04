@@ -9,10 +9,12 @@ const recordsStore = useRecordsStore()
 const record = ref<VinylRecord | null>(null)
 const notFound = ref(false)
 const activeImage = ref(0)
+const quantity = ref(1)
 
 async function loadRecord() {
   notFound.value = false
   activeImage.value = 0
+  quantity.value = 1
   if (!recordsStore.hasLoaded) {
     await recordsStore.fetchRecords()
   }
@@ -58,6 +60,34 @@ watch(() => props.id, loadRecord)
         <p class="text-sm uppercase tracking-wide text-neutral-500">{{ record.artist }}</p>
         <h1 class="mt-1 text-2xl font-semibold">{{ record.album }}</h1>
         <p class="mt-4 text-xl">$ {{ record.price.toLocaleString('es-AR') }}</p>
+
+        <div class="mt-6 flex items-stretch gap-3">
+          <div class="flex items-center rounded border border-neutral-300">
+            <button
+              type="button"
+              class="px-3 py-2 text-neutral-500 hover:text-neutral-900"
+              aria-label="Restar cantidad"
+              @click="quantity = Math.max(1, quantity - 1)"
+            >
+              −
+            </button>
+            <span class="min-w-[2ch] text-center text-sm">{{ quantity }}</span>
+            <button
+              type="button"
+              class="px-3 py-2 text-neutral-500 hover:text-neutral-900"
+              aria-label="Sumar cantidad"
+              @click="quantity += 1"
+            >
+              +
+            </button>
+          </div>
+          <button
+            type="button"
+            class="flex-1 rounded bg-neutral-900 px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-neutral-800"
+          >
+            Agregar al carrito
+          </button>
+        </div>
 
         <dl class="mt-6 grid grid-cols-2 gap-4 text-sm">
           <div>
