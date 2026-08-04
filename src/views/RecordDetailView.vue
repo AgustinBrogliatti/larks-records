@@ -61,7 +61,23 @@ watch(() => props.id, loadRecord)
         <h1 class="mt-1 text-2xl font-semibold">{{ record.album }}</h1>
         <p class="mt-4 text-xl">$ {{ record.price.toLocaleString('es-AR') }}</p>
 
-        <div class="mt-6 flex items-stretch gap-3">
+
+        <dl class="mt-6 grid grid-cols-2 gap-4 text-sm">
+          <div>
+            <dt class="text-neutral-500">Estado</dt>
+            <dd>{{ record.condition }}</dd>
+          </div>
+          <div>
+            <dt class="text-neutral-500">Año</dt>
+            <dd>{{ record.year }}</dd>
+          </div>
+          <div>
+            <dt class="text-neutral-500">Género</dt>
+            <dd>{{ record.genre }}</dd>
+          </div>
+        </dl>
+
+                <div class="mt-6 flex items-stretch gap-3">
           <div class="flex items-center rounded border border-neutral-300">
             <button
               type="button"
@@ -88,22 +104,7 @@ watch(() => props.id, loadRecord)
             Agregar al carrito
           </button>
         </div>
-
-        <dl class="mt-6 grid grid-cols-2 gap-4 text-sm">
-          <div>
-            <dt class="text-neutral-500">Estado</dt>
-            <dd>{{ record.condition }}</dd>
-          </div>
-          <div>
-            <dt class="text-neutral-500">Año</dt>
-            <dd>{{ record.year }}</dd>
-          </div>
-          <div>
-            <dt class="text-neutral-500">Género</dt>
-            <dd>{{ record.genre }}</dd>
-          </div>
-        </dl>
-
+        
         <p class="mt-6 leading-relaxed text-neutral-700">{{ record.description }}</p>
 
         <RouterLink to="/catalogo" class="mt-8 inline-block text-sm underline">
