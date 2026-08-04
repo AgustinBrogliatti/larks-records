@@ -29,7 +29,7 @@ function onInput() {
       v-model="recordsStore.searchQuery"
       type="search"
       placeholder="Buscar por artista, álbum o género..."
-      class="w-full rounded-full border border-neutral-300 bg-white py-2 pl-9 pr-4 text-sm placeholder:text-neutral-400 focus:border-neutral-500 focus:outline-none"
+      class="w-full rounded-full border border-neutral-300 bg-white py-2 pl-9 pr-4 text-sm placeholder:text-neutral-400 focus:border-maroon focus:outline-none"
       @input="onInput"
     />
   </div>

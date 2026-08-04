@@ -139,7 +139,8 @@
       "https://picsum.photos/seed/symphony-9-1/800/800"
     ],
     "featured": false,
-    "createdAt": "2026-03-11"
+    "createdAt": "2026-03-11",
+    "stock": 0
   },
   {
     "id": 10,
@@ -156,5 +157,32 @@
     ],
     "featured": false,
     "createdAt": "2026-07-30"
+  },
+  {
+    "id": 11,
+    "artist": "Blur",
+    "album": "Bustin' + Dronin'",
+    "price": 70000,
+    "condition": "Usado",
+    "genre": "Rock",
+    "year": 1998,
+    "description": "Compilado de remixes editado originalmente en Japón, con obi. Doble vinilo en sobre gatefold, con inserto de créditos y letras. Sellado de fábrica.",
+    "images": [
+      "/records/blur-bustin-dronin/front.jpg",
+      "/records/blur-bustin-dronin/insert.jpg",
+      "/records/blur-bustin-dronin/back.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-01",
+    "editionDetails": {
+      "editionYear": 1998,
+      "label": "Parlophone",
+      "isDouble": true,
+      "isGatefold": true,
+      "specialEdition": "Edición japonesa limitada, con obi",
+      "barcode": "0190296345111",
+      "extras": ["Inserto con créditos y letras"]
+    },
+    "stock": 1
   }
 ]

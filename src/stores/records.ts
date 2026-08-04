@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import type { RecordCondition, VinylRecord } from '@/types/record'
+import { isSoldOut } from '@/types/record'
 import { getAllRecords, getRecordById } from '@/services/recordsService'
 
 type ConditionFilter = RecordCondition | 'all'
@@ -12,7 +13,6 @@ interface RecordsState {
   hasLoaded: boolean
   searchQuery: string
   conditionFilter: ConditionFilter
-  genreFilter: string
   priceSort: PriceSort
 }
 
@@ -23,6 +23,11 @@ function normalize(value: string): string {
     .replace(/[̀-ͯ]/g, '')
 }
 
+// Los vendidos siempre van al final, sin alterar el orden relativo dentro de cada grupo.
+function sortSoldLast(records: VinylRecord[]): VinylRecord[] {
+  return [...records].sort((a, b) => Number(isSoldOut(a)) - Number(isSoldOut(b)))
+}
+
 export const useRecordsStore = defineStore('records', {
   state: (): RecordsState => ({
     records: [],
@@ -31,22 +36,18 @@ export const useRecordsStore = defineStore('records', {
     hasLoaded: false,
     searchQuery: '',
     conditionFilter: 'all',
-    genreFilter: 'all',
     priceSort: 'none',
   }),
 
   getters: {
-    featuredRecords: (state): VinylRecord[] => state.records.filter((r) => r.featured),
+    featuredRecords: (state): VinylRecord[] => sortSoldLast(state.records.filter((r) => r.featured)),
     latestRecords:
       (state) =>
       (limit = 6): VinylRecord[] =>
-        [...state.records]
-          .sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
-          .slice(0, limit),
-    genres: (state): string[] =>
-      Array.from(new Set(state.records.map((r) => r.genre))).sort((a, b) => a.localeCompare(b, 'es')),
-    hasActiveFilters: (state): boolean =>
-      state.conditionFilter !== 'all' || state.genreFilter !== 'all' || state.priceSort !== 'none',
+        sortSoldLast(
+          [...state.records].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '')),
+        ).slice(0, limit),
+    hasActiveFilters: (state): boolean => state.conditionFilter !== 'all' || state.priceSort !== 'none',
     filteredRecords: (state): VinylRecord[] => {
       const query = normalize(state.searchQuery.trim())
       const results = state.records.filter((record) => {
@@ -57,19 +58,17 @@ export const useRecordsStore = defineStore('records', {
           if (!matchesQuery) return false
         }
         if (state.conditionFilter !== 'all' && record.condition !== state.conditionFilter) return false
-        if (state.genreFilter !== 'all' && record.genre !== state.genreFilter) return false
         return true
       })
-      if (state.priceSort === 'price-asc') return results.sort((a, b) => a.price - b.price)
-      if (state.priceSort === 'price-desc') return results.sort((a, b) => b.price - a.price)
-      return results
+      if (state.priceSort === 'price-asc') results.sort((a, b) => a.price - b.price)
+      if (state.priceSort === 'price-desc') results.sort((a, b) => b.price - a.price)
+      return sortSoldLast(results)
     },
   },
 
   actions: {
     resetFilters() {
       this.conditionFilter = 'all'
-      this.genreFilter = 'all'
       this.priceSort = 'none'
     },
     async fetchRecords() {

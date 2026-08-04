@@ -24,19 +24,6 @@ const year = new Date().getFullYear()
               <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" />
             </svg>
           </a>
-          <a
-            :href="STORE_CONFIG.facebookUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Facebook"
-            class="text-neutral-400 transition hover:text-white"
-          >
-            <svg viewBox="0 0 24 24" fill="currentColor" class="h-5 w-5">
-              <path
-                d="M13.5 21v-7.6h2.6l.4-3h-3v-1.9c0-.87.24-1.46 1.5-1.46h1.6V4.35C15.9 4.24 15 4.16 13.96 4.16c-2.16 0-3.64 1.32-3.64 3.74v2.1H7.7v3h2.62V21h3.18Z"
-              />
-            </svg>
-          </a>
         </div>
       </div>
 
@@ -51,7 +38,16 @@ const year = new Date().getFullYear()
       <div>
         <p class="text-sm font-semibold uppercase tracking-wide text-neutral-300">Contacto</p>
         <ul class="mt-3 space-y-2 text-sm text-neutral-400">
-          <li>{{ STORE_CONFIG.whatsappDisplay }}</li>
+          <li>
+            <a
+              :href="`https://wa.me/${STORE_CONFIG.whatsappNumber}`"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white"
+            >
+              {{ STORE_CONFIG.whatsappDisplay }}
+            </a>
+          </li>
           <li>
             <a :href="`mailto:${STORE_CONFIG.contactEmail}`" class="hover:text-white">{{
               STORE_CONFIG.contactEmail

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useRecordsStore } from '@/stores/records'
+import { isSoldOut } from '@/types/record'
 
 const recordsStore = useRecordsStore()
 
@@ -24,8 +25,8 @@ onMounted(() => {
             class="rounded-full border px-4 py-1.5 text-sm transition"
             :class="
               recordsStore.conditionFilter === option
-                ? 'border-neutral-900 bg-neutral-900 text-white'
-                : 'border-neutral-300 text-neutral-600 hover:border-neutral-500'
+                ? 'border-maroon bg-maroon text-white'
+                : 'border-neutral-300 text-neutral-600 hover:border-maroon'
             "
             @click="recordsStore.conditionFilter = option"
           >
@@ -35,27 +36,13 @@ onMounted(() => {
       </div>
 
       <div>
-        <label for="genre-filter" class="mb-2 block text-xs font-medium uppercase tracking-wide text-neutral-500">
-          Género
-        </label>
-        <select
-          id="genre-filter"
-          v-model="recordsStore.genreFilter"
-          class="rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm focus:border-neutral-500 focus:outline-none"
-        >
-          <option value="all">Todos</option>
-          <option v-for="genre in recordsStore.genres" :key="genre" :value="genre">{{ genre }}</option>
-        </select>
-      </div>
-
-      <div>
         <label for="price-sort" class="mb-2 block text-xs font-medium uppercase tracking-wide text-neutral-500">
           Ordenar por precio
         </label>
         <select
           id="price-sort"
           v-model="recordsStore.priceSort"
-          class="rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm focus:border-neutral-500 focus:outline-none"
+          class="rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm focus:border-maroon focus:outline-none"
         >
           <option value="none">Relevancia</option>
           <option value="price-asc">Menor a mayor</option>
@@ -66,7 +53,7 @@ onMounted(() => {
       <button
         v-if="recordsStore.hasActiveFilters"
         type="button"
-        class="text-sm text-neutral-500 underline hover:text-neutral-900"
+        class="text-sm text-neutral-500 underline hover:text-maroon"
         @click="recordsStore.resetFilters()"
       >
         Limpiar filtros
@@ -86,18 +73,24 @@ onMounted(() => {
       </p>
 
       <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4">
-        <article v-for="record in recordsStore.filteredRecords" :key="record.id" class="flex flex-col">
-          <RouterLink :to="{ name: 'record-detail', params: { id: record.id } }">
+        <article v-for="record in recordsStore.filteredRecords" :key="record.id" class="flex flex-col" :class="isSoldOut(record) ? 'opacity-60' : ''">
+          <RouterLink :to="{ name: 'record-detail', params: { id: record.id } }" class="relative">
             <img
               :src="record.images[0]"
               :alt="`${record.artist} - ${record.album}`"
               class="mb-3 aspect-square w-full rounded object-cover"
               loading="lazy"
             />
+            <span
+              v-if="isSoldOut(record)"
+              class="absolute left-2 top-2 rounded-full bg-neutral-900/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white"
+            >
+              Vendido
+            </span>
           </RouterLink>
           <p class="text-sm font-medium">{{ record.artist }}</p>
           <p class="text-sm text-neutral-600">{{ record.album }}</p>
-          <p class="mt-1 text-sm">$ {{ record.price.toLocaleString('es-AR') }}</p>
+          <p class="mt-1 text-sm font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
           <p class="text-xs text-neutral-500">{{ record.condition }} · {{ record.genre }}</p>
         </article>
       </div>
