@@ -40,28 +40,35 @@ export const useRecordsStore = defineStore('records', {
   }),
 
   getters: {
-    featuredRecords: (state): VinylRecord[] => sortSoldLast(state.records.filter((r) => r.featured)),
-    latestRecords:
-      (state) =>
-      (limit = 6): VinylRecord[] =>
+    // El catálogo a pedido es una lista aparte: nunca se mezcla con el catálogo en stock.
+    catalogRecords: (state): VinylRecord[] => state.records.filter((r) => !r.preOrder),
+    preOrderRecords: (state): VinylRecord[] => state.records.filter((r) => r.preOrder),
+    featuredRecords(): VinylRecord[] {
+      return sortSoldLast(this.catalogRecords.filter((r: VinylRecord) => r.featured))
+    },
+    latestRecords() {
+      return (limit = 6): VinylRecord[] =>
         sortSoldLast(
-          [...state.records].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? '')),
-        ).slice(0, limit),
+          [...this.catalogRecords].sort((a: VinylRecord, b: VinylRecord) =>
+            (b.createdAt ?? '').localeCompare(a.createdAt ?? ''),
+          ),
+        ).slice(0, limit)
+    },
     hasActiveFilters: (state): boolean => state.conditionFilter !== 'all' || state.priceSort !== 'none',
-    filteredRecords: (state): VinylRecord[] => {
-      const query = normalize(state.searchQuery.trim())
-      const results = state.records.filter((record) => {
+    filteredRecords(): VinylRecord[] {
+      const query = normalize(this.searchQuery.trim())
+      const results = this.catalogRecords.filter((record: VinylRecord) => {
         if (query) {
           const matchesQuery = [record.artist, record.album, record.genre].some((field) =>
             normalize(field).includes(query),
           )
           if (!matchesQuery) return false
         }
-        if (state.conditionFilter !== 'all' && record.condition !== state.conditionFilter) return false
+        if (this.conditionFilter !== 'all' && record.condition !== this.conditionFilter) return false
         return true
       })
-      if (state.priceSort === 'price-asc') results.sort((a, b) => a.price - b.price)
-      if (state.priceSort === 'price-desc') results.sort((a, b) => b.price - a.price)
+      if (this.priceSort === 'price-asc') results.sort((a: VinylRecord, b: VinylRecord) => a.price - b.price)
+      if (this.priceSort === 'price-desc') results.sort((a: VinylRecord, b: VinylRecord) => b.price - a.price)
       return sortSoldLast(results)
     },
   },

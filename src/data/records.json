@@ -184,5 +184,37 @@
       "extras": ["Inserto con créditos y letras"]
     },
     "stock": 1
+  },
+  {
+    "id": 12,
+    "artist": "Radiohead",
+    "album": "In Rainbows",
+    "price": 76000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2007,
+    "description": "Reedición 180gr importada. Se consigue por encargue — consultanos disponibilidad antes de reservar.",
+    "images": [
+      "https://picsum.photos/seed/in-rainbows-1/800/800"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-02",
+    "preOrder": true
+  },
+  {
+    "id": 13,
+    "artist": "Pink Floyd",
+    "album": "The Dark Side of the Moon",
+    "price": 92000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1973,
+    "description": "Reedición importada 180gr. Se consigue por encargue — consultanos disponibilidad antes de reservar.",
+    "images": [
+      "https://picsum.photos/seed/dark-side-moon-1/800/800"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-02",
+    "preOrder": true
   }
 ]

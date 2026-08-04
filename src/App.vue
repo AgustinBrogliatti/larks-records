@@ -28,6 +28,12 @@ const cartStore = useCartStore()
             Catálogo
           </RouterLink>
           <RouterLink
+            to="/a-pedido"
+            class="hover:text-maroon [&.router-link-exact-active]:font-semibold [&.router-link-exact-active]:text-maroon"
+          >
+            Catálogo a Pedido
+          </RouterLink>
+          <RouterLink
             to="/carrito"
             class="relative flex items-center hover:text-maroon [&.router-link-exact-active]:text-maroon"
             aria-label="Carrito"

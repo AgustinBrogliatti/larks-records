@@ -29,6 +29,8 @@ export interface VinylRecord {
   editionDetails?: EditionDetails
   // Cantidad disponible. Si no se especifica, se asume 1 (la mayoría son piezas únicas). 0 = vendido.
   stock?: number
+  // true = disco "a pedido": no hay stock físico, se consulta disponibilidad y se reserva con seña.
+  preOrder?: boolean
 }
 
 export function getStock(record: VinylRecord): number {

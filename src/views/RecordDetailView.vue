@@ -5,6 +5,7 @@ import { useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
 import { getStock, isSoldOut } from '@/types/record'
 import type { VinylRecord } from '@/types/record'
+import { STORE_CONFIG } from '@/config/store'
 
 const props = defineProps<{ id: number }>()
 
@@ -19,6 +20,7 @@ const justAdded = ref(false)
 let hideToastTimeout: ReturnType<typeof setTimeout> | undefined
 
 const soldOut = computed(() => (record.value ? isSoldOut(record.value) : false))
+const isPreOrder = computed(() => record.value?.preOrder === true)
 // El tope es el stock total del disco, no lo que ya tengas en el carrito:
 // tener el disco en tu carrito no lo deja "sin stock" para vos.
 const maxAddable = computed(() => (record.value ? getStock(record.value) : 0))
@@ -31,6 +33,19 @@ function addToCart() {
   hideToastTimeout = setTimeout(() => {
     justAdded.value = false
   }, 6000)
+}
+
+function consultPreOrder() {
+  if (!record.value) return
+  const message = [
+    'Hola! Quiero consultar disponibilidad para reservar este disco a pedido:',
+    '',
+    `${record.value.artist} - ${record.value.album} ($ ${record.value.price.toLocaleString('es-AR')})`,
+    '',
+    '¿Podés confirmarme si está disponible?',
+  ].join('\n')
+  const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`
+  window.open(waUrl, '_blank', 'noopener,noreferrer')
 }
 
 function goToCatalog() {
@@ -107,8 +122,22 @@ const editionRows = computed(() => {
         <p class="text-sm uppercase tracking-wide text-neutral-500">{{ record.artist }}</p>
         <h1 class="mt-1 text-2xl font-semibold">{{ record.album }}</h1>
         <p class="mt-4 text-xl font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
+        <p class="mt-2 text-sm text-neutral-500">Con Transferencia o Efectivo</p>
 
-        <p v-if="soldOut" class="mt-6 inline-block rounded bg-neutral-200 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neutral-500">
+        <div v-if="isPreOrder" class="mt-6">
+          <button
+            type="button"
+            class="rounded bg-maroon px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark"
+            @click="consultPreOrder"
+          >
+            Consultar por WhatsApp
+          </button>
+          <p class="mt-3 text-sm text-neutral-500">
+            Este disco es a pedido: no está en stock. Se consigue por encargue — la reserva se confirma con una
+            seña y demora aproximadamente 15 días hábiles en llegar.
+          </p>
+        </div>
+        <p v-else-if="soldOut" class="mt-6 inline-block rounded bg-neutral-200 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neutral-500">
           Vendido
         </p>
         <div v-else class="mt-6 flex items-stretch gap-3">
@@ -170,8 +199,8 @@ const editionRows = computed(() => {
           </a>
         </div>
 
-        <RouterLink to="/catalogo" class="mt-8 inline-block text-sm underline">
-          ← Volver al catálogo
+        <RouterLink :to="isPreOrder ? '/a-pedido' : '/catalogo'" class="mt-8 inline-block text-sm underline">
+          ← Volver al catálogo{{ isPreOrder ? ' a pedido' : '' }}
         </RouterLink>
       </div>
     </div>

@@ -31,8 +31,18 @@ const shippingOptions: ShippingOption[] = [
     cost: 0,
     note: 'Te pasamos la dirección exacta por WhatsApp al coordinar.',
   },
-  { value: 'branch', label: 'Envío a sucursal', cost: STORE_CONFIG.shippingToBranch, note: '' },
-  { value: 'home', label: 'Envío a domicilio', cost: STORE_CONFIG.shippingToHome, note: '' },
+  {
+    value: 'branch',
+    label: 'Envío a sucursal',
+    cost: STORE_CONFIG.shippingToBranch,
+    note: 'Entrega de 3 a 5 días hábiles.',
+  },
+  {
+    value: 'home',
+    label: 'Envío a domicilio',
+    cost: STORE_CONFIG.shippingToHome,
+    note: 'Entrega de 3 a 5 días hábiles.',
+  },
 ]
 
 const shippingMethod = ref<ShippingMethod>('pickup-la-plata')
@@ -42,16 +52,27 @@ const selectedShipping = computed(
 const shippingCost = computed(() => selectedShipping.value.cost)
 const total = computed(() => cartStore.subtotal + shippingCost.value)
 const isHomeDelivery = computed(() => shippingMethod.value === 'home')
+const isBranchDelivery = computed(() => shippingMethod.value === 'branch')
+const requiresShippingDetails = computed(() => isHomeDelivery.value || isBranchDelivery.value)
 
 const customerName = ref('')
 const customerPhone = ref('')
-const customerAddress = ref('')
+const customerEmail = ref('')
+const customerLocality = ref('')
+const customerProvince = ref('')
+const customerPostalCode = ref('')
+const customerBranchName = ref('')
 
 const canConfirm = computed(
   () =>
     customerName.value.trim().length > 0 &&
     customerPhone.value.trim().length > 0 &&
-    (!isHomeDelivery.value || customerAddress.value.trim().length > 0),
+    customerEmail.value.trim().length > 0 &&
+    (!requiresShippingDetails.value ||
+      (customerLocality.value.trim().length > 0 &&
+        customerProvince.value.trim().length > 0 &&
+        customerPostalCode.value.trim().length > 0 &&
+        (!isBranchDelivery.value || customerBranchName.value.trim().length > 0))),
 )
 
 const copiedField = ref<string | null>(null)
@@ -94,7 +115,15 @@ function buildWhatsAppMessage(): string {
     '',
     `Nombre: ${customerName.value}`,
     `Teléfono: ${customerPhone.value}`,
-    ...(isHomeDelivery.value ? [`Dirección de envío: ${customerAddress.value}`] : []),
+    `Email: ${customerEmail.value}`,
+    ...(requiresShippingDetails.value
+      ? [
+          `Localidad: ${customerLocality.value}`,
+          `Provincia: ${customerProvince.value}`,
+          `Código postal: ${customerPostalCode.value}`,
+          ...(isBranchDelivery.value ? [`Sucursal: ${customerBranchName.value}`] : []),
+        ]
+      : []),
     '',
     'Pedido:',
     ...lines,
@@ -114,7 +143,12 @@ function confirmOrder() {
   checkoutStore.placeOrder(cartStore.items, cartStore.subtotal, shippingMethod.value, selectedShipping.value.label, shippingCost.value, {
     name: customerName.value,
     phone: customerPhone.value,
-    address: isHomeDelivery.value ? customerAddress.value : '',
+    email: customerEmail.value,
+    address: '',
+    locality: customerLocality.value,
+    province: customerProvince.value,
+    postalCode: customerPostalCode.value,
+    branchName: customerBranchName.value,
   })
   cartStore.clear()
   router.push('/gracias')
@@ -149,15 +183,59 @@ function confirmOrder() {
               class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
             />
           </div>
-          <div v-if="isHomeDelivery">
-            <label for="customer-address" class="mb-1 block text-xs text-neutral-500">Dirección de envío</label>
+          <div>
+            <label for="customer-email" class="mb-1 block text-xs text-neutral-500">Email</label>
             <input
-              id="customer-address"
-              v-model="customerAddress"
-              type="text"
-              placeholder="Calle, número, localidad"
+              id="customer-email"
+              v-model="customerEmail"
+              type="email"
+              placeholder="tu@email.com"
               class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
             />
+          </div>
+          <div v-if="requiresShippingDetails" class="rounded border border-neutral-200 bg-neutral-50 p-4">
+            <div class="grid gap-3 md:grid-cols-2">
+              <div>
+                <label for="customer-locality" class="mb-1 block text-xs text-neutral-500">Localidad</label>
+                <input
+                  id="customer-locality"
+                  v-model="customerLocality"
+                  type="text"
+                  placeholder="Villa Carlos Paz"
+                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="customer-province" class="mb-1 block text-xs text-neutral-500">Provincia</label>
+                <input
+                  id="customer-province"
+                  v-model="customerProvince"
+                  type="text"
+                  placeholder="Córdoba"
+                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                />
+              </div>
+              <div>
+                <label for="customer-postal-code" class="mb-1 block text-xs text-neutral-500">Código postal</label>
+                <input
+                  id="customer-postal-code"
+                  v-model="customerPostalCode"
+                  type="text"
+                  placeholder="5152"
+                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                />
+              </div>
+              <div v-if="isBranchDelivery">
+                <label for="customer-branch-name" class="mb-1 block text-xs text-neutral-500">Nombre de sucursal</label>
+                <input
+                  id="customer-branch-name"
+                  v-model="customerBranchName"
+                  type="text"
+                  placeholder="Sucursal San Martín"
+                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -208,7 +286,7 @@ function confirmOrder() {
       <section class="rounded-lg bg-cream p-6">
         <h2 class="mb-1 text-sm font-semibold uppercase tracking-wide text-neutral-500">Datos para transferir</h2>
         <p class="mb-4 text-sm text-neutral-600">
-          Todavía no aceptamos pagos con tarjeta. Hacé la transferencia por el total y enviá el comprobante por
+          Por el momento no aceptamos tarjetas, estamos trabajando para aceptar otros metodos de pago. Hacé la transferencia por el total y enviá el comprobante por
           WhatsApp — esperá nuestra confirmación para coordinar el envío o el retiro.
         </p>
 
@@ -267,7 +345,7 @@ function confirmOrder() {
           </RouterLink>
         </div>
         <p v-if="!canConfirm" class="mt-2 text-xs text-neutral-500">
-          Completá tu nombre y teléfono{{ isHomeDelivery ? ' y la dirección de envío' : '' }} para continuar.
+          Completá tu nombre, teléfono, email y los datos de envío{{ isBranchDelivery ? ' y la sucursal' : '' }} para continuar.
         </p>
       </div>
     </div>

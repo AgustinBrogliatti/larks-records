@@ -20,6 +20,11 @@ const router = createRouter({
       props: (route) => ({ id: Number(route.params.id) }),
     },
     {
+      path: '/a-pedido',
+      name: 'pre-order-catalog',
+      component: () => import('@/views/PreOrderCatalogView.vue'),
+    },
+    {
       path: '/carrito',
       name: 'cart',
       component: () => import('@/views/CartView.vue'),

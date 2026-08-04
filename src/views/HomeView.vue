@@ -12,9 +12,35 @@ onMounted(() => {
 
 <template>
   <div class="mx-auto max-w-6xl px-6 py-12">
-    <section class="mb-16 rounded-lg bg-cream px-6 py-14 text-center">
-      <img src="/logo.png" alt="Larks Records" class="mx-auto h-24 w-auto" />
-      <p class="mt-4 text-neutral-600">Discos de vinilo, cuidadosamente seleccionados.</p>
+    <section class="mb-16 overflow-hidden rounded-2xl border border-neutral-200 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
+      <div class="relative min-h-[480px] w-full overflow-hidden">
+        <img src="/banner.jpg" alt="Larks Records" class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0 bg-black/45" />
+        <div class="relative flex h-full min-h-[480px] flex-col items-center justify-center px-6 py-14 text-center">
+          <div class="max-w-3xl rounded-xl bg-black/35 px-6 py-8 shadow-lg backdrop-blur-[2px] sm:px-8 sm:py-10">
+            <h1 class="font-serif text-4xl font-semibold tracking-[0.25em] text-white sm:text-5xl md:text-6xl">
+              Larks Records
+            </h1>
+            <p class="mt-5 text-lg font-medium text-white">Tienda virtual de vinilos con base en La Plata</p>
+            <p class="mt-2 text-base text-white/95">Música para sentir. Fuera de algoritmos.</p>
+          </div>
+
+          <div class="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
+            <RouterLink
+              to="/catalogo"
+              class="inline-flex items-center justify-center rounded-full bg-maroon px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-maroon-dark"
+            >
+              Catálogo
+            </RouterLink>
+            <RouterLink
+              to="/a-pedido"
+              class="inline-flex items-center justify-center rounded-full border border-white/70 bg-white/10 px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white backdrop-blur-sm transition hover:bg-white/20"
+            >
+              Catálogo a pedido
+            </RouterLink>
+          </div>
+        </div>
+      </div>
     </section>
 
     <p v-if="recordsStore.loading" class="text-neutral-500">Cargando discos...</p>

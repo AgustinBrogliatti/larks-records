@@ -11,7 +11,12 @@ interface OrderItem {
 interface CustomerInfo {
   name: string
   phone: string
+  email: string
   address: string
+  locality: string
+  province: string
+  postalCode: string
+  branchName: string
 }
 
 interface Order {
