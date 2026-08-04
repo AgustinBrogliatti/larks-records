@@ -22,7 +22,7 @@ onMounted(() => {
               Larks Records
             </h1>
             <p class="mt-5 text-lg font-medium text-white">Tienda virtual de vinilos con base en La Plata</p>
-            <p class="mt-2 text-base text-white/95">Música para sentir. Fuera de algoritmos.</p>
+            <p class="mt-2 text-base text-white/95">Música para sentir, fuera de los algoritmos.</p>
           </div>
 
           <div class="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
@@ -30,7 +30,7 @@ onMounted(() => {
               to="/catalogo"
               class="inline-flex items-center justify-center rounded-full bg-maroon px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white transition hover:bg-maroon-dark"
             >
-              Catálogo
+              Stock
             </RouterLink>
             <RouterLink
               to="/a-pedido"
@@ -50,14 +50,13 @@ onMounted(() => {
       <section class="mb-16">
         <h2 class="mb-6 text-xl font-semibold">Discos destacados</h2>
         <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
-          <RouterLink
+          <article
             v-for="record in recordsStore.featuredRecords"
             :key="record.id"
-            :to="{ name: 'record-detail', params: { id: record.id } }"
-            class="group block"
+            class="flex flex-col rounded-lg border border-neutral-200 bg-neutral-50/70 p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-maroon/40 hover:shadow-md"
             :class="isSoldOut(record) ? 'opacity-60' : ''"
           >
-            <div class="relative">
+            <RouterLink :to="{ name: 'record-detail', params: { id: record.id } }" class="relative">
               <img
                 :src="record.images[0]"
                 :alt="`${record.artist} - ${record.album}`"
@@ -70,25 +69,24 @@ onMounted(() => {
               >
                 Vendido
               </span>
-            </div>
+            </RouterLink>
             <p class="text-sm font-medium">{{ record.artist }}</p>
             <p class="text-sm text-neutral-600">{{ record.album }}</p>
             <p class="mt-1 text-sm font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
-          </RouterLink>
+          </article>
         </div>
       </section>
 
       <section>
         <h2 class="mb-6 text-xl font-semibold">Últimos ingresos</h2>
         <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 md:grid-cols-4">
-          <RouterLink
+          <article
             v-for="record in recordsStore.latestRecords(8)"
             :key="record.id"
-            :to="{ name: 'record-detail', params: { id: record.id } }"
-            class="group block"
+            class="flex flex-col rounded-lg border border-neutral-200 bg-neutral-50/70 p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-maroon/40 hover:shadow-md"
             :class="isSoldOut(record) ? 'opacity-60' : ''"
           >
-            <div class="relative">
+            <RouterLink :to="{ name: 'record-detail', params: { id: record.id } }" class="relative">
               <img
                 :src="record.images[0]"
                 :alt="`${record.artist} - ${record.album}`"
@@ -101,11 +99,11 @@ onMounted(() => {
               >
                 Vendido
               </span>
-            </div>
+            </RouterLink>
             <p class="text-sm font-medium">{{ record.artist }}</p>
             <p class="text-sm text-neutral-600">{{ record.album }}</p>
             <p class="mt-1 text-sm font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
-          </RouterLink>
+          </article>
         </div>
       </section>
     </template>

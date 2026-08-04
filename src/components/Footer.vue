@@ -30,8 +30,7 @@ const year = new Date().getFullYear()
       <div>
         <p class="text-sm font-semibold uppercase tracking-wide text-neutral-300">Quiénes somos</p>
         <p class="mt-3 max-w-xs text-sm text-neutral-400">
-          Somos una disquería especializada en música, con un catálogo curado de discos nuevos y
-          usados. Cada vinilo se elige a mano.
+          Somos una disquería virtual nacida en la ciudad La Plata. Contamos con un catálogo cuidadosamente seleccionado a partir del sonido que nos representa e inspira, con el deseo de compartirlo con cada persona que nos visita.
         </p>
       </div>
 

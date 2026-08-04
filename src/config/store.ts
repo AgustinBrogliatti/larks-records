@@ -1,7 +1,7 @@
 // Datos reales de Larks Records (se usan en el flujo de compra y en el footer).
 export const STORE_CONFIG = {
   storeName: 'Larks Records',
-  aboutBlurb: 'Disquería especializada en vinilos, nuevos y usados. El foco está en la música.',
+  aboutBlurb: 'Disquería virtual de vinilos, nuevos y usados. Especializada en krautrock, post-rock, electronica, post-punk, indie, experimental, art-rock y más.',
   bankAlias: 'agus.larks',
   cvu: '0000003100125346811128',
   bankAccountName: 'Agustín Brogliatti',
