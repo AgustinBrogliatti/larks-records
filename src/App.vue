@@ -1,7 +1,9 @@
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import Footer from '@/components/Footer.vue'
+</script>
 
 <template>
-  <div class="min-h-screen bg-white text-neutral-900">
+  <div class="flex min-h-screen flex-col bg-white text-neutral-900">
     <header class="border-b border-neutral-200">
       <nav class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <RouterLink to="/" class="text-lg font-semibold tracking-wide">Larks Records</RouterLink>
@@ -12,8 +14,10 @@
       </nav>
     </header>
 
-    <main>
+    <main class="flex-1">
       <RouterView />
     </main>
+
+    <Footer />
   </div>
 </template>
