@@ -33,12 +33,6 @@ onMounted(() => {
         <p class="text-sm text-neutral-600">{{ record.album }}</p>
         <p class="mt-1 text-sm">$ {{ record.price.toLocaleString('es-AR') }}</p>
         <p class="text-xs text-neutral-500">{{ record.condition }} · {{ record.genre }}</p>
-        <RouterLink
-          :to="{ name: 'record-detail', params: { id: record.id } }"
-          class="mt-2 text-xs font-medium underline"
-        >
-          Ver más
-        </RouterLink>
       </article>
     </div>
   </div>
