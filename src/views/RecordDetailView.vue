@@ -19,18 +19,12 @@ const justAdded = ref(false)
 let hideToastTimeout: ReturnType<typeof setTimeout> | undefined
 
 const soldOut = computed(() => (record.value ? isSoldOut(record.value) : false))
-const inCartQuantity = computed(() => {
-  if (!record.value) return 0
-  return cartStore.items.find((item) => item.record.id === record.value?.id)?.quantity ?? 0
-})
-const maxAddable = computed(() => {
-  if (!record.value) return 0
-  return Math.max(0, getStock(record.value) - inCartQuantity.value)
-})
-const canAddToCart = computed(() => maxAddable.value > 0)
+// El tope es el stock total del disco, no lo que ya tengas en el carrito:
+// tener el disco en tu carrito no lo deja "sin stock" para vos.
+const maxAddable = computed(() => (record.value ? getStock(record.value) : 0))
 
 function addToCart() {
-  if (!record.value || !canAddToCart.value) return
+  if (!record.value || soldOut.value) return
   cartStore.addItem(record.value, quantity.value)
   justAdded.value = true
   clearTimeout(hideToastTimeout)
@@ -141,12 +135,10 @@ const editionRows = computed(() => {
           </div>
           <button
             type="button"
-            class="flex-1 rounded px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white disabled:cursor-not-allowed disabled:bg-neutral-300"
-            :class="canAddToCart ? 'bg-maroon hover:bg-maroon-dark' : ''"
-            :disabled="!canAddToCart"
+            class="flex-1 rounded bg-maroon px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark"
             @click="addToCart"
           >
-            {{ canAddToCart ? 'Agregar al carrito' : 'Sin stock disponible' }}
+            Agregar al carrito
           </button>
         </div>
         

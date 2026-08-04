@@ -8,9 +8,12 @@ const checkoutStore = useCheckoutStore()
 <template>
   <div class="mx-auto max-w-2xl px-6 py-16 text-center">
     <div v-if="checkoutStore.lastOrder">
-      <h1 class="text-3xl font-semibold">¡Gracias por tu compra!</h1>
+      <h1 class="text-3xl font-semibold">
+        ¡Gracias{{ checkoutStore.lastOrder.customer.name ? `, ${checkoutStore.lastOrder.customer.name}` : '' }}!
+      </h1>
       <p class="mt-3 text-neutral-600">
-        Ya te abrimos WhatsApp para que nos envíes el comprobante. Apenas lo confirmemos, coordinamos el envío.
+        Ya te abrimos WhatsApp para que nos envíes el comprobante. Apenas lo confirmemos, coordinamos
+        {{ checkoutStore.lastOrder.shippingMethod.startsWith('pickup') ? 'el retiro' : 'el envío' }}.
       </p>
 
       <ul class="mt-8 divide-y divide-neutral-200 border-y border-neutral-200 text-left">
@@ -28,8 +31,8 @@ const checkoutStore = useCheckoutStore()
         <span>$ {{ checkoutStore.lastOrder.subtotal.toLocaleString('es-AR') }}</span>
       </div>
       <div class="mt-1 flex justify-between text-sm text-neutral-500">
-        <span>{{ checkoutStore.lastOrder.shippingMethod === 'branch' ? 'Envío a sucursal' : 'Envío a domicilio' }}</span>
-        <span>$ {{ checkoutStore.lastOrder.shippingCost.toLocaleString('es-AR') }}</span>
+        <span>{{ checkoutStore.lastOrder.shippingLabel }}</span>
+        <span>{{ checkoutStore.lastOrder.shippingCost === 0 ? 'Gratis' : `$ ${checkoutStore.lastOrder.shippingCost.toLocaleString('es-AR')}` }}</span>
       </div>
       <div class="mt-2 flex justify-between border-t border-neutral-200 pt-2 text-base">
         <span class="font-medium">Total</span>

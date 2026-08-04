@@ -16,11 +16,43 @@ onMounted(() => {
   }
 })
 
-const shippingMethod = ref<ShippingMethod>('branch')
-const shippingCost = computed(() =>
-  shippingMethod.value === 'branch' ? STORE_CONFIG.shippingToBranch : STORE_CONFIG.shippingToHome,
+interface ShippingOption {
+  value: ShippingMethod
+  label: string
+  cost: number
+  note: string
+}
+
+const shippingOptions: ShippingOption[] = [
+  { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: STORE_CONFIG.address },
+  {
+    value: 'pickup-caba',
+    label: 'Retirar en CABA (zona Retiro)',
+    cost: 0,
+    note: 'Te pasamos la dirección exacta por WhatsApp al coordinar.',
+  },
+  { value: 'branch', label: 'Envío a sucursal', cost: STORE_CONFIG.shippingToBranch, note: '' },
+  { value: 'home', label: 'Envío a domicilio', cost: STORE_CONFIG.shippingToHome, note: '' },
+]
+
+const shippingMethod = ref<ShippingMethod>('pickup-la-plata')
+const selectedShipping = computed(
+  () => shippingOptions.find((option) => option.value === shippingMethod.value) ?? shippingOptions[0],
 )
+const shippingCost = computed(() => selectedShipping.value.cost)
 const total = computed(() => cartStore.subtotal + shippingCost.value)
+const isHomeDelivery = computed(() => shippingMethod.value === 'home')
+
+const customerName = ref('')
+const customerPhone = ref('')
+const customerAddress = ref('')
+
+const canConfirm = computed(
+  () =>
+    customerName.value.trim().length > 0 &&
+    customerPhone.value.trim().length > 0 &&
+    (!isHomeDelivery.value || customerAddress.value.trim().length > 0),
+)
 
 const copiedField = ref<string | null>(null)
 
@@ -57,24 +89,33 @@ function buildWhatsAppMessage(): string {
     (item) =>
       `- ${item.quantity}x ${item.record.artist} - ${item.record.album} ($${item.record.price.toLocaleString('es-AR')} c/u)`,
   )
-  const shippingLabel = shippingMethod.value === 'branch' ? 'Envío a sucursal' : 'Envío a domicilio'
   return [
     'Hola! Quiero enviar el comprobante de mi compra en Larks Records.',
+    '',
+    `Nombre: ${customerName.value}`,
+    `Teléfono: ${customerPhone.value}`,
+    ...(isHomeDelivery.value ? [`Dirección de envío: ${customerAddress.value}`] : []),
     '',
     'Pedido:',
     ...lines,
     '',
     `Subtotal: $ ${cartStore.subtotal.toLocaleString('es-AR')}`,
-    `${shippingLabel}: $ ${shippingCost.value.toLocaleString('es-AR')}`,
+    `${selectedShipping.value.label}: $ ${shippingCost.value.toLocaleString('es-AR')}`,
     `Total: $ ${total.value.toLocaleString('es-AR')}`,
   ].join('\n')
 }
 
 function confirmOrder() {
+  if (!canConfirm.value) return
+
   const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppMessage())}`
   window.open(waUrl, '_blank', 'noopener,noreferrer')
 
-  checkoutStore.placeOrder(cartStore.items, cartStore.subtotal, shippingMethod.value, shippingCost.value)
+  checkoutStore.placeOrder(cartStore.items, cartStore.subtotal, shippingMethod.value, selectedShipping.value.label, shippingCost.value, {
+    name: customerName.value,
+    phone: customerPhone.value,
+    address: isHomeDelivery.value ? customerAddress.value : '',
+  })
   cartStore.clear()
   router.push('/gracias')
 }
@@ -85,6 +126,42 @@ function confirmOrder() {
     <h1 class="mb-8 text-2xl font-semibold">Finalizar compra</h1>
 
     <div class="flex flex-col gap-10">
+      <section>
+        <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-500">Tus datos</h2>
+        <div class="flex flex-col gap-3">
+          <div>
+            <label for="customer-name" class="mb-1 block text-xs text-neutral-500">Nombre y apellido</label>
+            <input
+              id="customer-name"
+              v-model="customerName"
+              type="text"
+              placeholder="Tu nombre completo"
+              class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+            />
+          </div>
+          <div>
+            <label for="customer-phone" class="mb-1 block text-xs text-neutral-500">Teléfono / WhatsApp</label>
+            <input
+              id="customer-phone"
+              v-model="customerPhone"
+              type="tel"
+              placeholder="Ej: 336 4123456"
+              class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+            />
+          </div>
+          <div v-if="isHomeDelivery">
+            <label for="customer-address" class="mb-1 block text-xs text-neutral-500">Dirección de envío</label>
+            <input
+              id="customer-address"
+              v-model="customerAddress"
+              type="text"
+              placeholder="Calle, número, localidad"
+              class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+            />
+          </div>
+        </div>
+      </section>
+
       <section>
         <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-500">Tu pedido</h2>
         <ul class="divide-y divide-neutral-200 border-y border-neutral-200">
@@ -97,24 +174,19 @@ function confirmOrder() {
           <p class="mb-2 text-xs font-medium uppercase tracking-wide text-neutral-500">Envío</p>
           <div class="flex flex-col gap-2">
             <label
-              class="flex cursor-pointer items-center justify-between rounded border px-4 py-2.5 text-sm"
-              :class="shippingMethod === 'branch' ? 'border-maroon bg-maroon-tint' : 'border-neutral-300'"
+              v-for="option in shippingOptions"
+              :key="option.value"
+              class="flex cursor-pointer flex-col gap-0.5 rounded border px-4 py-2.5 text-sm"
+              :class="shippingMethod === option.value ? 'border-maroon bg-maroon-tint' : 'border-neutral-300'"
             >
-              <span class="flex items-center gap-2">
-                <input v-model="shippingMethod" type="radio" name="shipping" value="branch" class="accent-maroon" />
-                Envío a sucursal
+              <span class="flex items-center justify-between">
+                <span class="flex items-center gap-2">
+                  <input v-model="shippingMethod" type="radio" name="shipping" :value="option.value" class="accent-maroon" />
+                  {{ option.label }}
+                </span>
+                <span class="font-medium">{{ option.cost === 0 ? 'Gratis' : `$ ${option.cost.toLocaleString('es-AR')}` }}</span>
               </span>
-              <span class="font-medium">$ {{ STORE_CONFIG.shippingToBranch.toLocaleString('es-AR') }}</span>
-            </label>
-            <label
-              class="flex cursor-pointer items-center justify-between rounded border px-4 py-2.5 text-sm"
-              :class="shippingMethod === 'home' ? 'border-maroon bg-maroon-tint' : 'border-neutral-300'"
-            >
-              <span class="flex items-center gap-2">
-                <input v-model="shippingMethod" type="radio" name="shipping" value="home" class="accent-maroon" />
-                Envío a domicilio
-              </span>
-              <span class="font-medium">$ {{ STORE_CONFIG.shippingToHome.toLocaleString('es-AR') }}</span>
+              <span v-if="option.note" class="pl-6 text-xs text-neutral-500">{{ option.note }}</span>
             </label>
           </div>
         </div>
@@ -125,7 +197,7 @@ function confirmOrder() {
         </div>
         <div class="mt-1 flex justify-between text-sm text-neutral-500">
           <span>Envío</span>
-          <span>$ {{ shippingCost.toLocaleString('es-AR') }}</span>
+          <span>{{ shippingCost === 0 ? 'Gratis' : `$ ${shippingCost.toLocaleString('es-AR')}` }}</span>
         </div>
         <div class="mt-2 flex justify-between border-t border-neutral-200 pt-2 text-base">
           <span class="font-medium">Total a pagar</span>
@@ -137,7 +209,7 @@ function confirmOrder() {
         <h2 class="mb-1 text-sm font-semibold uppercase tracking-wide text-neutral-500">Datos para transferir</h2>
         <p class="mb-4 text-sm text-neutral-600">
           Todavía no aceptamos pagos con tarjeta. Hacé la transferencia por el total y enviá el comprobante por
-          WhatsApp — esperá nuestra confirmación para coordinar el envío.
+          WhatsApp — esperá nuestra confirmación para coordinar el envío o el retiro.
         </p>
 
         <dl class="space-y-3 text-sm">
@@ -176,20 +248,27 @@ function confirmOrder() {
         </dl>
       </section>
 
-      <div class="flex flex-col gap-3 sm:flex-row">
-        <button
-          type="button"
-          class="flex-1 rounded bg-maroon px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark"
-          @click="confirmOrder"
-        >
-          Enviar comprobante por WhatsApp
-        </button>
-        <RouterLink
-          to="/carrito"
-          class="flex items-center justify-center rounded border border-neutral-300 px-6 py-3 text-sm font-semibold uppercase tracking-wide text-neutral-600 hover:border-maroon hover:text-maroon"
-        >
-          Volver al carrito
-        </RouterLink>
+      <div>
+        <div class="flex flex-col gap-3 sm:flex-row">
+          <button
+            type="button"
+            class="flex-1 rounded px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white disabled:cursor-not-allowed disabled:bg-neutral-300"
+            :class="canConfirm ? 'bg-maroon hover:bg-maroon-dark' : ''"
+            :disabled="!canConfirm"
+            @click="confirmOrder"
+          >
+            Enviar comprobante por WhatsApp
+          </button>
+          <RouterLink
+            to="/carrito"
+            class="flex items-center justify-center rounded border border-neutral-300 px-6 py-3 text-sm font-semibold uppercase tracking-wide text-neutral-600 hover:border-maroon hover:text-maroon"
+          >
+            Volver al carrito
+          </RouterLink>
+        </div>
+        <p v-if="!canConfirm" class="mt-2 text-xs text-neutral-500">
+          Completá tu nombre y teléfono{{ isHomeDelivery ? ' y la dirección de envío' : '' }} para continuar.
+        </p>
       </div>
     </div>
   </div>
