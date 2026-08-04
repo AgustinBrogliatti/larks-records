@@ -1,168 +1,9 @@
 [
   {
     "id": 1,
-    "artist": "Miles Davis",
-    "album": "Kind of Blue",
-    "price": 62000,
-    "condition": "Usado",
-    "genre": "Jazz",
-    "year": 1959,
-    "description": "Uno de los discos de jazz más influyentes de la historia. Edición reeditada, funda con leve desgaste en los bordes, vinilo en muy buen estado.",
-    "images": [
-      "https://picsum.photos/seed/kind-of-blue-1/800/800",
-      "https://picsum.photos/seed/kind-of-blue-2/800/800"
-    ],
-    "featured": true,
-    "createdAt": "2026-07-20"
-  },
-  {
-    "id": 2,
-    "artist": "Fleetwood Mac",
-    "album": "Rumours",
-    "price": 78000,
-    "condition": "Nuevo",
-    "genre": "Rock",
-    "year": 1977,
-    "description": "Reedición 180gr. Uno de los álbumes más vendidos de todos los tiempos, con clásicos como 'Dreams' y 'Go Your Own Way'.",
-    "images": [
-      "https://picsum.photos/seed/rumours-1/800/800",
-      "https://picsum.photos/seed/rumours-2/800/800",
-      "https://picsum.photos/seed/rumours-3/800/800"
-    ],
-    "featured": true,
-    "createdAt": "2026-07-25"
-  },
-  {
-    "id": 3,
-    "artist": "Astor Piazzolla",
-    "album": "Adiós Nonino",
-    "price": 54000,
-    "condition": "Usado",
-    "genre": "Tango",
-    "year": 1969,
-    "description": "Edición argentina de época. Uno de los tangos más emblemáticos del bandoneón de Piazzolla. Vinilo con muy buen sonido.",
-    "images": [
-      "https://picsum.photos/seed/adios-nonino-1/800/800",
-      "https://picsum.photos/seed/adios-nonino-2/800/800"
-    ],
-    "featured": true,
-    "createdAt": "2026-06-10"
-  },
-  {
-    "id": 4,
-    "artist": "Nina Simone",
-    "album": "I Put a Spell on You",
-    "price": 48000,
-    "condition": "Usado",
-    "genre": "Soul",
-    "year": 1965,
-    "description": "Funda original con leve marca de uso. Contiene el clásico que le da título al álbum.",
-    "images": [
-      "https://picsum.photos/seed/spell-on-you-1/800/800"
-    ],
-    "featured": false,
-    "createdAt": "2026-05-02"
-  },
-  {
-    "id": 5,
-    "artist": "Daft Punk",
-    "album": "Discovery",
-    "price": 85000,
-    "condition": "Nuevo",
-    "genre": "Electrónica",
-    "year": 2001,
-    "description": "Reedición sellada de fábrica. Incluye 'One More Time' y 'Harder, Better, Faster, Stronger'.",
-    "images": [
-      "https://picsum.photos/seed/discovery-1/800/800",
-      "https://picsum.photos/seed/discovery-2/800/800"
-    ],
-    "featured": false,
-    "createdAt": "2026-07-28"
-  },
-  {
-    "id": 6,
-    "artist": "Nick Drake",
-    "album": "Pink Moon",
-    "price": 59000,
-    "condition": "Nuevo",
-    "genre": "Folk",
-    "year": 1972,
-    "description": "Reedición reciente. Disco íntimo y minimalista, imprescindible del folk británico.",
-    "images": [
-      "https://picsum.photos/seed/pink-moon-1/800/800",
-      "https://picsum.photos/seed/pink-moon-2/800/800"
-    ],
-    "featured": false,
-    "createdAt": "2026-07-15"
-  },
-  {
-    "id": 7,
-    "artist": "A Tribe Called Quest",
-    "album": "The Low End Theory",
-    "price": 67000,
-    "condition": "Usado",
-    "genre": "Hip-Hop",
-    "year": 1991,
-    "description": "Pieza clave del hip-hop de los 90. Vinilo en buen estado general, algunas marcas de reproducción sin afectar el sonido.",
-    "images": [
-      "https://picsum.photos/seed/low-end-theory-1/800/800"
-    ],
-    "featured": false,
-    "createdAt": "2026-04-18"
-  },
-  {
-    "id": 8,
-    "artist": "Bob Marley & The Wailers",
-    "album": "Legend",
-    "price": 71000,
-    "condition": "Nuevo",
-    "genre": "Reggae",
-    "year": 1984,
-    "description": "Recopilatorio esencial de Bob Marley. Edición nueva, doble vinilo con los grandes éxitos.",
-    "images": [
-      "https://picsum.photos/seed/legend-1/800/800",
-      "https://picsum.photos/seed/legend-2/800/800"
-    ],
-    "featured": true,
-    "createdAt": "2026-07-29"
-  },
-  {
-    "id": 9,
-    "artist": "Ludwig van Beethoven / Karajan",
-    "album": "Symphony No. 9",
-    "price": 52000,
-    "condition": "Usado",
-    "genre": "Clásica",
-    "year": 1963,
-    "description": "Grabación histórica de Herbert von Karajan con la Filarmónica de Berlín. Funda con desgaste, vinilo cuidado.",
-    "images": [
-      "https://picsum.photos/seed/symphony-9-1/800/800"
-    ],
-    "featured": false,
-    "createdAt": "2026-03-11",
-    "stock": 0
-  },
-  {
-    "id": 10,
-    "artist": "Charly García",
-    "album": "Clics Modernos",
-    "price": 64000,
-    "condition": "Usado",
-    "genre": "Rock Nacional",
-    "year": 1983,
-    "description": "Uno de los discos más importantes del rock argentino. Edición original, funda con desgaste leve.",
-    "images": [
-      "https://picsum.photos/seed/clics-modernos-1/800/800",
-      "https://picsum.photos/seed/clics-modernos-2/800/800"
-    ],
-    "featured": false,
-    "createdAt": "2026-07-30"
-  },
-  {
-    "id": 11,
     "artist": "Blur",
     "album": "Bustin' + Dronin'",
-    "price": 70000,
+    "price": 64000,
     "condition": "Usado",
     "genre": "Rock",
     "year": 1998,
@@ -172,8 +13,9 @@
       "/records/blur-bustin-dronin/insert.jpg",
       "/records/blur-bustin-dronin/back.jpg"
     ],
-    "featured": false,
+    "featured": true,
     "createdAt": "2026-08-01",
+    "stock": 1,
     "editionDetails": {
       "editionYear": 1998,
       "label": "Parlophone",
@@ -182,39 +24,453 @@
       "specialEdition": "Edición japonesa limitada, con obi",
       "barcode": "0190296345111",
       "extras": ["Inserto con créditos y letras"]
-    },
-    "stock": 1
+    }
+  },
+  {
+    "id": 2,
+    "artist": "Genesis",
+    "album": "Nursery Cryme",
+    "price": 38000,
+    "condition": "Usado",
+    "genre": "Rock",
+    "year": 1971,
+    "description": "Edición europea de 2018 en sobre gatefold. Uno de los discos fundacionales del rock progresivo. Estado: NM.",
+    "images": [
+      "/records/genesis-nursery-cryme/1.jpg",
+      "/records/genesis-nursery-cryme/2.jpg",
+      "/records/genesis-nursery-cryme/3.jpg",
+      "/records/genesis-nursery-cryme/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-04",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2018,
+      "isGatefold": true
+    }
+  },
+  {
+    "id": 3,
+    "artist": "Aphex Twin",
+    "album": "Selected Ambient Works 85-92",
+    "price": 90000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1992,
+    "description": "Reedición doble remasterizada de 2013. Pilar fundamental de la música ambient y el IDM.",
+    "images": [
+      "/records/aphex-twin-saw-85-92/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-04",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2013,
+      "label": "Apollo",
+      "isDouble": true,
+      "barcode": "5055274703046"
+    }
+  },
+  {
+    "id": 4,
+    "artist": "Pink Floyd",
+    "album": "The Dark Side Of The Moon (Live At Wembley 1974)",
+    "price": 40000,
+    "condition": "Usado",
+    "genre": "Rock",
+    "year": 1974,
+    "description": "Grabación en vivo de 1974, editada como parte de la reedición 50 aniversario de 2023. Incluye pósters. Estado: NM.",
+    "images": [
+      "/records/pink-floyd-dark-side-wembley/1.jpg",
+      "/records/pink-floyd-dark-side-wembley/2.jpg",
+      "/records/pink-floyd-dark-side-wembley/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-03",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2023,
+      "isGatefold": true,
+      "specialEdition": "50th Anniversary Edition",
+      "extras": ["Incluye pósters"]
+    }
+  },
+  {
+    "id": 5,
+    "artist": "Hernán Cattaneo",
+    "album": "Future Memories",
+    "price": 40000,
+    "condition": "Usado",
+    "genre": "Electrónica",
+    "year": 2022,
+    "description": "Edición nacional doble, sello Plaza Música. Estado: VG+/NM.",
+    "images": [
+      "/records/hernan-cattaneo-future-memories/1.jpg",
+      "/records/hernan-cattaneo-future-memories/2.jpg",
+      "/records/hernan-cattaneo-future-memories/3.jpg",
+      "/records/hernan-cattaneo-future-memories/4.jpg",
+      "/records/hernan-cattaneo-future-memories/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-03",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "Plaza Música",
+      "isDouble": true
+    }
+  },
+  {
+    "id": 6,
+    "artist": "Snoop Dogg",
+    "album": "Doggystyle",
+    "price": 70000,
+    "condition": "Usado",
+    "genre": "Hip-Hop",
+    "year": 1993,
+    "description": "Clásico del hip hop old school de 1993. Reedición 30 aniversario a 45 RPM, doble vinilo transparente, en sobre gatefold. Estado: NM.",
+    "images": [
+      "/records/snoop-dogg-doggystyle/1.jpg",
+      "/records/snoop-dogg-doggystyle/2.jpg",
+      "/records/snoop-dogg-doggystyle/3.jpg",
+      "/records/snoop-dogg-doggystyle/4.jpg",
+      "/records/snoop-dogg-doggystyle/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-03",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2023,
+      "isDouble": true,
+      "isGatefold": true,
+      "vinylColor": "Transparente",
+      "specialEdition": "30th Anniversary Edition, 45 RPM"
+    }
+  },
+  {
+    "id": 7,
+    "artist": "D'Angelo",
+    "album": "Voodoo",
+    "price": 90000,
+    "condition": "Nuevo",
+    "genre": "Soul",
+    "year": 2000,
+    "description": "Reedición doble de 2015 en vinilo blanco. Sellado de fábrica.",
+    "images": [
+      "/records/dangelo-voodoo/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-02",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2015,
+      "label": "Virgin",
+      "isDouble": true,
+      "vinylColor": "Blanco",
+      "barcode": "0602547240842"
+    }
+  },
+  {
+    "id": 8,
+    "artist": "Spiritualized",
+    "album": "Ladies And Gentlemen We Are Floating In Space",
+    "price": 85000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1997,
+    "description": "Una mezcla de psicodelia, cuerdas y loops: esta obra conceptual de Spiritualized invita a dejarse llevar y flotar en el espacio. Sellado de fábrica.",
+    "images": [
+      "/records/spiritualized-ladies-and-gentlemen/1.jpg"
+    ],
+    "featured": true,
+    "createdAt": "2026-08-02",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Fat Possum Records",
+      "isDouble": true,
+      "barcode": "0767981175300"
+    }
+  },
+  {
+    "id": 9,
+    "artist": "The Notorious B.I.G.",
+    "album": "Born Again",
+    "price": 58000,
+    "condition": "Usado",
+    "genre": "Hip-Hop",
+    "year": 1999,
+    "description": "Reedición doble de 2017, con inserto. Estado: EX.",
+    "images": [
+      "/records/notorious-big-born-again/1.jpg",
+      "/records/notorious-big-born-again/2.jpg",
+      "/records/notorious-big-born-again/3.jpg",
+      "/records/notorious-big-born-again/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-02",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2017,
+      "isDouble": true,
+      "extras": ["Incluye inserto"],
+      "barcode": "081227940966"
+    }
+  },
+  {
+    "id": 10,
+    "artist": "The Chemical Brothers",
+    "album": "Surrender",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1999,
+    "description": "Trajimos este clásico de los 90s: una explosión de energía, melodías memorables y beats que marcaron el cambio de milenio. Sellado de fábrica.",
+    "images": [
+      "/records/chemical-brothers-surrender/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-04",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2013,
+      "isGatefold": true
+    }
+  },
+  {
+    "id": 11,
+    "artist": "Massive Attack",
+    "album": "Mezzanine",
+    "price": 92000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1998,
+    "description": "Con una producción impecable y una atmósfera oscura e hipnótica, se convirtió en una referencia obligada del trip hop y la música electrónica. Sellado de fábrica.",
+    "images": [
+      "/records/massive-attack-mezzanine/1.jpg"
+    ],
+    "featured": true,
+    "createdAt": "2026-08-04",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2023
+    }
   },
   {
     "id": 12,
-    "artist": "Radiohead",
-    "album": "In Rainbows",
-    "price": 76000,
+    "artist": "Stereolab",
+    "album": "Dots And Loops",
+    "price": 88000,
     "condition": "Nuevo",
     "genre": "Rock",
-    "year": 2007,
-    "description": "Reedición 180gr importada. Se consigue por encargue — consultanos disponibilidad antes de reservar.",
+    "year": 1997,
+    "description": "Reedición remasterizada de 2025, editada en Reino Unido y Europa. Sellado de fábrica.",
     "images": [
-      "https://picsum.photos/seed/in-rainbows-1/800/800"
+      "/records/stereolab-dots-and-loops/1.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-02",
-    "preOrder": true
+    "createdAt": "2026-08-01",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Duophonic Ultra High Frequency Disks / Warp Records",
+      "isDouble": true,
+      "discogsUrl": "https://www.discogs.com/release/33267990-Stereolab-Dots-And-Loops"
+    }
   },
   {
     "id": 13,
-    "artist": "Pink Floyd",
-    "album": "The Dark Side of the Moon",
-    "price": 92000,
-    "condition": "Nuevo",
-    "genre": "Rock",
-    "year": 1973,
-    "description": "Reedición importada 180gr. Se consigue por encargue — consultanos disponibilidad antes de reservar.",
+    "artist": "Charli XCX",
+    "album": "Brat And It's Completely Different",
+    "price": 65000,
+    "condition": "Usado",
+    "genre": "Pop",
+    "year": 2024,
+    "description": "Edición usada del álbum remix/companion de 'Brat', uno de los discos más comentados de 2024.",
     "images": [
-      "https://picsum.photos/seed/dark-side-moon-1/800/800"
+      "/records/charli-xcx-brat/1.jpg",
+      "/records/charli-xcx-brat/2.jpg",
+      "/records/charli-xcx-brat/3.jpg",
+      "/records/charli-xcx-brat/4.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-02",
-    "preOrder": true
+    "createdAt": "2026-08-04",
+    "stock": 1
+  },
+  {
+    "id": 14,
+    "artist": "Bauhaus",
+    "album": "In The Flat Field",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1980,
+    "description": "Reedición remasterizada de 2013 (sello 4AD) del disco debut de Bauhaus, pieza fundacional del post-punk y el gótico. Sellado de fábrica.",
+    "images": [
+      "/records/bauhaus-in-the-flat-field/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-04",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2013,
+      "label": "4AD",
+      "discogsUrl": "https://www.discogs.com/release/4335433-Bauhaus-In-The-Flat-Field"
+    }
+  },
+  {
+    "id": 15,
+    "artist": "Tortoise",
+    "album": "Tortoise",
+    "price": 81400,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1994,
+    "description": "Reedición remasterizada 180gr de 2012 (Thrill Jockey) del álbum debut de Tortoise. Sellado de fábrica.",
+    "images": [
+      "/records/tortoise-tortoise/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-04",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2012,
+      "label": "Thrill Jockey",
+      "discogsUrl": "https://www.discogs.com/release/3719208-Tortoise-Tortoise"
+    }
+  },
+  {
+    "id": 16,
+    "artist": "This Heat",
+    "album": "This Heat",
+    "price": 81400,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1979,
+    "description": "Reedición 2026 (Superior Viaduct) del álbum debut de This Heat, referencia clave del art rock experimental. Sellado de fábrica.",
+    "images": [
+      "/records/this-heat-this-heat/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-04",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2026,
+      "label": "Superior Viaduct",
+      "discogsUrl": "https://www.discogs.com/release/37593282-This-Heat-This-Heat"
+    }
+  },
+  {
+    "id": 17,
+    "artist": "Godspeed You! Black Emperor",
+    "album": "Lift Your Skinny Fists Like Antennas To Heaven",
+    "price": 82000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2000,
+    "description": "Reedición 180gr de 2018 (Constellation), uno de los discos definitorios del post-rock. Sellado de fábrica.",
+    "images": [
+      "/records/godspeed-lift-your-skinny-fists/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-04",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2018,
+      "label": "Constellation",
+      "isDouble": true,
+      "discogsUrl": "https://www.discogs.com/release/12404453-Godspeed-You-Black-Emperor-Lift-Your-Skinny-Fists-Like-Antennas-To-Heaven"
+    }
+  },
+  {
+    "id": 18,
+    "artist": "Tortoise",
+    "album": "TNT",
+    "price": 89000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1998,
+    "description": "Reedición doble de 2020 (Thrill Jockey). Sellado de fábrica.",
+    "images": [
+      "/records/tortoise-tnt/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-04",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2020,
+      "label": "Thrill Jockey",
+      "isDouble": true,
+      "discogsUrl": "https://www.discogs.com/release/17244916-Tortoise-TNT"
+    }
+  },
+  {
+    "id": 19,
+    "artist": "Can",
+    "album": "Tago Mago",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1971,
+    "description": "Reedición limitada, remasterizada y en vinilo naranja de 2019, del disco emblema del krautrock. Sellado de fábrica.",
+    "images": [
+      "/records/can-tago-mago/1.jpg"
+    ],
+    "featured": true,
+    "createdAt": "2026-08-04",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2019,
+      "label": "Mute / Spoon Records",
+      "isDouble": true,
+      "vinylColor": "Naranja",
+      "specialEdition": "Edición limitada",
+      "discogsUrl": "https://www.discogs.com/release/14397640-Can-Tago-Mago"
+    }
+  },
+  {
+    "id": 20,
+    "artist": "Pylon",
+    "album": "Gyrate",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1980,
+    "description": "Reedición de 2020 (New West Records) del álbum debut de Pylon, pieza clave del post-punk de Athens, Georgia. Sellado de fábrica.",
+    "images": [
+      "/records/pylon-gyrate/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2020,
+      "label": "New West Records",
+      "discogsUrl": "https://www.discogs.com/release/16183824-Pylon-Gyrate"
+    }
+  },
+  {
+    "id": 21,
+    "artist": "American Football",
+    "album": "American Football",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1999,
+    "description": "Reedición doble a 45 RPM en vinilo rojo del álbum debut de American Football, disco fundacional del emo y el midwest emo. Sellado de fábrica.",
+    "images": [
+      "/records/american-football-american-football/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2026,
+      "label": "Polyvinyl Record Company",
+      "isDouble": true,
+      "vinylColor": "Rojo",
+      "specialEdition": "45 RPM",
+      "discogsUrl": "https://www.discogs.com/release/37221045-American-Football-American-Football"
+    }
   }
 ]
