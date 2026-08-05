@@ -8,7 +8,9 @@ export const STORE_CONFIG = {
   whatsappNumber: '5493364379499', // formato internacional sin '+' ni espacios
   whatsappDisplay: '+54 9 336 437-9499',
   contactEmail: 'larks.records@gmail.com',
-  address: 'Calle 14 1238, La Plata, Buenos Aires, Argentina',
+  // Dirección aproximada a propósito (cruce de calles, no la puerta exacta) —
+  // esto se muestra públicamente en el footer y en el checkout.
+  address: 'Calle 14 y 58, La Plata, Buenos Aires, Argentina',
   instagramUrl: 'https://www.instagram.com/larks.records/',
   shippingToBranch: 6300,
   shippingToHome: 9500,

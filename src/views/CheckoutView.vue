@@ -27,7 +27,7 @@ interface ShippingOption {
 }
 
 const shippingOptions: ShippingOption[] = [
-  { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: "Calle 14 1238, Centro La Plata." },
+  { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: STORE_CONFIG.address },
   {
     value: 'pickup-caba',
     label: 'Retirar en CABA (zona Retiro)',
