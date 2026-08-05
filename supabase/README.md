@@ -56,9 +56,16 @@ Migraciones aplicadas hasta ahora:
 - [`migration_003_reservations.sql`](./migration_003_reservations.sql) — agrega `reserved_until` y la función `reserve_records()` (reserva todo o nada, para varios discos a la vez) para la reserva temporal de 2hs en el checkout. **Todavía no corrida** (la versión anterior con `reserve_record()` en singular sí se corrió — hace falta volver a correr este archivo para reemplazarla por la versión todo-o-nada).
 - [`migration_004_orders.sql`](./migration_004_orders.sql) — crea las tablas `orders` y `order_items` (registro de ventas, sin lectura pública) y la función `create_order()` que usa el checkout para guardar cada pedido. **Todavía no corrida.**
 - [`migration_005_upsert_catalog.sql`](./migration_005_upsert_catalog.sql) — agrega una unique constraint en `(artist, album)`, necesaria para que `seed.sql` pueda hacer upsert en vez de truncate + insert (ver punto 4). **Corré esta antes de volver a pegar un `seed.sql` regenerado.** Si tira error de duplicados, corré antes [`fix_duplicate_records.sql`](./fix_duplicate_records.sql) (limpia copias repetidas de una misma edición anterior, sin tocar el registro de ventas).
+- [`migration_006_order_status_automation.sql`](./migration_006_order_status_automation.sql) — agrega un trigger que, al cambiar `orders.status`, actualiza solo los discos de ese pedido en `records` (ver punto 6). **Todavía no corrida.**
 
 ## 6. Ver el registro de ventas
 
 Cada vez que alguien termina el checkout, además de abrirse WhatsApp con el comprobante, queda guardado un pedido en **Table Editor > orders** (datos del pedido, envío, total) con sus discos en **order_items**. Estas tablas no tienen lectura pública — solo las ves vos, logueado en tu cuenta de Supabase.
 
-`orders.status` arranca siempre en `pendiente`. Cuando confirmás el pago por WhatsApp, marcá el pedido como `confirmado` (o `cancelado` si no se concreta) editando esa celda directo en el Table Editor — es el único lugar donde se actualiza, no hay automatización todavía.
+`orders.status` arranca siempre en `pendiente`. Cuando confirmás el pago por WhatsApp, marcá el pedido como `confirmado` editando esa celda en el Table Editor — un trigger (`migration_006_order_status_automation.sql`) actualiza automáticamente los discos de ese pedido en `records`:
+
+- **`confirmado`** → resta la cantidad vendida al `stock` de cada disco y limpia `reserved_until` (pasa de "Reservado" a "Vendido" en la web, o vuelve a haber stock si tenías más de una unidad).
+- **`cancelado`** → solo limpia `reserved_until`, sin tocar `stock` — el disco vuelve a estar disponible para la venta porque nunca se llegó a concretar.
+- **`pendiente`** → no dispara nada, es el estado inicial mientras esperás el comprobante.
+
+No hace falta tocar `records` a mano en ningún caso — alcanza con cambiar el estado del pedido. Un detalle: si confirmás un pedido y después le cambiás el estado de nuevo (a mano, por error), al volver a marcarlo `confirmado` se resta el stock una segunda vez. En el uso normal (marcás `confirmado` una sola vez, cuando llega la transferencia) esto no pasa.

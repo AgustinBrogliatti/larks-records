@@ -165,3 +165,37 @@ end;
 $$;
 
 grant execute on function create_order(jsonb, jsonb, jsonb) to anon;
+
+-- Automatiza records al cambiar el estado de un pedido en el Table Editor:
+-- confirmado resta stock y limpia la reserva, cancelado solo libera la
+-- reserva. Ver supabase/migration_006_order_status_automation.sql para el
+-- detalle de por qué está diseñado así.
+create or replace function sync_records_on_order_status_change()
+returns trigger
+language plpgsql
+as $$
+begin
+  if new.status = 'confirmado' then
+    update records r
+    set stock = greatest(r.stock - oi.quantity, 0),
+        reserved_until = null
+    from order_items oi
+    where oi.order_id = new.id
+      and oi.record_id = r.id;
+  elsif new.status = 'cancelado' then
+    update records r
+    set reserved_until = null
+    from order_items oi
+    where oi.order_id = new.id
+      and oi.record_id = r.id;
+  end if;
+
+  return new;
+end;
+$$;
+
+create trigger orders_status_change
+after update of status on orders
+for each row
+when (new.status is distinct from old.status)
+execute function sync_records_on_order_status_change();
