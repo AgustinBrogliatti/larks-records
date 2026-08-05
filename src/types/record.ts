@@ -39,7 +39,7 @@ export interface VinylRecord {
   stock?: number
   // true = disco "a pedido": no hay stock físico, se consulta disponibilidad y se reserva con seña.
   preOrder?: boolean
-  // Reserva temporal (2hs) mientras se confirma un pago. Se pone al finalizar una compra.
+  // Reserva temporal (24hs) mientras se confirma un pago. Se pone al finalizar una compra.
   reservedUntil?: string
 }
 

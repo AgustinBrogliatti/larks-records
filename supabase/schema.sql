@@ -22,8 +22,8 @@ create table if not exists records (
   stock integer not null default 1,
   pre_order boolean not null default false,
   edition_details jsonb,
-  -- Reserva temporal (2hs) al finalizar una compra, para que dos personas no
-  -- reserven el mismo disco mientras se confirma el pago. Ver reserve_record().
+  -- Reserva temporal (24hs) al finalizar una compra, para que dos personas no
+  -- reserven el mismo disco mientras se confirma el pago. Ver reserve_records().
   reserved_until timestamptz,
   -- Permite recargar el catálogo con upsert (ver seed.sql) en vez de truncate:
   -- así una fila existente se actualiza en el lugar, conservando su id.
@@ -40,11 +40,11 @@ create policy "Public can read records"
   using (true);
 
 -- Única excepción a "solo lectura": esta función deja que la web reserve por
--- 2 horas todos los discos de un pedido a la vez, sin darle acceso de
+-- 24 horas todos los discos de un pedido a la vez, sin darle acceso de
 -- escritura general a la tabla. Es todo o nada: si cualquiera de los discos
 -- pedidos ya no está disponible, no reserva ninguno. Ver
--- supabase/migration_003_reservations.sql para el detalle de por qué está
--- diseñada así.
+-- supabase/migration_003_reservations.sql y migration_007_extend_reservation_24h.sql
+-- para el detalle de por qué está diseñada así.
 create or replace function reserve_records(p_record_ids bigint[])
 returns table(record_id bigint, reserved boolean)
 language plpgsql
@@ -70,7 +70,7 @@ begin
   end if;
 
   update records
-  set reserved_until = now() + interval '2 hours'
+  set reserved_until = now() + interval '24 hours'
   where id = any(p_record_ids);
 
   return query

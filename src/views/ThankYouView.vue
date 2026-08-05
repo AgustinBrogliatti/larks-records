@@ -49,6 +49,10 @@ const checkoutStore = useCheckoutStore()
           con el <span class="font-semibold text-neutral-900">alias</span> <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.bankAlias }}</span> o <span class="font-semibold text-neutral-900">CVU </span>
           <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.cvu }}</span> a nombre de <span class="font-semibold text-neutral-900">{{ STORE_CONFIG.bankAccountName }}</span>.
         </p>
+        <p class="mt-3 leading-relaxed">
+          Recordá que el producto queda reservado solo por 24hs hasta que envíes el comprobante de pago — pasado
+          ese tiempo, vuelve a estar disponible en la tienda.
+        </p>
       </div>
     </div>
 

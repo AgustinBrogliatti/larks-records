@@ -45,7 +45,7 @@ function mapRow(row: RecordRow): VinylRecord {
   }
 }
 
-// Reserva por 2hs TODOS los discos pedidos a la vez (ver reserve_records() en
+// Reserva por 24hs TODOS los discos pedidos a la vez (ver reserve_records() en
 // Supabase). Es todo o nada: si alguno ya no está disponible, no reserva
 // ninguno. Devuelve, para cada id pedido, si quedó reservado.
 export async function reserveRecords(ids: number[]): Promise<{ id: number; reserved: boolean }[]> {

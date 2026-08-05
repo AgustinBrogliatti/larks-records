@@ -91,12 +91,14 @@ const editionRows = computed(() => {
   if (details?.isGatefold) formatParts.push('Gatefold')
   if (details?.vinylColor) formatParts.push(details.vinylColor)
   if (formatParts.length > 0) rows.push({ label: 'Formato', value: formatParts.join(' · ') })
+
   if (details?.specialEdition) rows.push({ label: 'Edición especial', value: details.specialEdition })
-  if (details?.extras?.length) rows.push({ label: 'Incluye', value: details.extras.join(', ') })
   if (record.value.genre) rows.push({ label: 'Género', value: record.value.genre })
   if (record.value.subgenres?.length) rows.push({ label: 'Subgéneros', value: record.value.subgenres.join(', ') })
   if (record.value.year) rows.push({ label: 'Lanzamiento', value: String(record.value.year) })
   if (details?.barcode) rows.push({ label: 'Código de barras', value: details.barcode })
+  if (details?.extras?.length) rows.push({ label: 'Incluye', value: details.extras.join(', ') })
+
   return rows
 })
 </script>
@@ -213,19 +215,12 @@ const editionRows = computed(() => {
         
         <p class="mt-6 leading-relaxed text-neutral-700">{{ record.description }}</p>
 
-        <div v-if="editionRows.length || record.editionDetails?.extras?.length || record.editionDetails?.discogsUrl" class="mt-8 border-t border-neutral-200 pt-6">
+        <div v-if="editionRows.length || record.editionDetails?.discogsUrl" class="mt-8 border-t border-neutral-200 pt-6">
           <h2 class="mb-3 text-sm font-semibold uppercase tracking-wide text-neutral-500">Detalles de la edición</h2>
           <dl class="space-y-2 text-sm">
             <div v-for="row in editionRows" :key="row.label" class="flex justify-between gap-4 border-b border-neutral-100 py-1.5">
               <dt class="text-neutral-500">{{ row.label }}</dt>
               <dd class="text-right font-medium">{{ row.value }}</dd>
-            </div>
-            <div
-              v-if="record.editionDetails?.extras?.length"
-              class="flex justify-between gap-4 border-b border-neutral-100 py-1.5"
-            >
-              <dt class="text-neutral-500">Incluye</dt>
-              <dd class="text-right font-medium">{{ record.editionDetails.extras.join(', ') }}</dd>
             </div>
           </dl>
           <a

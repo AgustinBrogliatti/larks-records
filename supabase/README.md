@@ -53,10 +53,11 @@ Cuando el catálogo suma un campo nuevo (como pasó con subgénero, cantidad de 
 
 Migraciones aplicadas hasta ahora:
 - [`migration_002_subgenres.sql`](./migration_002_subgenres.sql) — agrega `condition_grade`, `subgenres` y `disc_count`.
-- [`migration_003_reservations.sql`](./migration_003_reservations.sql) — agrega `reserved_until` y la función `reserve_records()` (reserva todo o nada, para varios discos a la vez) para la reserva temporal de 2hs en el checkout. **Todavía no corrida** (la versión anterior con `reserve_record()` en singular sí se corrió — hace falta volver a correr este archivo para reemplazarla por la versión todo-o-nada).
+- [`migration_003_reservations.sql`](./migration_003_reservations.sql) — agrega `reserved_until` y la función `reserve_records()` (reserva todo o nada, para varios discos a la vez) para la reserva temporal en el checkout.
 - [`migration_004_orders.sql`](./migration_004_orders.sql) — crea las tablas `orders` y `order_items` (registro de ventas, sin lectura pública) y la función `create_order()` que usa el checkout para guardar cada pedido. **Todavía no corrida.**
 - [`migration_005_upsert_catalog.sql`](./migration_005_upsert_catalog.sql) — agrega una unique constraint en `(artist, album)`, necesaria para que `seed.sql` pueda hacer upsert en vez de truncate + insert (ver punto 4). **Corré esta antes de volver a pegar un `seed.sql` regenerado.** Si tira error de duplicados, corré antes [`fix_duplicate_records.sql`](./fix_duplicate_records.sql) (limpia copias repetidas de una misma edición anterior, sin tocar el registro de ventas).
-- [`migration_006_order_status_automation.sql`](./migration_006_order_status_automation.sql) — agrega un trigger que, al cambiar `orders.status`, actualiza solo los discos de ese pedido en `records` (ver punto 6). **Todavía no corrida.**
+- [`migration_006_order_status_automation.sql`](./migration_006_order_status_automation.sql) — agrega un trigger que, al cambiar `orders.status`, actualiza solo los discos de ese pedido en `records` (ver punto 6).
+- [`migration_007_extend_reservation_24h.sql`](./migration_007_extend_reservation_24h.sql) — extiende la reserva temporal del checkout de 2hs a 24hs (más realista para una transferencia bancaria real). **Todavía no corrida.**
 
 ## 6. Ver el registro de ventas
 

@@ -27,12 +27,12 @@ interface ShippingOption {
 }
 
 const shippingOptions: ShippingOption[] = [
-  { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: STORE_CONFIG.address },
+  { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: "Calle 14 1238, Centro La Plata." },
   {
     value: 'pickup-caba',
     label: 'Retirar en CABA (zona Retiro)',
     cost: 0,
-    note: 'Te pasamos la dirección exacta por WhatsApp al coordinar.',
+    note: 'Av. Leandro Alem y Av. Córdoba, CABA. (Coordinar por whatsapp)',
   },
   {
     value: 'branch',
@@ -356,7 +356,7 @@ async function confirmOrder() {
       <section class="rounded-lg bg-cream p-6 text-sm text-neutral-800">
         <h2 class="mb-1 text-sm font-bold uppercase tracking-wide text-neutral-900">DATOS PARA TRANSFERIR</h2>
         <p class="mb-4 leading-relaxed text-neutral-800">
-          Por el momento no aceptamos tarjetas, estamos trabajando para aceptar otros metodos de pago. Hacé la transferencia por el total y enviá el comprobante por
+          Hacé la transferencia por el total y enviá el comprobante por
           WhatsApp — esperá nuestra confirmación para coordinar el envío o el retiro.
         </p>
 
@@ -395,6 +395,11 @@ async function confirmOrder() {
           </div>
         </dl>
       </section>
+
+      <p class="rounded-lg border border-sky/40 bg-sky/10 p-4 text-sm leading-relaxed text-neutral-700">
+        Estás a punto de finalizar la compra: el producto se reserva por 24hs. Si no completás el pago en ese
+        tiempo, vuelve a estar disponible. Ante algún inconveniente, comunicate con nosotros por WhatsApp.
+      </p>
 
       <div>
         <p v-if="reservationError" class="mb-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-700">
