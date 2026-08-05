@@ -356,7 +356,7 @@ async function confirmOrder() {
       <section class="rounded-lg bg-cream p-6 text-sm text-neutral-800">
         <h2 class="mb-1 text-sm font-bold uppercase tracking-wide text-neutral-900">DATOS PARA TRANSFERIR</h2>
         <p class="mb-4 leading-relaxed text-neutral-800">
-          Hacé la transferencia por el total y enviá el comprobante por
+          Realiza la transferencia por el total y envianos el comprobante por
           WhatsApp — esperá nuestra confirmación para coordinar el envío o el retiro.
         </p>
 
