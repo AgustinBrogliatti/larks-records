@@ -21,13 +21,10 @@ function consultOtherTitles() {
     <h1 class="mb-4 text-2xl font-semibold">Catálogo a Pedido</h1>
 
     <div class="mb-10 rounded-lg bg-cream p-6 text-sm text-neutral-800">
-      <p class="mb-3 leading-relaxed">
-        Este catálogo reúne una selección de discos que nos gustaría traer en próximos pedidos, podés ser el primero en reservar mediante pre-order. También podés
-        consultarnos por un título en particular que no aparezca aquí.
-      </p>
       <p class="mb-4 leading-relaxed">
-        Antes de reservar, te confirmamos la disponibilidad y, una vez aprobada, la reserva queda firme con una seña. El
-        tiempo estimado de entrega es de 15 días hábiles.
+        Estos discos los conseguimos a pedido: reservá el que te interese o consultanos por un título que no esté en
+        la lista. Confirmamos disponibilidad antes de cerrar la reserva, que se realiza con una seña — entrega
+        estimada, 15 días hábiles.
       </p>
       <button
         type="button"
