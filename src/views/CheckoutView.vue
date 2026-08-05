@@ -5,6 +5,9 @@ import { useCartStore } from '@/stores/cart'
 import { useCheckoutStore } from '@/stores/checkout'
 import type { ShippingMethod } from '@/stores/checkout'
 import { STORE_CONFIG } from '@/config/store'
+import { reserveRecords } from '@/services/recordsService'
+import { buildUnavailableMessage, findUnavailableRecordIds } from '@/services/availability'
+import { createOrder } from '@/services/ordersService'
 
 const router = useRouter()
 const cartStore = useCartStore()
@@ -134,24 +137,91 @@ function buildWhatsAppMessage(): string {
   ].join('\n')
 }
 
-function confirmOrder() {
-  if (!canConfirm.value) return
+const isReserving = ref(false)
+const reservationError = ref<string | null>(null)
 
-  const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppMessage())}`
-  window.open(waUrl, '_blank', 'noopener,noreferrer')
+// Saca del carrito los discos que ya no están disponibles, pero se queda en
+// el checkout mostrando el error acá mismo — no manda a ningún lado sin que
+// la persona llegue a leerlo. Ella decide después si va al carrito o al
+// catálogo. Nunca reserva nada acá — eso solo pasa cuando TODO el pedido
+// está disponible.
+function handleUnavailable(unavailableIds: Set<number>) {
+  const names = cartStore.items
+    .filter((item) => unavailableIds.has(item.record.id))
+    .map((item) => `${item.record.artist} - ${item.record.album}`)
+  for (const id of unavailableIds) {
+    cartStore.removeItem(id)
+  }
+  reservationError.value = buildUnavailableMessage(names, cartStore.items.length > 0)
+}
 
-  checkoutStore.placeOrder(cartStore.items, cartStore.subtotal, shippingMethod.value, selectedShipping.value.label, shippingCost.value, {
-    name: customerName.value,
-    phone: customerPhone.value,
-    email: customerEmail.value,
-    address: '',
-    locality: customerLocality.value,
-    province: customerProvince.value,
-    postalCode: customerPostalCode.value,
-    branchName: customerBranchName.value,
-  })
-  cartStore.clear()
-  router.push('/gracias')
+async function confirmOrder() {
+  if (!canConfirm.value || isReserving.value || cartStore.items.length === 0) return
+
+  reservationError.value = null
+  isReserving.value = true
+
+  try {
+    const unavailableIds = await findUnavailableRecordIds(cartStore.items)
+    if (unavailableIds.size > 0) {
+      handleUnavailable(unavailableIds)
+      return
+    }
+
+    const ids = cartStore.items.map((item) => item.record.id)
+    const results = await reserveRecords(ids)
+    const stillUnavailable = new Set(results.filter((result) => !result.reserved).map((result) => result.id))
+    if (stillUnavailable.size > 0) {
+      handleUnavailable(stillUnavailable)
+      return
+    }
+
+    try {
+      await createOrder(
+        {
+          name: customerName.value,
+          phone: customerPhone.value,
+          email: customerEmail.value,
+          locality: customerLocality.value,
+          province: customerProvince.value,
+          postalCode: customerPostalCode.value,
+          branchName: customerBranchName.value,
+        },
+        { method: shippingMethod.value, label: selectedShipping.value.label, cost: shippingCost.value },
+        cartStore.items.map((item) => ({
+          recordId: item.record.id,
+          artist: item.record.artist,
+          album: item.record.album,
+          unitPrice: item.record.price,
+          quantity: item.quantity,
+        })),
+      )
+    } catch (error) {
+      // No bloquea la compra: el disco ya está reservado y el comprobante por
+      // WhatsApp sigue siendo la confirmación real. Esto es solo el registro.
+      console.error('No se pudo guardar el pedido en el registro de ventas', error)
+    }
+
+    const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppMessage())}`
+    window.open(waUrl, '_blank', 'noopener,noreferrer')
+
+    checkoutStore.placeOrder(cartStore.items, cartStore.subtotal, shippingMethod.value, selectedShipping.value.label, shippingCost.value, {
+      name: customerName.value,
+      phone: customerPhone.value,
+      email: customerEmail.value,
+      address: '',
+      locality: customerLocality.value,
+      province: customerProvince.value,
+      postalCode: customerPostalCode.value,
+      branchName: customerBranchName.value,
+    })
+    cartStore.clear()
+    router.push('/gracias')
+  } catch {
+    reservationError.value = 'No pudimos confirmar tu pedido. Volvé a intentar en un momento o comunicante con nosotros.'
+  } finally {
+    isReserving.value = false
+  }
 }
 </script>
 
@@ -179,7 +249,7 @@ function confirmOrder() {
               id="customer-phone"
               v-model="customerPhone"
               type="tel"
-              placeholder="Ej: 336 4123456"
+              placeholder="Ej: 11 2852-5065"
               class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
             />
           </div>
@@ -283,9 +353,9 @@ function confirmOrder() {
         </div>
       </section>
 
-      <section class="rounded-lg bg-cream p-6">
-        <h2 class="mb-1 text-sm font-semibold uppercase tracking-wide text-neutral-500">Datos para transferir</h2>
-        <p class="mb-4 text-sm text-neutral-600">
+      <section class="rounded-lg bg-cream p-6 text-sm text-neutral-800">
+        <h2 class="mb-1 text-sm font-bold uppercase tracking-wide text-neutral-900">DATOS PARA TRANSFERIR</h2>
+        <p class="mb-4 leading-relaxed text-neutral-800">
           Por el momento no aceptamos tarjetas, estamos trabajando para aceptar otros metodos de pago. Hacé la transferencia por el total y enviá el comprobante por
           WhatsApp — esperá nuestra confirmación para coordinar el envío o el retiro.
         </p>
@@ -293,8 +363,8 @@ function confirmOrder() {
         <dl class="space-y-3 text-sm">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <dt class="text-neutral-500">Alias</dt>
-              <dd class="font-mono font-medium">{{ STORE_CONFIG.bankAlias }}</dd>
+              <dt class="text-sm font-semibold uppercase tracking-wide text-neutral-900">Alias</dt>
+              <dd class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.bankAlias }}</dd>
             </div>
             <button
               type="button"
@@ -307,8 +377,8 @@ function confirmOrder() {
 
           <div class="flex items-center justify-between gap-3">
             <div>
-              <dt class="text-neutral-500">CVU</dt>
-              <dd class="font-mono font-medium">{{ STORE_CONFIG.cvu }}</dd>
+              <dt class="text-sm font-semibold uppercase tracking-wide text-neutral-900">CVU</dt>
+              <dd class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.cvu }}</dd>
             </div>
             <button
               type="button"
@@ -320,22 +390,25 @@ function confirmOrder() {
           </div>
 
           <div>
-            <dt class="text-neutral-500">Titular</dt>
-            <dd class="font-medium">{{ STORE_CONFIG.bankAccountName }}</dd>
+            <dt class="text-sm font-semibold uppercase tracking-wide text-neutral-900">Titular</dt>
+            <dd class="font-medium text-neutral-800">{{ STORE_CONFIG.bankAccountName }}</dd>
           </div>
         </dl>
       </section>
 
       <div>
+        <p v-if="reservationError" class="mb-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-700">
+          {{ reservationError }}
+        </p>
         <div class="flex flex-col gap-3 sm:flex-row">
           <button
             type="button"
             class="flex-1 rounded px-6 py-3 text-sm font-semibold uppercase tracking-wide text-white disabled:cursor-not-allowed disabled:bg-neutral-300"
-            :class="canConfirm ? 'bg-maroon hover:bg-maroon-dark' : ''"
-            :disabled="!canConfirm"
+            :class="canConfirm && !isReserving ? 'bg-maroon hover:bg-maroon-dark' : ''"
+            :disabled="!canConfirm || isReserving"
             @click="confirmOrder"
           >
-            Enviar comprobante por WhatsApp
+            {{ isReserving ? 'Reservando...' : 'Enviar comprobante por WhatsApp' }}
           </button>
           <RouterLink
             to="/carrito"

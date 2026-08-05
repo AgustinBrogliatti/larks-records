@@ -11,7 +11,7 @@ const checkoutStore = useCheckoutStore()
       <h1 class="text-3xl font-semibold">
         ¡Gracias{{ checkoutStore.lastOrder.customer.name ? `, ${checkoutStore.lastOrder.customer.name}` : '' }}!
       </h1>
-      <p class="mt-3 text-neutral-600">
+      <p class="mt-3 text-neutral-900 leading-relaxed">
         Ya te abrimos WhatsApp para que nos envíes el comprobante. Apenas lo confirmemos, coordinamos
         {{ checkoutStore.lastOrder.shippingMethod.startsWith('pickup') ? 'el retiro' : 'el envío' }}.
       </p>
@@ -39,15 +39,15 @@ const checkoutStore = useCheckoutStore()
         <span class="text-lg font-semibold text-maroon">$ {{ checkoutStore.lastOrder.total.toLocaleString('es-AR') }}</span>
       </div>
 
-      <div class="mt-8 rounded-lg bg-cream p-6 text-left text-sm text-neutral-600">
+      <div class="mt-8 rounded-lg bg-cream p-6 text-left text-sm text-neutral-800">
         <p class="font-medium text-neutral-900">Esperá nuestra confirmación</p>
-        <p class="mt-1">
+        <p class="mt-1 leading-relaxed">
           Si todavía no enviaste el comprobante, podés hacerlo por WhatsApp al
           <a :href="`https://wa.me/${STORE_CONFIG.whatsappNumber}`" target="_blank" rel="noopener noreferrer" class="text-maroon underline">
             {{ STORE_CONFIG.whatsappDisplay }}
           </a>
-          con el alias <span class="font-mono font-medium">{{ STORE_CONFIG.bankAlias }}</span> o CVU
-          <span class="font-mono font-medium">{{ STORE_CONFIG.cvu }}</span> a nombre de {{ STORE_CONFIG.bankAccountName }}.
+          con el <span class="font-semibold text-neutral-900">alias</span> <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.bankAlias }}</span> o <span class="font-semibold text-neutral-900">CVU </span>
+          <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.cvu }}</span> a nombre de <span class="font-semibold text-neutral-900">{{ STORE_CONFIG.bankAccountName }}</span>.
         </p>
       </div>
     </div>

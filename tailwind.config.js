@@ -5,13 +5,16 @@ export default {
     extend: {
       colors: {
         maroon: {
-          DEFAULT: '#7c2333',
-          dark: '#591723',
-          tint: '#f4e2e2',
+          DEFAULT: '#872639',
+          dark: '#5f1b28',
+          tint: '#f1e5e7',
         },
         cream: {
-          DEFAULT: '#f2e9d8',
-          light: '#fbf9f5',
+          DEFAULT: '#fbb03b',
+          light: '#fdd18c',
+        },
+        sky: {
+          DEFAULT: '#93cff4',
         },
       },
     },

@@ -7,24 +7,35 @@
     "condition": "Usado",
     "genre": "Rock",
     "year": 1998,
-    "description": "Compilado de remixes editado originalmente en Japón, con obi. Doble vinilo en sobre gatefold, con inserto de créditos y letras. Sellado de fábrica.",
+    "description": "Compilado de remixes (William Orbit, Thurston Moore, Moby, Tortoise), con obi Japones. Doble vinilo en sobre gatefold, con insert de créditos y letras. Sellado de fábrica.",
     "images": [
       "/records/blur-bustin-dronin/front.jpg",
       "/records/blur-bustin-dronin/insert.jpg",
       "/records/blur-bustin-dronin/back.jpg"
     ],
     "featured": true,
-    "createdAt": "2026-08-01",
+    "createdAt": "2026-08-05",
     "stock": 1,
     "editionDetails": {
-      "editionYear": 1998,
+      "editionYear": 2022,
       "label": "Parlophone",
-      "isDouble": true,
       "isGatefold": true,
-      "specialEdition": "Edición japonesa limitada, con obi",
+      "specialEdition": "Edición limitada — obi japones",
       "barcode": "0190296345111",
-      "extras": ["Inserto con créditos y letras"]
-    }
+      "extras": [
+        "Insert con créditos y letras"
+      ],
+      "discogsUrl": "https://www.discogs.com/release/24521885-Blur-Bustin-Dronin",
+      "country": "Worldwide"
+    },
+    "discCount": 2,
+    "subgenres": [
+      "Indie Rock",
+      "Alternative Rock",
+      "Dub",
+      "Experimental",
+      "Britpop"
+    ]
   },
   {
     "id": 2,
@@ -34,7 +45,7 @@
     "condition": "Usado",
     "genre": "Rock",
     "year": 1971,
-    "description": "Edición europea de 2018 en sobre gatefold. Uno de los discos fundacionales del rock progresivo. Estado: NM.",
+    "description": "Edición europea de 2018 en sobre gatefold. Uno de los discos fundacionales del rock progresivo.",
     "images": [
       "/records/genesis-nursery-cryme/1.jpg",
       "/records/genesis-nursery-cryme/2.jpg",
@@ -46,8 +57,16 @@
     "stock": 1,
     "editionDetails": {
       "editionYear": 2018,
-      "isGatefold": true
-    }
+      "isGatefold": true,
+      "label": "Charisma",
+      "barcode": "00602567489849",
+      "discogsUrl": "https://www.discogs.com/release/12333312-Genesis-Nursery-Cryme",
+      "country": "EU"
+    },
+    "subgenres": [
+      "Prog Rock"
+    ],
+    "conditionGrade": "NM"
   },
   {
     "id": 3,
@@ -65,11 +84,18 @@
     "createdAt": "2026-08-04",
     "stock": 0,
     "editionDetails": {
-      "editionYear": 2013,
+      "editionYear": 2021,
       "label": "Apollo",
-      "isDouble": true,
-      "barcode": "5055274703046"
-    }
+      "barcode": "5055274703046",
+      "discogsUrl": "https://www.discogs.com/release/34596328-Aphex-Twin-Selected-Ambient-Works-85-92",
+      "country": "EU"
+    },
+    "discCount": 2,
+    "subgenres": [
+      "IDM",
+      "Ambient",
+      "Techno"
+    ]
   },
   {
     "id": 4,
@@ -79,7 +105,7 @@
     "condition": "Usado",
     "genre": "Rock",
     "year": 1974,
-    "description": "Grabación en vivo de 1974, editada como parte de la reedición 50 aniversario de 2023. Incluye pósters. Estado: NM.",
+    "description": "Grabación en vivo de 1974, editada como parte de la reedición 50 aniversario de 2023. Incluye pósters.",
     "images": [
       "/records/pink-floyd-dark-side-wembley/1.jpg",
       "/records/pink-floyd-dark-side-wembley/2.jpg",
@@ -90,20 +116,32 @@
     "stock": 0,
     "editionDetails": {
       "editionYear": 2023,
-      "isGatefold": true,
       "specialEdition": "50th Anniversary Edition",
-      "extras": ["Incluye pósters"]
-    }
+      "extras": [
+        "Incluye pósters"
+      ],
+      "label": "Pink Floyd Records",
+      "barcode": "19658713461",
+      "discogsUrl": "https://www.discogs.com/release/26508380-Pink-Floyd-The-Dark-Side-Of-The-Moon-Live-At-Wembley-1974",
+      "country": "EU",
+      "isGatefold": true
+    },
+    "subgenres": [
+      "Progressive Rock",
+      "Psychedelic Rock"
+    ],
+    "conditionGrade": "NM",
+    "discCount": 2
   },
   {
     "id": 5,
-    "artist": "Hernán Cattaneo",
+    "artist": "Hernán Cattaneo & Soundexile",
     "album": "Future Memories",
     "price": 40000,
     "condition": "Usado",
     "genre": "Electrónica",
     "year": 2022,
-    "description": "Edición nacional doble, sello Plaza Música. Estado: VG+/NM.",
+    "description": "Edición nacional doble, sello Plaza Música.",
     "images": [
       "/records/hernan-cattaneo-future-memories/1.jpg",
       "/records/hernan-cattaneo-future-memories/2.jpg",
@@ -116,9 +154,19 @@
     "stock": 0,
     "editionDetails": {
       "editionYear": 2022,
-      "label": "Plaza Música",
-      "isDouble": true
-    }
+      "label": "Plaza Independencia Música",
+      "vinylColor": "Transparente",
+      "barcode": "840705112468",
+      "isGatefold": true,
+      "discogsUrl": "https://www.discogs.com/release/25566094-Hernan-Cattaneo-Soundexile-Future-Memories",
+      "country": "AR"
+    },
+    "discCount": 2,
+    "subgenres": [
+      "Progressive House",
+      "Electro House"
+    ],
+    "conditionGrade": "VG+/NM"
   },
   {
     "id": 6,
@@ -128,7 +176,7 @@
     "condition": "Usado",
     "genre": "Hip-Hop",
     "year": 1993,
-    "description": "Clásico del hip hop old school de 1993. Reedición 30 aniversario a 45 RPM, doble vinilo transparente, en sobre gatefold. Estado: NM.",
+    "description": "Clásico del hip hop old school de 1993. Reedición 30 aniversario a 45 RPM, doble vinilo transparente, en sobre gatefold.",
     "images": [
       "/records/snoop-dogg-doggystyle/1.jpg",
       "/records/snoop-dogg-doggystyle/2.jpg",
@@ -141,11 +189,20 @@
     "stock": 0,
     "editionDetails": {
       "editionYear": 2023,
-      "isDouble": true,
       "isGatefold": true,
       "vinylColor": "Transparente",
-      "specialEdition": "30th Anniversary Edition, 45 RPM"
-    }
+      "specialEdition": "30th Anniversary Edition, 45 RPM",
+      "label": "Death Row Records",
+      "discogsUrl": "https://www.discogs.com/release/28941259-Snoop-Doggy-Dogg-Doggystyle",
+      "country": "US",
+      "barcode": "0617513802108"
+    },
+    "discCount": 2,
+    "subgenres": [
+      "G-Funk",
+      "Gangsta"
+    ],
+    "conditionGrade": "NM"
   },
   {
     "id": 7,
@@ -155,7 +212,7 @@
     "condition": "Nuevo",
     "genre": "Soul",
     "year": 2000,
-    "description": "Reedición doble de 2015 en vinilo blanco. Sellado de fábrica.",
+    "description": "Reedición doble de 2015. Sellado de fábrica.",
     "images": [
       "/records/dangelo-voodoo/1.jpg"
     ],
@@ -165,10 +222,15 @@
     "editionDetails": {
       "editionYear": 2015,
       "label": "Virgin",
-      "isDouble": true,
-      "vinylColor": "Blanco",
-      "barcode": "0602547240842"
-    }
+      "barcode": "0602547240842",
+      "discogsUrl": "https://www.discogs.com/release/7408367-DAngelo-Voodoo",
+      "country": "EU"
+    },
+    "discCount": 2,
+    "subgenres": [
+      "Neo Soul",
+      "Funk"
+    ]
   },
   {
     "id": 8,
@@ -182,15 +244,21 @@
     "images": [
       "/records/spiritualized-ladies-and-gentlemen/1.jpg"
     ],
-    "featured": true,
+    "featured": false,
     "createdAt": "2026-08-02",
-    "stock": 1,
+    "stock": 0,
     "editionDetails": {
       "editionYear": 2025,
       "label": "Fat Possum Records",
-      "isDouble": true,
-      "barcode": "0767981175300"
-    }
+      "barcode": "0767981175300",
+      "discogsUrl": "https://www.discogs.com/release/35716552-Spiritualized-Ladies-And-Gentlemen-We-Are-Floating-In-Space",
+      "country": "US"
+    },
+    "discCount": 2,
+    "subgenres": [
+      "Space Rock",
+      "Psychedelic Rock"
+    ]
   },
   {
     "id": 9,
@@ -200,7 +268,7 @@
     "condition": "Usado",
     "genre": "Hip-Hop",
     "year": 1999,
-    "description": "Reedición doble de 2017, con inserto. Estado: EX.",
+    "description": "Reedición doble de 2017, con insert.",
     "images": [
       "/records/notorious-big-born-again/1.jpg",
       "/records/notorious-big-born-again/2.jpg",
@@ -212,10 +280,19 @@
     "stock": 1,
     "editionDetails": {
       "editionYear": 2017,
-      "isDouble": true,
-      "extras": ["Incluye inserto"],
-      "barcode": "081227940966"
-    }
+      "extras": [
+        "Incluye insert"
+      ],
+      "barcode": "081227940966",
+      "label": "Bad Boy Entertainment",
+      "discogsUrl": "https://www.discogs.com/release/10558332-The-Notorious-BIG-Born-Again",
+      "country": "EU"
+    },
+    "discCount": 2,
+    "subgenres": [
+      "Gangsta"
+    ],
+    "conditionGrade": "EX"
   },
   {
     "id": 10,
@@ -225,17 +302,27 @@
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1999,
-    "description": "Trajimos este clásico de los 90s: una explosión de energía, melodías memorables y beats que marcaron el cambio de milenio. Sellado de fábrica.",
+    "description": "Un Clásico de los 90s: una explosión de energía, melodías clásicas y beats que marcaron el cambio de milenio. Sellado de fábrica.",
     "images": [
       "/records/chemical-brothers-surrender/1.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-04",
+    "createdAt": "2026-08-07",
     "stock": 1,
     "editionDetails": {
       "editionYear": 2013,
-      "isGatefold": true
-    }
+      "isGatefold": true,
+      "label": "Virgin",
+      "barcode": "0602537540518",
+      "discogsUrl": "https://www.discogs.com/release/5117123-The-Chemical-Brothers-Surrender",
+      "country": "EU"
+    },
+    "subgenres": [
+      "Big Beat",
+      "Breakbeat",
+      "Techno"
+    ],
+    "discCount": 2
   },
   {
     "id": 11,
@@ -250,11 +337,20 @@
       "/records/massive-attack-mezzanine/1.jpg"
     ],
     "featured": true,
-    "createdAt": "2026-08-04",
+    "createdAt": "2026-08-06",
     "stock": 1,
     "editionDetails": {
-      "editionYear": 2023
-    }
+      "editionYear": 2023,
+      "label": "Virgin",
+      "barcode": "0602537540433",
+      "discogsUrl": "https://www.discogs.com/release/29588590-Massive-Attack-Mezzanine",
+      "country": "EU"
+    },
+    "subgenres": [
+      "Trip Hop",
+      "Downtempo"
+    ],
+    "discCount": 2
   },
   {
     "id": 12,
@@ -274,9 +370,17 @@
     "editionDetails": {
       "editionYear": 2025,
       "label": "Duophonic Ultra High Frequency Disks / Warp Records",
-      "isDouble": true,
-      "discogsUrl": "https://www.discogs.com/release/33267990-Stereolab-Dots-And-Loops"
-    }
+      "discogsUrl": "https://www.discogs.com/release/33267990-Stereolab-Dots-And-Loops",
+      "country": "EU",
+      "barcode": "5056818800399"
+    },
+    "discCount": 2,
+    "subgenres": [
+      "Indie Rock",
+      "Post Rock",
+      "Krautrock",
+      "Bossa Nova"
+    ]
   },
   {
     "id": 13,
@@ -286,7 +390,7 @@
     "condition": "Usado",
     "genre": "Pop",
     "year": 2024,
-    "description": "Edición usada del álbum remix/companion de 'Brat', uno de los discos más comentados de 2024.",
+    "description": "Edición usada del álbum remixes de 'Brat', uno de los discos más comentados de 2024.",
     "images": [
       "/records/charli-xcx-brat/1.jpg",
       "/records/charli-xcx-brat/2.jpg",
@@ -295,7 +399,21 @@
     ],
     "featured": false,
     "createdAt": "2026-08-04",
-    "stock": 1
+    "stock": 1,
+    "subgenres": [
+      "Dance-Pop",
+      "Electro House",
+      "Future Pop"
+    ],
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Atlantic",
+      "barcode": "075678603990",
+      "vinylColor": "Verde translúcido (Brat Green)",
+      "discogsUrl": "https://www.discogs.com/release/33129744-Charli-XCX-Brat-And-Its-Completely-Different",
+      "country": "US"
+    }
   },
   {
     "id": 14,
@@ -311,12 +429,19 @@
     ],
     "featured": false,
     "createdAt": "2026-08-04",
-    "stock": 1,
+    "stock": 0,
     "editionDetails": {
-      "editionYear": 2013,
+      "editionYear": 2018,
       "label": "4AD",
-      "discogsUrl": "https://www.discogs.com/release/4335433-Bauhaus-In-The-Flat-Field"
-    }
+      "discogsUrl": "https://www.discogs.com/release/4335433-Bauhaus-In-The-Flat-Field",
+      "country": "EU",
+      "barcode": "652637290110"
+    },
+    "subgenres": [
+      "New Wave",
+      "Goth Rock",
+      "Post-Punk"
+    ]
   },
   {
     "id": 15,
@@ -326,18 +451,24 @@
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1994,
-    "description": "Reedición remasterizada 180gr de 2012 (Thrill Jockey) del álbum debut de Tortoise. Sellado de fábrica.",
+    "description": "Reedición remasterizada 180gr de 2012 del álbum debut de Tortoise. Sellado de fábrica.",
     "images": [
       "/records/tortoise-tortoise/1.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-04",
-    "stock": 1,
+    "stock": 0,
     "editionDetails": {
       "editionYear": 2012,
       "label": "Thrill Jockey",
-      "discogsUrl": "https://www.discogs.com/release/3719208-Tortoise-Tortoise"
-    }
+      "discogsUrl": "https://www.discogs.com/release/3719208-Tortoise-Tortoise",
+      "country": "US",
+      "barcode": "790377001310"
+    },
+    "preOrder": false,
+    "subgenres": [
+      "Post Rock"
+    ]
   },
   {
     "id": 16,
@@ -347,7 +478,7 @@
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1979,
-    "description": "Reedición 2026 (Superior Viaduct) del álbum debut de This Heat, referencia clave del art rock experimental. Sellado de fábrica.",
+    "description": "Reedición 2026 del álbum debut de This Heat, referencia clave del art rock experimental. Sellado de fábrica.",
     "images": [
       "/records/this-heat-this-heat/1.jpg"
     ],
@@ -357,8 +488,16 @@
     "editionDetails": {
       "editionYear": 2026,
       "label": "Superior Viaduct",
-      "discogsUrl": "https://www.discogs.com/release/37593282-This-Heat-This-Heat"
-    }
+      "discogsUrl": "https://www.discogs.com/release/37593282-This-Heat-This-Heat",
+      "country": "US",
+      "barcode": "850051035144"
+    },
+    "preOrder": true,
+    "subgenres": [
+      "Art Rock",
+      "Post-Punk",
+      "Experimental"
+    ]
   },
   {
     "id": 17,
@@ -372,15 +511,22 @@
     "images": [
       "/records/godspeed-lift-your-skinny-fists/1.jpg"
     ],
-    "featured": false,
-    "createdAt": "2026-08-04",
+    "featured": true,
+    "createdAt": "2026-08-07",
     "stock": 1,
     "editionDetails": {
       "editionYear": 2018,
       "label": "Constellation",
-      "isDouble": true,
-      "discogsUrl": "https://www.discogs.com/release/12404453-Godspeed-You-Black-Emperor-Lift-Your-Skinny-Fists-Like-Antennas-To-Heaven"
-    }
+      "discogsUrl": "https://www.discogs.com/release/12404453-Godspeed-You-Black-Emperor-Lift-Your-Skinny-Fists-Like-Antennas-To-Heaven",
+      "country": "Canadá",
+      "barcode": "666561001216",
+      "isGatefold": true
+    },
+    "discCount": 2,
+    "subgenres": [
+      "Post Rock",
+      "Avant-Garde"
+    ]
   },
   {
     "id": 18,
@@ -395,14 +541,21 @@
       "/records/tortoise-tnt/1.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-04",
+    "createdAt": "2026-08-03",
     "stock": 1,
     "editionDetails": {
-      "editionYear": 2020,
+      "editionYear": 2012,
       "label": "Thrill Jockey",
-      "isDouble": true,
-      "discogsUrl": "https://www.discogs.com/release/17244916-Tortoise-TNT"
-    }
+      "discogsUrl": "https://www.discogs.com/release/17244916-Tortoise-TNT",
+      "country": "US",
+      "barcode": "790377005011"
+    },
+    "preOrder": true,
+    "discCount": 2,
+    "subgenres": [
+      "Post Rock",
+      "Experimental"
+    ]
   },
   {
     "id": 19,
@@ -416,17 +569,25 @@
     "images": [
       "/records/can-tago-mago/1.jpg"
     ],
-    "featured": true,
+    "featured": false,
     "createdAt": "2026-08-04",
     "stock": 1,
     "editionDetails": {
       "editionYear": 2019,
       "label": "Mute / Spoon Records",
-      "isDouble": true,
       "vinylColor": "Naranja",
       "specialEdition": "Edición limitada",
-      "discogsUrl": "https://www.discogs.com/release/14397640-Can-Tago-Mago"
-    }
+      "discogsUrl": "https://www.discogs.com/release/14397640-Can-Tago-Mago",
+      "country": "US",
+      "barcode": "724596951934"
+    },
+    "preOrder": true,
+    "discCount": 2,
+    "subgenres": [
+      "Krautrock",
+      "Experimental",
+      "Avant-Garde"
+    ]
   },
   {
     "id": 20,
@@ -440,37 +601,516 @@
     "images": [
       "/records/pylon-gyrate/1.jpg"
     ],
-    "featured": false,
-    "createdAt": "2026-08-05",
-    "stock": 1,
+    "featured": true,
+    "createdAt": "2026-08-07",
+    "stock": 0,
     "editionDetails": {
       "editionYear": 2020,
       "label": "New West Records",
-      "discogsUrl": "https://www.discogs.com/release/16183824-Pylon-Gyrate"
-    }
+      "discogsUrl": "https://www.discogs.com/release/16183824-Pylon-Gyrate",
+      "barcode": "607396536214"
+    },
+    "subgenres": [
+      "Post-Punk",
+      "New Wave",
+      "Indie Rock"
+    ]
   },
   {
     "id": 21,
     "artist": "American Football",
-    "album": "American Football",
+    "album": "LP4",
     "price": 80000,
     "condition": "Nuevo",
     "genre": "Rock",
-    "year": 1999,
-    "description": "Reedición doble a 45 RPM en vinilo rojo del álbum debut de American Football, disco fundacional del emo y el midwest emo. Sellado de fábrica.",
+    "year": 2026,
+    "description": "Ediciòn doble a 45 RPM en vinilo rojo del último disco de American Football. Sellado de fábrica.",
     "images": [
       "/records/american-football-american-football/1.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-05",
-    "stock": 1,
+    "createdAt": "2026-08-07",
+    "stock": 0,
     "editionDetails": {
       "editionYear": 2026,
       "label": "Polyvinyl Record Company",
-      "isDouble": true,
       "vinylColor": "Rojo",
       "specialEdition": "45 RPM",
-      "discogsUrl": "https://www.discogs.com/release/37221045-American-Football-American-Football"
+      "discogsUrl": "https://www.discogs.com/release/37221045-American-Football-American-Football",
+      "country": "US",
+      "barcode": "644110051516",
+      "isGatefold": true
+    },
+    "discCount": 2,
+    "subgenres": [
+      "Emo",
+      "Midwest Emo",
+      "Math Rock",
+      "Post Rock"
+    ]
+  },
+  {
+    "id": 22,
+    "artist": "Can",
+    "album": "Future Days",
+    "price": 76500,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1973,
+    "description": "Reedición de Future Days. CAN es una de las bandas más influyentes del krautrock y la música experimental. Sellado de fábrica.",
+    "images": [
+      "/records/can-future-days/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-07",
+    "stock": 2,
+    "subgenres": [
+      "Krautrock",
+      "Ambient"
+    ],
+    "editionDetails": {
+      "country": "US",
+      "editionYear": 2021,
+      "vinylColor": "Dorado",
+      "barcode": "724596938560",
+      "label": "Mute / Spoon Records",
+      "discogsUrl": "https://www.discogs.com/release/18531604-Can-Future-Days"
+    }
+  },
+  {
+    "id": 23,
+    "artist": "Air",
+    "album": "Moon Safari",
+    "price": 72000,
+    "stock": 1,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1998,
+    "description": "Disco debut de Air, ícono del downtempo francés de los 90. Disponible a pedido.",
+    "images": [
+      "/records/air-moon-safari/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": false,
+    "subgenres": [
+      "Downtempo",
+      "Synth-pop"
+    ],
+    "editionDetails": {
+      "editionYear": 2015,
+      "label": "Parlophone",
+      "barcode": "0724384497811",
+      "discogsUrl": "https://www.discogs.com/release/7175735-AIR-French-Band-Moon-Safari",
+      "country": "EU"
+    }
+  },
+  {
+    "id": 24,
+    "artist": "Sonic Youth",
+    "album": "Goo",
+    "price": 73000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1990,
+    "description": "Uno de los discos más accesibles de Sonic Youth, con \"Kool Thing\". Disponible a pedido.",
+    "images": [
+      "/records/sonic-youth-goo/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Noise Rock",
+      "Indie Rock",
+      "Experimental"
+    ],
+    "editionDetails": {
+      "editionYear": 2015,
+      "label": "DGC",
+      "barcode": "B0023318-01",
+      "discogsUrl": "https://www.discogs.com/release/8169558-Sonic-Youth-Goo",
+      "country": "EU"
+    }
+  },
+  {
+    "id": 25,
+    "artist": "Massive Attack",
+    "album": "Protection",
+    "price": 74800,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1994,
+    "description": "Segundo álbum de Massive Attack, pilar del trip hop. Disponible a pedido.",
+    "images": [
+      "/records/massive-attack-protection/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Trip Hop",
+      "Downtempo",
+      "Dub"
+    ],
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "Circa / Wild Bunch Records",
+      "barcode": "5700962",
+      "discogsUrl": "https://www.discogs.com/release/9438479-Massive-Attack-Protection",
+      "country": "EU"
+    }
+  },
+  {
+    "id": 26,
+    "artist": "Massive Attack",
+    "album": "Blue Lines",
+    "price": 74800,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1991,
+    "description": "Disco debut de Massive Attack, uno de los cimientos del trip hop. Disponible a pedido.",
+    "images": [
+      "/records/massive-attack-blue-lines/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Trip Hop",
+      "Downtempo"
+    ],
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "Wild Bunch Records / Virgin / Circa",
+      "barcode": "5700960",
+      "discogsUrl": "https://www.discogs.com/release/9442778-Massive-Attack-Blue-Lines",
+      "country": "EU"
+    }
+  },
+  {
+    "id": 27,
+    "artist": "Madonna",
+    "album": "Confessions II",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Pop",
+    "year": 2026,
+    "description": "Confessions II, nuevo álbum de estudio de Madonna. Vinilo doble rosa translúcido, edición deluxe limitada.",
+    "images": [
+      "/records/madonna-confessions/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Dance-Pop",
+      "House",
+      "Progressive House",
+      "Nu-Disco"
+    ],
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2026,
+      "label": "Maverick / Warner Records",
+      "barcode": "093624822417",
+      "vinylColor": "Rosa translúcido",
+      "specialEdition": "Deluxe Edition, edición limitada",
+      "discogsUrl": "https://www.discogs.com/release/37782150-Madonna-Confessions-II",
+      "country": "US"
+    }
+  },
+  {
+    "id": 28,
+    "artist": "Sade",
+    "album": "Stronger Than Pride",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Soul",
+    "year": 1988,
+    "description": "Tercer álbum de Sade, elegancia pura del soul/quiet storm. Disponible a pedido.",
+    "images": [
+      "/records/sade-stronger-than-pride/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Downtempo",
+      "Soul-Jazz"
+    ],
+    "editionDetails": {
+      "editionYear": 2024,
+      "label": "Epic / Sony Music",
+      "barcode": "19658784821",
+      "discogsUrl": "https://www.discogs.com/release/31019386-Sade-Stronger-Than-Pride",
+      "country": "EU"
+    },
+    "discCount": 1
+  },
+  {
+    "id": 29,
+    "artist": "Sonic Youth",
+    "album": "Daydream Nation",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1988,
+    "description": "Obra cumbre de Sonic Youth, disco doble fundamental del rock alternativo. Disponible a pedido.",
+    "images": [
+      "/records/sonic-youth-daydream-nation/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "discCount": 2,
+    "subgenres": [
+      "Noise Rock",
+      "Alternative Rock"
+    ],
+    "editionDetails": {
+      "editionYear": 2014,
+      "label": "Goofin' Records",
+      "discogsUrl": "https://www.discogs.com/release/5746111-Sonic-Youth-Daydream-Nation",
+      "country": "EU",
+      "barcode": "787996801711",
+      "isGatefold": true
+    }
+  },
+  {
+    "id": 30,
+    "artist": "Radiohead",
+    "album": "The Bends",
+    "price": 87000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1995,
+    "description": "Segundo álbum de Radiohead, el salto que los consagró. Disponible a pedido.",
+    "images": [
+      "/records/radiohead-the-bends/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Alternative Rock",
+      "Britpop"
+    ],
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "XL Recordings",
+      "discogsUrl": "https://www.discogs.com/release/23449382-Radiohead-The-Bends",
+      "country": "EU",
+      "barcode": "634904078010"
+    }
+  },
+  {
+    "id": 31,
+    "artist": "Stereolab",
+    "album": "Transient Random-Noise Bursts With Announcements",
+    "price": 90000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Tercer álbum de Stereolab, entre el motorik y el pop experimental. Disponible a pedido.",
+    "images": [
+      "/records/stereolab-transient-random-noise/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Krautrock",
+      "Indie Rock",
+      "Experimental",
+      "Noise Rock"
+    ],
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2019,
+      "label": "Duophonic Ultra High Frequency Disks / Warp Records",
+      "discogsUrl": "https://www.discogs.com/release/13581643-Stereolab-Transient-Random-Noise-Bursts-With-Announcements",
+      "country": "EU",
+      "barcode": "5060384615158"
+    }
+  },
+  {
+    "id": 32,
+    "artist": "Radiohead",
+    "album": "Amnesiac",
+    "price": 94000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2001,
+    "description": "Compañero de Kid A, grabado en las mismas sesiones. Disponible a pedido.",
+    "images": [
+      "/records/radiohead-amnesiac/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Alternative Rock",
+      "Experimental"
+    ],
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "XL Recordings",
+      "isGatefold": true,
+      "discogsUrl": "https://www.discogs.com/release/8712137-Radiohead-Amnesiac",
+      "country": "EU",
+      "barcode": "634904078300"
+    }
+  },
+  {
+    "id": 33,
+    "artist": "Anderson .Paak",
+    "album": "Malibu",
+    "price": 95000,
+    "condition": "Nuevo",
+    "genre": "Soul",
+    "year": 2016,
+    "description": "El álbum que consagró a Anderson .Paak, entre el soul y el hip hop. Disponible a pedido.",
+    "images": [
+      "/records/anderson-paak-malibu/1.jpg",
+      "/records/anderson-paak-malibu/2.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Neo Soul",
+      "Hip Hop"
+    ],
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2026,
+      "label": "OBE",
+      "isGatefold": true,
+      "vinylColor": "Verde azulado y azul (Sea Floor)",
+      "specialEdition": "10th Anniversary, edición limitada",
+      "discogsUrl": "https://www.discogs.com/release/37082841-Anderson-Paak-Malibu",
+      "country": "US",
+      "barcode": "199316418934"
+    }
+  },
+  {
+    "id": 34,
+    "artist": "Swans",
+    "album": "To Be Kind",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2014,
+    "description": "Rock experimental extremo, uno de los discos más aclamados de Swans en su segunda era. Disponible a pedido.",
+    "images": [
+      "/records/swans-to-be-kind/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Post Rock",
+      "Experimental",
+      "Noise Rock"
+    ],
+    "discCount": 3,
+    "editionDetails": {
+      "editionYear": 2014,
+      "label": "Young God Records",
+      "discogsUrl": "https://www.discogs.com/release/5690090-Swans-To-Be-Kind",
+      "country": "US",
+      "barcode": "658457004616"
+    }
+  },
+  {
+    "id": 35,
+    "artist": "Yo La Tengo",
+    "album": "I Can Hear the Heart Beating as One",
+    "price": 96800,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1997,
+    "description": "Uno de los discos más queridos de Yo La Tengo, indie rock sensible y expansivo. Disponible a pedido.",
+    "images": [
+      "/records/yo-la-tengo-heart-beating/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Indie Rock",
+      "Noise Pop"
+    ],
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2015,
+      "label": "Matador",
+      "discogsUrl": "https://www.discogs.com/release/7456309-Yo-La-Tengo-I-Can-Hear-The-Heart-Beating-As-One",
+      "country": "US",
+      "barcode": "744861022206"
+    }
+  },
+  {
+    "id": 36,
+    "artist": "Jamiroquai",
+    "album": "Emergency on Planet Earth",
+    "price": 106700,
+    "condition": "Nuevo",
+    "genre": "Funk",
+    "year": 1993,
+    "description": "Disco debut de Jamiroquai, acid jazz y funk de los 90. Disponible a pedido.",
+    "images": [
+      "/records/jamiroquai-emergency/1.jpg",
+      "/records/jamiroquai-emergency/2.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "Acid Jazz",
+      "Funk"
+    ],
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "Sony Music / Legacy",
+      "barcode": "19658702311",
+      "vinylColor": "Transparente",
+      "specialEdition": "30th Anniversary Edition",
+      "discogsUrl": "https://www.discogs.com/release/24817685-Jamiroquai-Emergency-On-Planet-Earth",
+      "country": "EU"
+    }
+  },
+  {
+    "id": 37,
+    "artist": "Polygon Window (Aphex Twin)",
+    "album": "Surfing On Sine Waves",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1993,
+    "description": "Alias de Aphex Twin para Warp Records, pieza clave del IDM de principios de los 90. Disponible a pedido.",
+    "images": [
+      "/records/polygon-window-surfing-sine-waves/1.jpg",
+      "/records/polygon-window-surfing-sine-waves/2.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-05",
+    "preOrder": true,
+    "subgenres": [
+      "IDM",
+      "Ambient Techno"
+    ],
+    "discCount": 3,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Warp Records",
+      "specialEdition": "Expanded Edition, edición limitada",
+      "discogsUrl": "https://www.discogs.com/release/35194831-Polygon-Window-Surfing-On-Sine-Waves",
+      "country": "EU",
+      "barcode": "5056818803017"
     }
   }
 ]

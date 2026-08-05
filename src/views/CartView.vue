@@ -1,13 +1,49 @@
 <script setup lang="ts">
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { getStock } from '@/types/record'
+import { buildUnavailableMessage, findUnavailableRecordIds } from '@/services/availability'
 
+const router = useRouter()
 const cartStore = useCartStore()
+const checkingAvailability = ref(false)
+
+async function goToCheckout() {
+  if (checkingAvailability.value) return
+  checkingAvailability.value = true
+  try {
+    const unavailableIds = await findUnavailableRecordIds(cartStore.items)
+    if (unavailableIds.size > 0) {
+      const names = cartStore.items
+        .filter((item) => unavailableIds.has(item.record.id))
+        .map((item) => `${item.record.artist} - ${item.record.album}`)
+      for (const id of unavailableIds) {
+        cartStore.removeItem(id)
+      }
+      cartStore.setNotice(buildUnavailableMessage(names, cartStore.items.length > 0))
+      return
+    }
+    cartStore.setNotice(null)
+    router.push('/checkout')
+  } catch {
+    cartStore.setNotice('No pudimos verificar la disponibilidad de tu pedido. Probá de nuevo en un momento.')
+  } finally {
+    checkingAvailability.value = false
+  }
+}
 </script>
 
 <template>
   <div class="mx-auto max-w-4xl px-6 py-12">
     <h1 class="mb-8 text-2xl font-semibold">Carrito</h1>
+
+    <div v-if="cartStore.notice" class="mb-6 flex items-start justify-between gap-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-700">
+      <p>{{ cartStore.notice }}</p>
+      <button type="button" class="shrink-0 text-red-700 hover:text-red-900" aria-label="Cerrar aviso" @click="cartStore.setNotice(null)">
+        ✕
+      </button>
+    </div>
 
     <p v-if="cartStore.items.length === 0" class="text-neutral-500">
       Tu carrito está vacío.
@@ -71,12 +107,14 @@ const cartStore = useCartStore()
               $ {{ cartStore.subtotal.toLocaleString('es-AR') }}
             </span>
           </div>
-          <RouterLink
-            to="/checkout"
-            class="mt-4 block rounded bg-maroon px-6 py-3 text-center text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark"
+          <button
+            type="button"
+            class="mt-4 block w-full rounded bg-maroon px-6 py-3 text-center text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark disabled:cursor-not-allowed disabled:bg-neutral-300"
+            :disabled="checkingAvailability"
+            @click="goToCheckout"
           >
-            Finalizar compra
-          </RouterLink>
+            {{ checkingAvailability ? 'Verificando disponibilidad...' : 'Finalizar compra' }}
+          </button>
         </div>
       </div>
     </div>

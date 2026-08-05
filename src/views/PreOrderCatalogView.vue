@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useRecordsStore } from '@/stores/records'
+import { getFormatLabel } from '@/types/record'
 import { STORE_CONFIG } from '@/config/store'
 
 const recordsStore = useRecordsStore()
@@ -19,9 +20,9 @@ function consultOtherTitles() {
   <div class="mx-auto max-w-6xl px-6 py-12">
     <h1 class="mb-4 text-2xl font-semibold">Catálogo a Pedido</h1>
 
-    <div class="mb-10 rounded-lg bg-cream p-6 text-sm text-neutral-700">
+    <div class="mb-10 rounded-lg bg-cream p-6 text-sm text-neutral-800">
       <p class="mb-3 leading-relaxed">
-        Este catálogo reúne una selección de discos que nos gustaría traer especialmente para vos. Si querés, también podés
+        Este catálogo reúne una selección de discos que nos gustaría traer en próximos pedidos, podés ser el primero en reservar mediante pre-order. También podés
         consultarnos por un título en particular que no aparezca aquí.
       </p>
       <p class="mb-4 leading-relaxed">
@@ -65,7 +66,12 @@ function consultOtherTitles() {
         <p class="text-sm font-medium">{{ record.artist }}</p>
         <p class="text-sm text-neutral-600">{{ record.album }}</p>
         <p class="mt-1 text-sm font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
-        <p class="mt-1 text-xs text-neutral-500">{{ record.genre }}</p>
+        <p class="mt-1 flex items-center gap-2 text-xs text-neutral-500">
+          <span v-if="getFormatLabel(record)" class="rounded-full border border-neutral-300 px-2 py-0.5 font-medium text-neutral-600">
+            {{ getFormatLabel(record) }}
+          </span>
+          <span>{{ record.genre }}</span>
+        </p>
       </article>
     </div>
   </div>

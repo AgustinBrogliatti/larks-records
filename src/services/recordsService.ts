@@ -7,15 +7,19 @@ interface RecordRow {
   album: string
   price: number
   condition: 'Nuevo' | 'Usado'
+  condition_grade: string | null
   genre: string
+  subgenres: string[] | null
   year: number
   description: string
   images: string[]
   featured: boolean
   created_at: string
+  disc_count: number | null
   stock: number
   pre_order: boolean
   edition_details: EditionDetails | null
+  reserved_until: string | null
 }
 
 function mapRow(row: RecordRow): VinylRecord {
@@ -25,16 +29,43 @@ function mapRow(row: RecordRow): VinylRecord {
     album: row.album,
     price: row.price,
     condition: row.condition,
+    conditionGrade: row.condition_grade ?? undefined,
     genre: row.genre,
+    subgenres: row.subgenres ?? undefined,
     year: row.year,
     description: row.description,
     images: row.images,
     featured: row.featured,
     createdAt: row.created_at,
+    discCount: row.disc_count ?? undefined,
     stock: row.stock,
     preOrder: row.pre_order,
     editionDetails: row.edition_details ?? undefined,
+    reservedUntil: row.reserved_until ?? undefined,
   }
+}
+
+// Reserva por 2hs TODOS los discos pedidos a la vez (ver reserve_records() en
+// Supabase). Es todo o nada: si alguno ya no está disponible, no reserva
+// ninguno. Devuelve, para cada id pedido, si quedó reservado.
+export async function reserveRecords(ids: number[]): Promise<{ id: number; reserved: boolean }[]> {
+  if (ids.length === 0) return []
+  const { data, error } = await supabase.rpc('reserve_records', { p_record_ids: ids })
+  if (error) throw new Error(error.message)
+  return (data as { record_id: number; reserved: boolean }[]).map((row) => ({
+    id: row.record_id,
+    reserved: row.reserved,
+  }))
+}
+
+// Trae el estado actual (stock, reserva) de un conjunto de discos, sin
+// reservar nada. Se usa para chequear disponibilidad antes de avanzar del
+// carrito al checkout, o antes de confirmar la compra.
+export async function getRecordsByIds(ids: number[]): Promise<VinylRecord[]> {
+  if (ids.length === 0) return []
+  const { data, error } = await supabase.from('records').select('*').in('id', ids)
+  if (error) throw new Error(error.message)
+  return (data as RecordRow[]).map(mapRow)
 }
 
 export async function getAllRecords(): Promise<VinylRecord[]> {

@@ -5,8 +5,9 @@ export type RecordCondition = 'Nuevo' | 'Usado'
 export interface EditionDetails {
   editionYear?: number
   label?: string
+  // País de prensado/edición de esta edición puntual (no necesariamente el país de origen de la banda).
+  country?: string
   vinylColor?: string
-  isDouble?: boolean
   isGatefold?: boolean
   specialEdition?: string
   barcode?: string
@@ -20,17 +21,26 @@ export interface VinylRecord {
   album: string
   price: number
   condition: RecordCondition
+  // Grado de estado para usados (escala estándar de vinilos): M, NM, EX, VG+, VG, G+, G, P.
+  // Solo tiene sentido cuando condition es "Usado".
+  conditionGrade?: string
   genre: string
+  // Estilos más específicos dentro del género (ej. "Post Punk", "Krautrock"). Opcional.
+  subgenres?: string[]
   year: number
   description: string
   images: string[]
   featured?: boolean
   createdAt?: string
   editionDetails?: EditionDetails
+  // Cantidad de vinilos que trae la edición. Sin definir o 1 = simple (no se muestra nada en la UI).
+  discCount?: number
   // Cantidad disponible. Si no se especifica, se asume 1 (la mayoría son piezas únicas). 0 = vendido.
   stock?: number
   // true = disco "a pedido": no hay stock físico, se consulta disponibilidad y se reserva con seña.
   preOrder?: boolean
+  // Reserva temporal (2hs) mientras se confirma un pago. Se pone al finalizar una compra.
+  reservedUntil?: string
 }
 
 export function getStock(record: VinylRecord): number {
@@ -39,4 +49,21 @@ export function getStock(record: VinylRecord): number {
 
 export function isSoldOut(record: VinylRecord): boolean {
   return getStock(record) === 0
+}
+
+export function isReserved(record: VinylRecord): boolean {
+  if (!record.reservedUntil) return false
+  return new Date(record.reservedUntil).getTime() > Date.now()
+}
+
+export function getGenreLabel(record: VinylRecord): string {
+  return record.genre
+}
+
+// undefined cuando es simple (1 vinilo o sin definir): no hay nada que destacar en la UI.
+export function getFormatLabel(record: VinylRecord): string | undefined {
+  if (!record.discCount || record.discCount <= 1) return undefined
+  if (record.discCount === 2) return 'Doble'
+  if (record.discCount === 3) return 'Triple'
+  return `${record.discCount}x LP`
 }

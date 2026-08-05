@@ -10,6 +10,6 @@ export const STORE_CONFIG = {
   contactEmail: 'larks.records@gmail.com',
   address: 'Calle 14 1238, La Plata, Buenos Aires, Argentina',
   instagramUrl: 'https://www.instagram.com/larks.records/',
-  shippingToBranch: 6358,
-  shippingToHome: 9548,
+  shippingToBranch: 6300,
+  shippingToHome: 9500,
 }

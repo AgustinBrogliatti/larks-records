@@ -9,6 +9,7 @@ interface CartItem {
 
 interface CartState {
   items: CartItem[]
+  notice: string | null
 }
 
 const STORAGE_KEY = 'larks-records-cart'
@@ -25,6 +26,7 @@ function loadFromStorage(): CartItem[] {
 export const useCartStore = defineStore('cart', {
   state: (): CartState => ({
     items: loadFromStorage(),
+    notice: null,
   }),
 
   getters: {
@@ -51,6 +53,10 @@ export const useCartStore = defineStore('cart', {
     removeItem(recordId: number) {
       this.items = this.items.filter((item) => item.record.id !== recordId)
       this.persist()
+    },
+
+    setNotice(message: string | null) {
+      this.notice = message
     },
 
     clear() {

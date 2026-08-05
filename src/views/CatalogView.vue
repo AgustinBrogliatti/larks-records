@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
 import { useRecordsStore } from '@/stores/records'
-import { isSoldOut } from '@/types/record'
+import { useCartStore } from '@/stores/cart'
+import { getFormatLabel, isReserved, isSoldOut } from '@/types/record'
 
 const recordsStore = useRecordsStore()
+const cartStore = useCartStore()
 
 onMounted(() => {
   recordsStore.fetchRecords()
@@ -13,6 +15,13 @@ onMounted(() => {
 <template>
   <div class="mx-auto max-w-6xl px-6 py-12">
     <h1 class="mb-8 text-2xl font-semibold">Catálogo</h1>
+
+    <div v-if="cartStore.notice" class="mb-6 flex items-start justify-between gap-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-700">
+      <p>{{ cartStore.notice }}</p>
+      <button type="button" class="shrink-0 text-red-700 hover:text-red-900" aria-label="Cerrar aviso" @click="cartStore.setNotice(null)">
+        ✕
+      </button>
+    </div>
 
     <div class="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-b border-neutral-200 pb-8">
       <div>
@@ -79,7 +88,7 @@ onMounted(() => {
           v-for="record in recordsStore.filteredRecords"
           :key="record.id"
           class="catalog-card group flex flex-col rounded-lg border border-neutral-200 bg-neutral-50/70 p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-          :class="isSoldOut(record) ? 'opacity-60' : ''"
+          :class="isSoldOut(record) || isReserved(record) ? 'opacity-60' : ''"
         >
           <RouterLink :to="{ name: 'record-detail', params: { id: record.id } }" class="relative overflow-hidden rounded-lg">
             <img
@@ -94,19 +103,25 @@ onMounted(() => {
             >
               Vendido
             </span>
+            <span
+              v-else-if="isReserved(record)"
+              class="absolute left-2 top-2 rounded-full bg-neutral-900/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white"
+            >
+              Reservado
+            </span>
           </RouterLink>
           <p class="text-sm font-medium">{{ record.artist }}</p>
           <p class="text-sm text-neutral-600">{{ record.album }}</p>
           <p class="mt-1 text-sm font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
-          <p class="mt-1 flex items-center gap-2 text-xs">
-            <span
-              v-if="record.condition === 'Nuevo'"
-              class="rounded-full border border-maroon/20 bg-maroon/10 px-2 py-0.5 font-medium text-maroon"
-            >
+          <p class="mt-1 flex flex-wrap items-center gap-2 text-xs">
+            <span v-if="record.condition === 'Nuevo'" class="rounded-full border border-maroon/20 bg-maroon/10 px-2 py-0.5 font-medium text-maroon">
               Sellado
             </span>
-            <span v-else class="font-medium text-neutral-600">
-              {{ record.condition }}
+            <span v-else class="text-neutral-600">
+              Usado
+            </span>
+            <span v-if="getFormatLabel(record)" class="rounded-full border border-neutral-300 bg-neutral-100 px-2 py-0.5 font-medium text-neutral-600">
+              {{ getFormatLabel(record) }}
             </span>
             <span class="text-neutral-500">{{ record.genre }}</span>
           </p>

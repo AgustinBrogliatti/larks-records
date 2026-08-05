@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
-import { getStock, isSoldOut } from '@/types/record'
+import { getFormatLabel, getStock, isReserved, isSoldOut } from '@/types/record'
 import type { VinylRecord } from '@/types/record'
 import { STORE_CONFIG } from '@/config/store'
 
@@ -20,13 +20,14 @@ const justAdded = ref(false)
 let hideToastTimeout: ReturnType<typeof setTimeout> | undefined
 
 const soldOut = computed(() => (record.value ? isSoldOut(record.value) : false))
+const reserved = computed(() => (record.value ? isReserved(record.value) : false))
 const isPreOrder = computed(() => record.value?.preOrder === true)
 // El tope es el stock total del disco, no lo que ya tengas en el carrito:
 // tener el disco en tu carrito no lo deja "sin stock" para vos.
 const maxAddable = computed(() => (record.value ? getStock(record.value) : 0))
 
 function addToCart() {
-  if (!record.value || soldOut.value) return
+  if (!record.value || soldOut.value || reserved.value) return
   cartStore.addItem(record.value, quantity.value)
   justAdded.value = true
   clearTimeout(hideToastTimeout)
@@ -74,17 +75,28 @@ async function loadRecord() {
 onMounted(loadRecord)
 watch(() => props.id, loadRecord)
 
+const formatLabel = computed(() => (record.value ? getFormatLabel(record.value) : undefined))
+
 const editionRows = computed(() => {
-  const details = record.value?.editionDetails
-  if (!details) return []
+  if (!record.value) return []
+  const details = record.value.editionDetails
   const rows: { label: string; value: string }[] = []
-  if (details.editionYear) rows.push({ label: 'Año de edición', value: String(details.editionYear) })
-  if (details.label) rows.push({ label: 'Sello', value: details.label })
-  if (details.vinylColor) rows.push({ label: 'Color de vinilo', value: details.vinylColor })
-  if (details.isDouble) rows.push({ label: 'Formato', value: 'Vinilo doble' })
-  if (details.isGatefold) rows.push({ label: 'Sobre', value: 'Gatefold' })
-  if (details.specialEdition) rows.push({ label: 'Edición', value: details.specialEdition })
-  if (details.barcode) rows.push({ label: 'Código de barras', value: details.barcode })
+
+  if (details?.country) rows.push({ label: 'País', value: details.country })
+  if (details?.editionYear) rows.push({ label: 'Año', value: String(details.editionYear) })
+  if (details?.label) rows.push({ label: 'Sello', value: details.label })
+
+  const formatParts: string[] = []
+  if (formatLabel.value) formatParts.push(`Vinilo ${formatLabel.value.toLowerCase()}`)
+  if (details?.isGatefold) formatParts.push('Gatefold')
+  if (details?.vinylColor) formatParts.push(details.vinylColor)
+  if (formatParts.length > 0) rows.push({ label: 'Formato', value: formatParts.join(' · ') })
+  if (details?.specialEdition) rows.push({ label: 'Edición especial', value: details.specialEdition })
+  if (details?.extras?.length) rows.push({ label: 'Incluye', value: details.extras.join(', ') })
+  if (record.value.genre) rows.push({ label: 'Género', value: record.value.genre })
+  if (record.value.subgenres?.length) rows.push({ label: 'Subgéneros', value: record.value.subgenres.join(', ') })
+  if (record.value.year) rows.push({ label: 'Lanzamiento', value: String(record.value.year) })
+  if (details?.barcode) rows.push({ label: 'Código de barras', value: details.barcode })
   return rows
 })
 </script>
@@ -120,7 +132,27 @@ const editionRows = computed(() => {
 
       <div>
         <p class="text-sm uppercase tracking-wide text-neutral-500">{{ record.artist }}</p>
-        <h1 class="mt-1 text-2xl font-semibold">{{ record.album }}</h1>
+        <div class="mt-1 flex flex-wrap items-center gap-3">
+          <h1 class="text-2xl font-semibold">{{ record.album }}</h1>
+          <span
+            v-if="record.condition === 'Nuevo'"
+            class="rounded-full border border-maroon/20 bg-maroon/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-maroon"
+          >
+            Nuevo
+          </span>
+          <span
+            v-else-if="record.condition === 'Usado'"
+            class="rounded-full border border-neutral-300 bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600"
+          >
+            Usado{{ record.conditionGrade ? ` · ${record.conditionGrade}` : '' }}
+          </span>
+          <span
+            v-if="formatLabel"
+            class="rounded-full border border-neutral-300 bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600"
+          >
+            {{ formatLabel }}
+          </span>
+        </div>
         <p class="mt-4 text-xl font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
         <p class="mt-2 text-sm text-neutral-500">Con Transferencia o Efectivo</p>
 
@@ -133,13 +165,21 @@ const editionRows = computed(() => {
             Consultar por WhatsApp
           </button>
           <p class="mt-3 text-sm text-neutral-500">
-            Este disco es a pedido: no está en stock. Se consigue por encargue — la reserva se confirma con una
+            Este disco es a pedido: no está en stock. Se solicita a pedido — la reserva se confirma con una
             seña y demora aproximadamente 15 días hábiles en llegar.
           </p>
         </div>
         <p v-else-if="soldOut" class="mt-6 inline-block rounded bg-neutral-200 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neutral-500">
           Vendido
         </p>
+        <div v-else-if="reserved" class="mt-6">
+          <p class="inline-block rounded bg-neutral-200 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neutral-500">
+            Reservado
+          </p>
+          <p class="mt-3 text-sm text-neutral-500">
+            Alguien más está finalizando la compra de este disco. Si no se confirma, vuelve a estar disponible en poco tiempo.
+          </p>
+        </div>
         <div v-else class="mt-6 flex items-stretch gap-3">
           <div class="flex items-center rounded border border-neutral-300">
             <button
