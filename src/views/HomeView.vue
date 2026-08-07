@@ -21,7 +21,7 @@ onMounted(() => {
             <h1>
               <img src="/logo-white.png" alt="Larks Records" class="mx-auto h-auto w-full max-w-md sm:max-w-lg md:max-w-xl" />
             </h1>
-            <p class="mt-5 text-lg font-medium text-white">Tienda virtual de vinilos</p>
+            <p class="mt-5 text-lg font-medium text-white">Tienda virtual de vinilos con base en La Plata</p>
           </div>
 
           <div class="mt-8 flex w-full flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">

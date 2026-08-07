@@ -27,12 +27,12 @@ interface ShippingOption {
 }
 
 const shippingOptions: ShippingOption[] = [
-  { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: STORE_CONFIG.address },
+  { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: "Zona Plaza Moreno" },
   {
     value: 'pickup-caba',
     label: 'Retirar en CABA (zona Retiro)',
     cost: 0,
-    note: 'Av. Leandro Alem y Av. Córdoba, CABA. (Coordinar por whatsapp)',
+    note: 'Av. Leandro Alem y Av. Córdoba, CABA. (Consultar disponibilidad)',
   },
   {
     value: 'branch',

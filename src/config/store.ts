@@ -10,7 +10,7 @@ export const STORE_CONFIG = {
   contactEmail: 'larks.records@gmail.com',
   // Dirección aproximada a propósito (cruce de calles, no la puerta exacta) —
   // esto se muestra públicamente en el footer y en el checkout.
-  address: 'Calle 14 y 58, La Plata, Buenos Aires, Argentina',
+  address: 'La Plata, Buenos Aires, Argentina',
   instagramUrl: 'https://www.instagram.com/larks.records/',
   shippingToBranch: 6300,
   shippingToHome: 9500,
