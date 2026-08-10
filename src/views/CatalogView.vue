@@ -44,7 +44,7 @@ onMounted(() => {
         </div>
       </div>
 
-      <div class="ml-auto flex items-end gap-4">
+      <div class="flex items-end gap-4">
         <div>
           <label for="price-sort" class="mb-2 block text-xs font-medium uppercase tracking-wide text-neutral-500">
             Ordenar por precio

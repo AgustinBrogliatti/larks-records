@@ -1,7 +1,26 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
+// El navegador tiene su propio sistema de restauración de scroll (history.scrollRestoration
+// = 'auto' por default) que compite con el nuestro: al navegar, "clampea" el scroll viejo
+// al alto de la página nueva ANTES de que Vue termine de renderizar — por eso una página
+// corta podía cargar scrolleada hasta el pie. Lo apagamos para que el scrollBehavior de
+// abajo sea la única fuente de verdad.
+if ('scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual'
+}
+
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  // Esperamos un tick a que el DOM esté listo (y las imágenes hayan reservado su alto)
+  // antes de mover el scroll: si lo hacemos antes, la página todavía puede crecer y el
+  // resultado queda desalineado.
+  scrollBehavior(_to, _from, savedPosition) {
+    return new Promise((resolve) => {
+      setTimeout(() => {
+        resolve(savedPosition ?? { top: 0 })
+      }, 150)
+    })
+  },
   routes: [
     {
       path: '/',

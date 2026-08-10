@@ -13,8 +13,13 @@ onMounted(() => {
 <template>
   <div class="mx-auto max-w-6xl px-6 py-12">
     <section class="mb-16 overflow-hidden rounded-2xl border border-neutral-200 shadow-[0_8px_30px_rgba(0,0,0,0.06)]">
-      <div class="relative min-h-[480px] w-full overflow-hidden">
-        <img src="/banner.jpg" alt="Larks Records" class="absolute inset-0 h-full w-full object-cover" />
+      <div class="relative min-h-[480px] w-full overflow-hidden bg-neutral-800">
+        <img
+          src="/banner.jpg"
+          alt="Larks Records"
+          fetchpriority="high"
+          class="absolute inset-0 h-full w-full object-cover"
+        />
         <div class="absolute inset-0 bg-black/45" />
         <div class="relative flex h-full min-h-[480px] flex-col items-center justify-center px-6 py-14 text-center">
           <div class="max-w-3xl rounded-xl bg-black/35 px-6 py-8 shadow-lg backdrop-blur-[2px] sm:px-8 sm:py-10">
