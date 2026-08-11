@@ -269,13 +269,23 @@ async function confirmOrder() {
           </div>
           <div v-if="requiresShippingDetails" class="rounded border border-neutral-200 bg-neutral-50 p-4">
             <div class="grid gap-3 md:grid-cols-2">
-              <div v-if="isHomeDelivery" class="md:col-span-2">
+              <div v-if="isHomeDelivery">
                 <label for="customer-street" class="mb-1 block text-xs text-neutral-500">Calle</label>
                 <input
                   id="customer-street"
                   v-model="customerStreet"
                   type="text"
                   placeholder="Calle, altura, piso, dpto"
+                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                />
+              </div>
+              <div v-else-if="isBranchDelivery">
+                <label for="customer-branch-name" class="mb-1 block text-xs text-neutral-500">Nombre de sucursal</label>
+                <input
+                  id="customer-branch-name"
+                  v-model="customerBranchName"
+                  type="text"
+                  placeholder="Sucursal San Martín"
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                 />
               </div>
@@ -306,16 +316,6 @@ async function confirmOrder() {
                   v-model="customerPostalCode"
                   type="text"
                   placeholder="5152"
-                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
-                />
-              </div>
-              <div v-if="isBranchDelivery">
-                <label for="customer-branch-name" class="mb-1 block text-xs text-neutral-500">Nombre de sucursal</label>
-                <input
-                  id="customer-branch-name"
-                  v-model="customerBranchName"
-                  type="text"
-                  placeholder="Sucursal San Martín"
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                 />
               </div>
