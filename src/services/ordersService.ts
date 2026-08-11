@@ -4,6 +4,7 @@ interface OrderCustomer {
   name: string
   phone: string
   email: string
+  street?: string
   locality?: string
   province?: string
   postalCode?: string

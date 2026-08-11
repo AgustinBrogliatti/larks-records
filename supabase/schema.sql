@@ -96,6 +96,7 @@ create table if not exists orders (
   shipping_method text not null,
   shipping_label text not null,
   shipping_cost numeric not null default 0,
+  street text,
   locality text,
   province text,
   postal_code text,
@@ -137,12 +138,12 @@ begin
   insert into orders (
     customer_name, customer_phone, customer_email,
     shipping_method, shipping_label, shipping_cost,
-    locality, province, postal_code, branch_name,
+    street, locality, province, postal_code, branch_name,
     subtotal, total
   ) values (
     p_customer->>'name', p_customer->>'phone', p_customer->>'email',
     p_shipping->>'method', p_shipping->>'label', v_shipping_cost,
-    p_customer->>'locality', p_customer->>'province', p_customer->>'postalCode', p_customer->>'branchName',
+    p_customer->>'street', p_customer->>'locality', p_customer->>'province', p_customer->>'postalCode', p_customer->>'branchName',
     v_subtotal, v_subtotal + v_shipping_cost
   )
   returning id into v_order_id;

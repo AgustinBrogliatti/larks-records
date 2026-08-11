@@ -58,6 +58,7 @@ Migraciones aplicadas hasta ahora:
 - [`migration_005_upsert_catalog.sql`](./migration_005_upsert_catalog.sql) — agrega una unique constraint en `(artist, album)`, necesaria para que `seed.sql` pueda hacer upsert en vez de truncate + insert (ver punto 4). **Corré esta antes de volver a pegar un `seed.sql` regenerado.** Si tira error de duplicados, corré antes [`fix_duplicate_records.sql`](./fix_duplicate_records.sql) (limpia copias repetidas de una misma edición anterior, sin tocar el registro de ventas).
 - [`migration_006_order_status_automation.sql`](./migration_006_order_status_automation.sql) — agrega un trigger que, al cambiar `orders.status`, actualiza solo los discos de ese pedido en `records` (ver punto 6).
 - [`migration_007_extend_reservation_24h.sql`](./migration_007_extend_reservation_24h.sql) — extiende la reserva temporal del checkout de 2hs a 24hs (más realista para una transferencia bancaria real). **Todavía no corrida.**
+- [`migration_008_add_street.sql`](./migration_008_add_street.sql) — agrega `street` (calle, altura, piso, depto) a `orders`, que faltaba para poder entregar los envíos a domicilio. **Todavía no corrida.**
 
 ## 6. Ver el registro de ventas
 

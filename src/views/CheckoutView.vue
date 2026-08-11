@@ -61,6 +61,7 @@ const requiresShippingDetails = computed(() => isHomeDelivery.value || isBranchD
 const customerName = ref('')
 const customerPhone = ref('')
 const customerEmail = ref('')
+const customerStreet = ref('')
 const customerLocality = ref('')
 const customerProvince = ref('')
 const customerPostalCode = ref('')
@@ -75,6 +76,7 @@ const canConfirm = computed(
       (customerLocality.value.trim().length > 0 &&
         customerProvince.value.trim().length > 0 &&
         customerPostalCode.value.trim().length > 0 &&
+        (!isHomeDelivery.value || customerStreet.value.trim().length > 0) &&
         (!isBranchDelivery.value || customerBranchName.value.trim().length > 0))),
 )
 
@@ -121,6 +123,7 @@ function buildWhatsAppMessage(): string {
     `Email: ${customerEmail.value}`,
     ...(requiresShippingDetails.value
       ? [
+          ...(isHomeDelivery.value ? [`Calle: ${customerStreet.value}`] : []),
           `Localidad: ${customerLocality.value}`,
           `Provincia: ${customerProvince.value}`,
           `Código postal: ${customerPostalCode.value}`,
@@ -182,6 +185,7 @@ async function confirmOrder() {
           name: customerName.value,
           phone: customerPhone.value,
           email: customerEmail.value,
+          street: customerStreet.value,
           locality: customerLocality.value,
           province: customerProvince.value,
           postalCode: customerPostalCode.value,
@@ -209,7 +213,7 @@ async function confirmOrder() {
       name: customerName.value,
       phone: customerPhone.value,
       email: customerEmail.value,
-      address: '',
+      address: customerStreet.value,
       locality: customerLocality.value,
       province: customerProvince.value,
       postalCode: customerPostalCode.value,
@@ -265,6 +269,16 @@ async function confirmOrder() {
           </div>
           <div v-if="requiresShippingDetails" class="rounded border border-neutral-200 bg-neutral-50 p-4">
             <div class="grid gap-3 md:grid-cols-2">
+              <div v-if="isHomeDelivery" class="md:col-span-2">
+                <label for="customer-street" class="mb-1 block text-xs text-neutral-500">Calle</label>
+                <input
+                  id="customer-street"
+                  v-model="customerStreet"
+                  type="text"
+                  placeholder="Calle, altura, piso, dpto"
+                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                />
+              </div>
               <div>
                 <label for="customer-locality" class="mb-1 block text-xs text-neutral-500">Localidad</label>
                 <input
