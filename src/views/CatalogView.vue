@@ -2,7 +2,7 @@
 import { onMounted } from 'vue'
 import { useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
-import { getFormatLabel, isReserved, isSoldOut } from '@/types/record'
+import RecordCard from '@/components/RecordCard.vue'
 
 const recordsStore = useRecordsStore()
 const cartStore = useCartStore()
@@ -84,48 +84,7 @@ onMounted(() => {
       </p>
 
       <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4">
-        <article
-          v-for="record in recordsStore.filteredRecords"
-          :key="record.id"
-          class="catalog-card group flex flex-col rounded-lg border border-neutral-200 bg-neutral-50/70 p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)]"
-          :class="isSoldOut(record) || isReserved(record) ? 'opacity-60' : ''"
-        >
-          <RouterLink :to="{ name: 'record-detail', params: { id: record.id } }" class="relative overflow-hidden rounded-lg">
-            <img
-              :src="record.images[0]"
-              :alt="`${record.artist} - ${record.album}`"
-              class="catalog-card-image mb-3 aspect-square w-full rounded object-cover"
-              loading="lazy"
-            />
-            <span
-              v-if="isSoldOut(record)"
-              class="absolute left-2 top-2 rounded-full bg-neutral-900/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white"
-            >
-              Vendido
-            </span>
-            <span
-              v-else-if="isReserved(record)"
-              class="absolute left-2 top-2 rounded-full bg-neutral-900/85 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white"
-            >
-              Reservado
-            </span>
-          </RouterLink>
-          <p class="text-sm font-medium">{{ record.artist }}</p>
-          <p class="text-sm text-neutral-600">{{ record.album }}</p>
-          <p class="mt-1 text-sm font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
-          <p class="mt-1 flex flex-wrap items-center gap-2 text-xs">
-            <span v-if="record.condition === 'Nuevo'" class="rounded-full border border-maroon/20 bg-maroon/10 px-2 py-0.5 font-medium text-maroon">
-              Sellado
-            </span>
-            <span v-else class="text-neutral-600">
-              Usado
-            </span>
-            <span v-if="getFormatLabel(record)" class="rounded-full border border-neutral-300 bg-neutral-100 px-2 py-0.5 font-medium text-neutral-600">
-              {{ getFormatLabel(record) }}
-            </span>
-            <span class="text-neutral-500">{{ record.genre }}</span>
-          </p>
-        </article>
+        <RecordCard v-for="record in recordsStore.filteredRecords" :key="record.id" :record="record" />
       </div>
     </template>
   </div>

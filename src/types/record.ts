@@ -60,6 +60,18 @@ export function getGenreLabel(record: VinylRecord): string {
   return record.genre
 }
 
+// El subgénero es más específico y útil para quien busca ("Trip Hop" en vez de
+// "Electrónica"), así que se prioriza sobre el género cuando existe.
+export function getDisplayGenre(record: VinylRecord): string {
+  return record.subgenres?.[0] ?? record.genre
+}
+
+// Pieza única a punto de agotarse. No aplica a "a pedido": ahí el stock no
+// representa una unidad física en el local, es solo un dato del catálogo.
+export function isLastUnit(record: VinylRecord): boolean {
+  return !record.preOrder && getStock(record) === 1 && !isSoldOut(record)
+}
+
 // undefined cuando es simple (1 vinilo o sin definir): no hay nada que destacar en la UI.
 export function getFormatLabel(record: VinylRecord): string | undefined {
   if (!record.discCount || record.discCount <= 1) return undefined

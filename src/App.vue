@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Footer from '@/components/Footer.vue'
 import SearchBar from '@/components/SearchBar.vue'
+import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton.vue'
 import { useCartStore } from '@/stores/cart'
 
 const cartStore = useCartStore()
@@ -61,5 +62,6 @@ const cartStore = useCartStore()
     </main>
 
     <Footer />
+    <WhatsAppFloatingButton />
   </div>
 </template>

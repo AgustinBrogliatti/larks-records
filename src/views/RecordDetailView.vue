@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
-import { getFormatLabel, getStock, isReserved, isSoldOut } from '@/types/record'
+import { getFormatLabel, getStock, isLastUnit, isReserved, isSoldOut } from '@/types/record'
 import type { VinylRecord } from '@/types/record'
 import { STORE_CONFIG } from '@/config/store'
 
@@ -21,6 +21,7 @@ let hideToastTimeout: ReturnType<typeof setTimeout> | undefined
 
 const soldOut = computed(() => (record.value ? isSoldOut(record.value) : false))
 const reserved = computed(() => (record.value ? isReserved(record.value) : false))
+const lastUnit = computed(() => (record.value ? isLastUnit(record.value) : false))
 const isPreOrder = computed(() => record.value?.preOrder === true)
 // El tope es el stock total del disco, no lo que ya tengas en el carrito:
 // tener el disco en tu carrito no lo deja "sin stock" para vos.
@@ -34,6 +35,17 @@ function addToCart() {
   hideToastTimeout = setTimeout(() => {
     justAdded.value = false
   }, 6000)
+}
+
+function consultBeforeBuying() {
+  if (!record.value) return
+  const message = [
+    'Hola! Tengo una consulta antes de comprar este disco:',
+    '',
+    `${record.value.artist} - ${record.value.album} ($ ${record.value.price.toLocaleString('es-AR')})`,
+  ].join('\n')
+  const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`
+  window.open(waUrl, '_blank', 'noopener,noreferrer')
 }
 
 function consultPreOrder() {
@@ -167,8 +179,8 @@ const editionRows = computed(() => {
             Consultar por WhatsApp
           </button>
           <p class="mt-3 text-sm text-neutral-500">
-            Este disco es a pedido: no está en stock. Se solicita a pedido — la reserva se confirma con una
-            seña y demora aproximadamente 15 días hábiles en llegar.
+            Este disco es a pedido: no está en stock. Se reserva con una
+            seña y demora aproximadamente 15 días hábiles en llegar. Precio referencial sujeto a tipo de cambio.
           </p>
         </div>
         <p v-else-if="soldOut" class="mt-6 inline-block rounded bg-neutral-200 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neutral-500">
@@ -182,37 +194,49 @@ const editionRows = computed(() => {
             Alguien más está finalizando la compra de este disco. Si no se confirma, vuelve a estar disponible en poco tiempo.
           </p>
         </div>
-        <div v-else class="mt-6 flex items-stretch gap-3">
-          <div class="flex items-center rounded border border-neutral-300">
+        <div v-else class="mt-6">
+          <p v-if="lastUnit" class="mb-3 flex items-center gap-2 text-sm font-medium text-maroon">
+            <span class="h-1.5 w-1.5 rounded-full bg-cream" />
+            Última unidad disponible — copia única, sin reposición garantizada.
+          </p>
+          <div class="flex items-stretch gap-3">
+            <div class="flex items-center rounded border border-neutral-300">
+              <button
+                type="button"
+                class="px-3 py-2 text-neutral-500 hover:text-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label="Restar cantidad"
+                :disabled="quantity <= 1"
+                @click="quantity = Math.max(1, quantity - 1)"
+              >
+                −
+              </button>
+              <span class="min-w-[2ch] text-center text-sm">{{ quantity }}</span>
+              <button
+                type="button"
+                class="px-3 py-2 text-neutral-500 hover:text-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label="Sumar cantidad"
+                :disabled="quantity >= maxAddable"
+                @click="quantity = Math.min(maxAddable, quantity + 1)"
+              >
+                +
+              </button>
+            </div>
             <button
               type="button"
-              class="px-3 py-2 text-neutral-500 hover:text-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
-              aria-label="Restar cantidad"
-              :disabled="quantity <= 1"
-              @click="quantity = Math.max(1, quantity - 1)"
+              class="flex-1 rounded bg-maroon px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark"
+              @click="addToCart"
             >
-              −
-            </button>
-            <span class="min-w-[2ch] text-center text-sm">{{ quantity }}</span>
-            <button
-              type="button"
-              class="px-3 py-2 text-neutral-500 hover:text-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
-              aria-label="Sumar cantidad"
-              :disabled="quantity >= maxAddable"
-              @click="quantity = Math.min(maxAddable, quantity + 1)"
-            >
-              +
+              Agregar al carrito
             </button>
           </div>
-          <button
-            type="button"
-            class="flex-1 rounded bg-maroon px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark"
-            @click="addToCart"
-          >
-            Agregar al carrito
-          </button>
+          <p class="mt-3 text-sm text-neutral-500">
+            ¿Dudas antes de comprar?
+            <button type="button" class="text-maroon underline hover:text-maroon-dark" @click="consultBeforeBuying">
+              Consultanos por WhatsApp
+            </button>
+          </p>
         </div>
-        
+
         <p class="mt-6 leading-relaxed text-neutral-700">{{ record.description }}</p>
 
         <div v-if="editionRows.length || record.editionDetails?.discogsUrl" class="mt-8 border-t border-neutral-200 pt-6">
