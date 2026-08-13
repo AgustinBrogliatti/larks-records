@@ -1629,5 +1629,64 @@
     "subgenres": [
       "Trip Hop"
     ]
+  },
+  {
+    "id": 55,
+    "artist": "Moby",
+    "album": "Play",
+    "price": 110000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1999,
+    "description": "El disco que catapultó a Moby al mainstream, mezclando samples de blues y gospel de campo (Alan Lomax) con producción electrónica e himnos como \"Porcelain\", \"Natural Blues\" y \"Honey\". Esta es la edición limitada de 2016, prensada por Optimal Media en Alemania — la reedición en vinilo más buscada de Play por su calidad de corte y prensado. Sellado de fábrica.",
+    "images": [
+      "/records/moby-play/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-13",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "Mute / BMG",
+      "discogsUrl": "https://www.discogs.com/release/8465720-Moby-Play",
+      "country": "Europe",
+      "barcode": "5016025311729",
+      "specialEdition": "180 gramos — Edición limitada, prensada por Optimal Media GmbH"
+    },
+    "subgenres": [
+      "Breakbeat",
+      "Leftfield",
+      "Downtempo",
+      "Trip Hop"
+    ]
+  },
+  {
+    "id": 56,
+    "artist": "Tool",
+    "album": "Undertow",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Álbum debut de Tool, producido junto a Sylvia Massy: un disco denso y oscuro que sentó las bases del metal progresivo de la banda, con \"Sober\" y \"Prison Sex\" como puntas de lanza. Reedición en vinilo doble de 2006 (Volcano / Tool Dissectional). Sellado de fábrica.",
+    "images": [
+      "/records/tool-undertow/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-13",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2006,
+      "label": "Volcano / Tool Dissectional",
+      "discogsUrl": "https://www.discogs.com/release/1157598-Tool-Undertow",
+      "country": "US",
+      "barcode": "614223105215"
+    },
+    "subgenres": [
+      "Hard Rock",
+      "Prog Rock"
+    ]
   }
 ]
