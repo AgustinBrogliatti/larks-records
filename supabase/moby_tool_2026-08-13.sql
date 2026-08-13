@@ -22,5 +22,12 @@ on conflict (artist, album) do update set
   pre_order = excluded.pre_order,
   edition_details = excluded.edition_details;
 
--- Costo de cada disco: todavía no lo pasaste, cargalo cuando quieras en
--- Table Editor > record_costs (record_id + cost) — ver punto 7 del README.
+-- Costo de cada disco (ver record_costs / migration_009_profit_tracking.sql).
+insert into record_costs (record_id, cost)
+select r.id, v.cost
+from records r
+join (values
+  ('Moby', 'Play', 85302),
+  ('Tool', 'Undertow', 58560)
+) as v(artist, album, cost) on v.artist = r.artist and v.album = r.album
+on conflict (record_id) do update set cost = excluded.cost, updated_at = now();
