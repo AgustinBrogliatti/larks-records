@@ -28,6 +28,25 @@ function sortSoldLast(records: VinylRecord[]): VinylRecord[] {
   return [...records].sort((a, b) => Number(isSoldOut(a)) - Number(isSoldOut(b)))
 }
 
+// Por defecto, lo cargado más recientemente aparece primero.
+function sortNewestFirst(records: VinylRecord[]): VinylRecord[] {
+  return [...records].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
+}
+
+// Aplica el filtro de Estado y el orden por precio (o "Relevancia" = más nuevo primero)
+// compartidos entre el Catálogo y el Catálogo a Pedido.
+function applyConditionAndSort(
+  records: VinylRecord[],
+  conditionFilter: ConditionFilter,
+  priceSort: PriceSort,
+): VinylRecord[] {
+  let results = conditionFilter === 'all' ? records : records.filter((r) => r.condition === conditionFilter)
+  if (priceSort === 'price-asc') results = [...results].sort((a, b) => a.price - b.price)
+  else if (priceSort === 'price-desc') results = [...results].sort((a, b) => b.price - a.price)
+  else results = sortNewestFirst(results)
+  return sortSoldLast(results)
+}
+
 export const useRecordsStore = defineStore('records', {
   state: (): RecordsState => ({
     records: [],
@@ -42,34 +61,28 @@ export const useRecordsStore = defineStore('records', {
   getters: {
     // El catálogo a pedido es una lista aparte: nunca se mezcla con el catálogo en stock.
     catalogRecords: (state): VinylRecord[] => state.records.filter((r) => !r.preOrder),
-    preOrderRecords: (state): VinylRecord[] => state.records.filter((r) => r.preOrder),
+    preOrderRecords(): VinylRecord[] {
+      return applyConditionAndSort(
+        this.records.filter((r: VinylRecord) => r.preOrder),
+        this.conditionFilter,
+        this.priceSort,
+      )
+    },
     featuredRecords(): VinylRecord[] {
       return sortSoldLast(this.catalogRecords.filter((r: VinylRecord) => r.featured))
     },
     latestRecords() {
-      return (limit = 6): VinylRecord[] =>
-        sortSoldLast(
-          [...this.catalogRecords].sort((a: VinylRecord, b: VinylRecord) =>
-            (b.createdAt ?? '').localeCompare(a.createdAt ?? ''),
-          ),
-        ).slice(0, limit)
+      return (limit = 6): VinylRecord[] => sortSoldLast(sortNewestFirst(this.catalogRecords)).slice(0, limit)
     },
     hasActiveFilters: (state): boolean => state.conditionFilter !== 'all' || state.priceSort !== 'none',
     filteredRecords(): VinylRecord[] {
       const query = normalize(this.searchQuery.trim())
-      const results = this.catalogRecords.filter((record: VinylRecord) => {
-        if (query) {
-          const matchesQuery = [record.artist, record.album, record.genre].some((field) =>
-            normalize(field).includes(query),
+      const results = query
+        ? this.catalogRecords.filter((record: VinylRecord) =>
+            [record.artist, record.album, record.genre].some((field) => normalize(field).includes(query)),
           )
-          if (!matchesQuery) return false
-        }
-        if (this.conditionFilter !== 'all' && record.condition !== this.conditionFilter) return false
-        return true
-      })
-      if (this.priceSort === 'price-asc') results.sort((a: VinylRecord, b: VinylRecord) => a.price - b.price)
-      if (this.priceSort === 'price-desc') results.sort((a: VinylRecord, b: VinylRecord) => b.price - a.price)
-      return sortSoldLast(results)
+        : this.catalogRecords
+      return applyConditionAndSort(results, this.conditionFilter, this.priceSort)
     },
   },
 

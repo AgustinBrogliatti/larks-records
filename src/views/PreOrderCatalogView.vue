@@ -44,10 +44,58 @@ function consultOtherTitles() {
       </div>
     </div>
 
+    <div class="mb-10 flex flex-wrap items-end justify-between gap-x-8 gap-y-5 border-b border-neutral-200 pb-8">
+      <div>
+        <p class="mb-2 text-xs font-medium uppercase tracking-wide text-neutral-500">Estado</p>
+        <div class="flex gap-2">
+          <button
+            v-for="option in ['all', 'Nuevo', 'Usado'] as const"
+            :key="option"
+            type="button"
+            class="rounded-full border px-4 py-1.5 text-sm transition"
+            :class="
+              recordsStore.conditionFilter === option
+                ? 'border-maroon bg-maroon text-white'
+                : 'border-neutral-300 text-neutral-600 hover:border-maroon'
+            "
+            @click="recordsStore.conditionFilter = option"
+          >
+            {{ option === 'all' ? 'Todos' : option }}
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-end gap-4">
+        <div>
+          <label for="preorder-price-sort" class="mb-2 block text-xs font-medium uppercase tracking-wide text-neutral-500">
+            Ordenar por precio
+          </label>
+          <select
+            id="preorder-price-sort"
+            v-model="recordsStore.priceSort"
+            class="rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm focus:border-maroon focus:outline-none"
+          >
+            <option value="none">Relevancia</option>
+            <option value="price-asc">Menor a mayor</option>
+            <option value="price-desc">Mayor a menor</option>
+          </select>
+        </div>
+
+        <button
+          v-if="recordsStore.hasActiveFilters"
+          type="button"
+          class="text-sm text-neutral-500 underline hover:text-maroon"
+          @click="recordsStore.resetFilters()"
+        >
+          Limpiar filtros
+        </button>
+      </div>
+    </div>
+
     <p v-if="recordsStore.loading" class="text-neutral-500">Cargando discos...</p>
     <p v-else-if="recordsStore.error" class="text-red-600">{{ recordsStore.error }}</p>
     <p v-else-if="recordsStore.preOrderRecords.length === 0" class="text-neutral-500">
-      Por ahora no tenemos discos a pedido publicados.
+      No encontramos discos a pedido que coincidan con los filtros seleccionados.
     </p>
 
     <div v-else class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4">
