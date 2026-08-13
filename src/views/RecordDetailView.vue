@@ -161,6 +161,12 @@ const editionRows = computed(() => {
             Usado{{ record.conditionGrade ? ` · ${record.conditionGrade}` : '' }}
           </span>
           <span
+            v-if="isPreOrder"
+            class="rounded-full border border-maroon/20 bg-maroon/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-maroon"
+          >
+            A pedido
+          </span>
+          <span
             v-if="formatLabel"
             class="rounded-full border border-neutral-300 bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600"
           >
@@ -176,7 +182,7 @@ const editionRows = computed(() => {
             class="rounded bg-maroon px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark"
             @click="consultPreOrder"
           >
-            Consultar por WhatsApp
+            Encargar por WhatsApp
           </button>
           <p class="mt-3 text-sm text-neutral-500">
             Este disco es a pedido: no está en stock. Se reserva con una

@@ -59,6 +59,7 @@ Migraciones aplicadas hasta ahora:
 - [`migration_006_order_status_automation.sql`](./migration_006_order_status_automation.sql) — agrega un trigger que, al cambiar `orders.status`, actualiza solo los discos de ese pedido en `records` (ver punto 6).
 - [`migration_007_extend_reservation_24h.sql`](./migration_007_extend_reservation_24h.sql) — extiende la reserva temporal del checkout de 2hs a 24hs (más realista para una transferencia bancaria real). **Todavía no corrida.**
 - [`migration_008_add_street.sql`](./migration_008_add_street.sql) — agrega `street` (calle, altura, piso, depto) a `orders`, que faltaba para poder entregar los envíos a domicilio. **Todavía no corrida.**
+- [`migration_009_profit_tracking.sql`](./migration_009_profit_tracking.sql) — agrega la tabla `record_costs` y las vistas `sales_profit` / `sales_summary` para calcular ganancia (ver punto 7). **Todavía no corrida.**
 
 ## 6. Ver el registro de ventas
 
@@ -69,5 +70,16 @@ Cada vez que alguien termina el checkout, además de abrirse WhatsApp con el com
 - **`confirmado`** → resta la cantidad vendida al `stock` de cada disco y limpia `reserved_until` (pasa de "Reservado" a "Vendido" en la web, o vuelve a haber stock si tenías más de una unidad).
 - **`cancelado`** → solo limpia `reserved_until`, sin tocar `stock` — el disco vuelve a estar disponible para la venta porque nunca se llegó a concretar.
 - **`pendiente`** → no dispara nada, es el estado inicial mientras esperás el comprobante.
+
+## 7. Ver la ganancia de las ventas
+
+El costo de cada disco vive en **Table Editor > record_costs** — una tabla aparte de `records`, sin lectura pública (nunca se expone a la web, ni siquiera indirectamente). Para cargar el costo de un disco: agregá una fila con `record_id` (el id del disco en `records`, lo ves en esa misma tabla) y `cost`.
+
+Con eso cargado, dos vistas ya calculadas te esperan en **Table Editor**:
+
+- **`sales_profit`** — el detalle, un renglón por disco vendido (solo pedidos `confirmado`): precio de venta, costo y ganancia de ese ítem puntual.
+- **`sales_summary`** — el resumen: cantidad de pedidos confirmados, facturación total, ganancia total, y `items_missing_cost` (cuántos ítems vendidos todavía no tienen costo cargado — esos no suman a la ganancia hasta que lo completes).
+
+No hace falta que cargues el costo antes de vender — podés hacerlo después, incluso para ventas ya confirmadas: `sales_profit` recalcula sola apenas complete el `record_costs` correspondiente. Para ventas nuevas, el costo queda "fotografiado" en el momento de la venta (por si más adelante corregís el costo de ese disco en el catálogo, no te cambia retroactivamente la ganancia ya calculada).
 
 No hace falta tocar `records` a mano en ningún caso — alcanza con cambiar el estado del pedido. Un detalle: si confirmás un pedido y después le cambiás el estado de nuevo (a mano, por error), al volver a marcarlo `confirmado` se resta el stock una segunda vez. En el uso normal (marcás `confirmado` una sola vez, cuando llega la transferencia) esto no pasa.

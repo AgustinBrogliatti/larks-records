@@ -9,7 +9,7 @@
 # Ejemplos:
 #   scripts/optimize-image.sh ~/Desktop/voodoo.jpeg dangelo-voodoo
 #   scripts/optimize-image.sh ~/Desktop/fotos-genesis genesis-nursery-cryme
-#    scripts/optimize-image.sh ~/Documents/LarksRecords/pre-order/drop_2/xxxx bauhaus-1979
+#   scripts/optimize-image.sh ~/Documents/LarksRecords/pre-order/drop_2/xxxx bauhaus-1979
 #
 # El segundo argumento es el nombre de carpeta dentro de public/records/
 # (así queda /records/<carpeta-destino>/1.jpg, 2.jpg, etc. — esa es la ruta

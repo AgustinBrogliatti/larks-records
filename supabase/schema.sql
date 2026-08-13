@@ -114,10 +114,23 @@ create table if not exists order_items (
   artist text not null,
   album text not null,
   unit_price numeric not null,
+  -- Foto del costo al momento de la venta (ver record_costs más abajo).
+  unit_cost numeric,
   quantity integer not null
 );
 
 alter table order_items enable row level security;
+
+-- Costo de cada disco, para calcular ganancia. NO va como columna en
+-- records porque esa tabla tiene lectura pública — esta tabla queda sin
+-- ninguna policy, invisible para la clave anon, igual que orders.
+create table if not exists record_costs (
+  record_id bigint primary key references records(id) on delete cascade,
+  cost numeric not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table record_costs enable row level security;
 
 create or replace function create_order(p_customer jsonb, p_shipping jsonb, p_items jsonb)
 returns bigint
@@ -130,6 +143,8 @@ declare
   v_subtotal numeric := 0;
   v_shipping_cost numeric := coalesce((p_shipping->>'cost')::numeric, 0);
   v_item jsonb;
+  v_record_id bigint;
+  v_unit_cost numeric;
 begin
   select coalesce(sum((item->>'unitPrice')::numeric * (item->>'quantity')::integer), 0)
   into v_subtotal
@@ -150,13 +165,17 @@ begin
 
   for v_item in select * from jsonb_array_elements(p_items)
   loop
-    insert into order_items (order_id, record_id, artist, album, unit_price, quantity)
+    v_record_id := (v_item->>'recordId')::bigint;
+    select cost into v_unit_cost from record_costs where record_id = v_record_id;
+
+    insert into order_items (order_id, record_id, artist, album, unit_price, unit_cost, quantity)
     values (
       v_order_id,
-      (v_item->>'recordId')::bigint,
+      v_record_id,
       v_item->>'artist',
       v_item->>'album',
       (v_item->>'unitPrice')::numeric,
+      v_unit_cost,
       (v_item->>'quantity')::integer
     );
   end loop;
@@ -166,6 +185,32 @@ end;
 $$;
 
 grant execute on function create_order(jsonb, jsonb, jsonb) to anon;
+
+-- Ganancia por disco vendido (solo pedidos confirmados). Sin grant a anon:
+-- invisible para la clave pública, igual que orders.
+create or replace view sales_profit as
+select
+  oi.id as order_item_id,
+  oi.order_id,
+  o.created_at,
+  oi.artist,
+  oi.album,
+  oi.quantity,
+  oi.unit_price,
+  coalesce(oi.unit_cost, rc.cost) as unit_cost,
+  oi.quantity * (oi.unit_price - coalesce(oi.unit_cost, rc.cost, 0)) as profit
+from order_items oi
+join orders o on o.id = oi.order_id
+left join record_costs rc on rc.record_id = oi.record_id
+where o.status = 'confirmado';
+
+create or replace view sales_summary as
+select
+  count(distinct order_id) as confirmed_orders,
+  count(*) filter (where unit_cost is null) as items_missing_cost,
+  sum(unit_price * quantity) as total_revenue,
+  sum(profit) as total_profit
+from sales_profit;
 
 -- Automatiza records al cambiar el estado de un pedido en el Table Editor:
 -- confirmado resta stock y limpia la reserva, cancelado solo libera la

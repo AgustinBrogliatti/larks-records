@@ -20,18 +20,28 @@ function consultOtherTitles() {
   <div class="mx-auto max-w-6xl px-6 py-12">
     <h1 class="mb-4 text-2xl font-semibold">Catálogo a Pedido</h1>
 
-    <div class="mb-10 rounded-lg bg-cream p-6 text-neutral-900">
-      <p class="mb-4 text-base font-medium leading-relaxed">
-        Encargá discos que te interesen de la lista. Precio referencial sujeto a tipo de cambio — entrega
-        estimada, 15 días hábiles.
-      </p>
-      <button
-        type="button"
-        class="rounded border border-maroon px-4 py-2 text-sm font-semibold uppercase tracking-wide text-maroon transition hover:bg-maroon hover:text-white"
-        @click="consultOtherTitles"
-      >
-        Consultar por otros títulos
-      </button>
+    <div class="relative mb-10 overflow-hidden rounded-lg bg-maroon px-6 py-8 text-white sm:px-10">
+      <img
+        src="/favicon.png"
+        alt=""
+        aria-hidden="true"
+        class="pointer-events-none absolute -right-10 -top-12 h-48 w-48 opacity-15 sm:h-64 sm:w-64"
+      />
+      <div class="relative flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cream">Buscás algo puntual?</p>
+          <h2 class="mt-1 max-w-md text-xl font-semibold leading-snug sm:text-2xl">
+            ¿No está en el catálogo? Te lo conseguimos.
+          </h2>
+        </div>
+        <button
+          type="button"
+          class="shrink-0 rounded-full bg-cream px-6 py-3 text-sm font-semibold uppercase tracking-wide text-neutral-900 transition hover:bg-white"
+          @click="consultOtherTitles"
+        >
+          Consultá por tu disco a pedido!
+        </button>
+      </div>
     </div>
 
     <p v-if="recordsStore.loading" class="text-neutral-500">Cargando discos...</p>

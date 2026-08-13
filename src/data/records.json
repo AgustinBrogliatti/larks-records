@@ -561,13 +561,14 @@
     "id": 19,
     "artist": "Can",
     "album": "Tago Mago",
-    "price": 96000,
+    "price": 98000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1971,
     "description": "Reedición limitada, remasterizada y en vinilo naranja de 2019, del disco emblema del krautrock. Sellado de fábrica.",
     "images": [
-      "/records/can-tago-mago/1.jpg"
+      "/records/can-tago-mago/1.jpg",
+      "/records/can-tago-mago/2.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-04",
@@ -1451,6 +1452,182 @@
     "preOrder": true,
     "subgenres": [
       "Conscious"
+    ]
+  },
+  {
+    "id": 49,
+    "artist": "Miles Davis",
+    "album": "Bitches Brew",
+    "price": 88000,
+    "condition": "Nuevo",
+    "genre": "Jazz",
+    "year": 1970,
+    "description": "Obra maestra del jazz eléctrico, disco bisagra que abrió la puerta al jazz-fusion. Sellado de fábrica.",
+    "images": [
+      "/records/miles-bitches-brew/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-12",
+    "discCount": 2,
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "Columbia / Legacy / Sony Music",
+      "discogsUrl": "https://www.discogs.com/release/10676630-Miles-Davis-Bitches-Brew",
+      "country": "Europe",
+      "barcode": "888751119017",
+      "isGatefold": true,
+      "specialEdition": "180 gramos"
+    },
+    "preOrder": true,
+    "subgenres": [
+      "Fusion"
+    ]
+  },
+  {
+    "id": 50,
+    "artist": "Miles Davis",
+    "album": "Kind Of Blue",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Jazz",
+    "year": 1959,
+    "description": "El disco de jazz más vendido de la historia, cumbre del jazz modal. Sellado de fábrica.",
+    "images": [
+      "/records/miles-kind-of-blue/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-12",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "De Agostini / Columbia",
+      "discogsUrl": "https://www.discogs.com/release/8011801-Miles-Davis-Kind-Of-Blue",
+      "country": "UK",
+      "specialEdition": "180 gramos, edición de la colección Jazz At 33⅓ rpm"
+    },
+    "preOrder": true,
+    "subgenres": [
+      "Modal"
+    ]
+  },
+  {
+    "id": 51,
+    "artist": "Miles Davis",
+    "album": "In A Silent Way",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Jazz",
+    "year": 1969,
+    "description": "Disco bisagra entre el jazz acústico y el jazz-fusion eléctrico de Miles Davis. Sellado de fábrica.",
+    "images": [
+      "/records/miles-silent/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-12",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2015,
+      "label": "Columbia / Legacy",
+      "discogsUrl": "https://www.discogs.com/release/7682704-Miles-Davis-In-A-Silent-Way",
+      "country": "Worldwide",
+      "barcode": "888751119413",
+      "specialEdition": "180 gramos"
+    },
+    "preOrder": true,
+    "subgenres": [
+      "Post Bop",
+      "Fusion",
+      "Modal"
+    ]
+  },
+  {
+    "id": 52,
+    "artist": "Jamiroquai",
+    "album": "The Return Of The Space Cowboy",
+    "price": 112000,
+    "condition": "Nuevo",
+    "genre": "Funk",
+    "year": 1994,
+    "description": "Segundo álbum de Jamiroquai, con \"Space Cowboy\" y \"Half The Man\". Sellado de fábrica.",
+    "images": [
+      "/records/jamiroquai-return/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-12",
+    "discCount": 2,
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2024,
+      "label": "Sony Music",
+      "discogsUrl": "https://www.discogs.com/release/32038208-Jamiroquai-The-Return-Of-The-Space-Cowboy",
+      "country": "EU",
+      "barcode": "0198028071413",
+      "isGatefold": true,
+      "vinylColor": "Gris marmolado (Moon Grey)",
+      "specialEdition": "30th Anniversary Edition, edición limitada"
+    },
+    "preOrder": true,
+    "subgenres": [
+      "Acid Jazz",
+      "Funk"
+    ]
+  },
+  {
+    "id": 53,
+    "artist": "Funkadelic",
+    "album": "Maggot Brain",
+    "price": 92400,
+    "condition": "Nuevo",
+    "genre": "Funk",
+    "year": 1971,
+    "description": "Obra cumbre de Funkadelic, con el legendario solo de guitarra de Eddie Hazel en el tema título. Sellado de fábrica.",
+    "images": [
+      "/records/funkadelik-maggot-brain/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-12",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2026,
+      "label": "Org Music",
+      "country": "US",
+      "vinylColor": "Rojo (edición Armageddon)",
+      "specialEdition": "Armageddon Red Vinyl, remasterizado de cinta analógica"
+    },
+    "preOrder": true,
+    "subgenres": [
+      "Psychedelic Soul",
+      "Funk Rock"
+    ]
+  },
+  {
+    "id": 54,
+    "artist": "Portishead",
+    "album": "Dummy",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1994,
+    "description": "Disco debut de Portishead y pieza fundacional del trip hop, con la voz de Beth Gibbons sobre bases cinematográficas y samples de jazz. Ganador del Mercury Prize 1995, uno de los discos más influyentes de los años 90. Sellado de fábrica.",
+    "images": [
+      "/records/portishead-dummy/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-12",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2014,
+      "label": "Go! Beat",
+      "discogsUrl": "https://www.discogs.com/release/6326631-Portishead-Dummy",
+      "country": "UK",
+      "barcode": "602537972050",
+      "isGatefold": true,
+      "specialEdition": "180 gramos"
+    },
+    "preOrder": true,
+    "subgenres": [
+      "Trip Hop"
     ]
   }
 ]

@@ -67,11 +67,14 @@ const customerProvince = ref('')
 const customerPostalCode = ref('')
 const customerBranchName = ref('')
 
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const isEmailValid = computed(() => emailPattern.test(customerEmail.value.trim()))
+
 const canConfirm = computed(
   () =>
     customerName.value.trim().length > 0 &&
     customerPhone.value.trim().length > 0 &&
-    customerEmail.value.trim().length > 0 &&
+    isEmailValid.value &&
     (!requiresShippingDetails.value ||
       (customerLocality.value.trim().length > 0 &&
         customerProvince.value.trim().length > 0 &&
@@ -254,6 +257,7 @@ async function confirmOrder() {
               v-model="customerPhone"
               type="tel"
               placeholder="Ej: 11 2852-5065"
+              maxlength="25"
               class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
             />
           </div>
@@ -266,6 +270,9 @@ async function confirmOrder() {
               placeholder="tu@email.com"
               class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
             />
+            <p v-if="customerEmail.trim().length > 0 && !isEmailValid" class="mt-1 text-xs text-red-600">
+              Ingresá un email válido.
+            </p>
           </div>
           <div v-if="requiresShippingDetails" class="rounded border border-neutral-200 bg-neutral-50 p-4">
             <div class="grid gap-3 md:grid-cols-2">
