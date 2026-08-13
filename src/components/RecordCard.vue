@@ -43,6 +43,12 @@ const displayGenre = computed(() => getDisplayGenre(props.record))
         A pedido
       </span>
       <span
+        v-else-if="record.comingSoon"
+        class="absolute left-2 top-2 rounded-full bg-maroon/90 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white"
+      >
+        Próximo ingreso
+      </span>
+      <span
         v-else-if="lastUnit"
         class="absolute left-2 top-2 flex items-center gap-1.5 rounded-full bg-neutral-900/75 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide text-white"
       >

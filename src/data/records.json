@@ -550,7 +550,7 @@
       "country": "US",
       "barcode": "790377005011"
     },
-    "preOrder": true,
+    "comingSoon": true,
     "discCount": 2,
     "subgenres": [
       "Post Rock",
@@ -666,6 +666,7 @@
     "featured": false,
     "createdAt": "2026-08-07",
     "stock": 2,
+    "comingSoon": true,
     "subgenres": [
       "Krautrock",
       "Ambient"
@@ -1506,7 +1507,7 @@
       "country": "UK",
       "specialEdition": "180 gramos, edición de la colección Jazz At 33⅓ rpm"
     },
-    "preOrder": true,
+    "comingSoon": true,
     "subgenres": [
       "Modal"
     ]
@@ -1534,7 +1535,7 @@
       "barcode": "888751119413",
       "specialEdition": "180 gramos"
     },
-    "preOrder": true,
+    "comingSoon": true,
     "subgenres": [
       "Post Bop",
       "Fusion",

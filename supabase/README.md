@@ -60,6 +60,7 @@ Migraciones aplicadas hasta ahora:
 - [`migration_007_extend_reservation_24h.sql`](./migration_007_extend_reservation_24h.sql) — extiende la reserva temporal del checkout de 2hs a 24hs (más realista para una transferencia bancaria real). **Todavía no corrida.**
 - [`migration_008_add_street.sql`](./migration_008_add_street.sql) — agrega `street` (calle, altura, piso, depto) a `orders`, que faltaba para poder entregar los envíos a domicilio. **Todavía no corrida.**
 - [`migration_009_profit_tracking.sql`](./migration_009_profit_tracking.sql) — agrega la tabla `record_costs` y las vistas `sales_profit` / `sales_summary` para calcular ganancia (ver punto 7). **Todavía no corrida.**
+- [`migration_010_coming_soon.sql`](./migration_010_coming_soon.sql) — agrega `coming_soon` a `records`, para discos que ya conseguiste y están en camino pero todavía no se pueden comprar (ver punto 8).
 
 ## 6. Ver el registro de ventas
 
@@ -83,3 +84,9 @@ Con eso cargado, dos vistas ya calculadas te esperan en **Table Editor**:
 No hace falta que cargues el costo antes de vender — podés hacerlo después, incluso para ventas ya confirmadas: `sales_profit` recalcula sola apenas complete el `record_costs` correspondiente. Para ventas nuevas, el costo queda "fotografiado" en el momento de la venta (por si más adelante corregís el costo de ese disco en el catálogo, no te cambia retroactivamente la ganancia ya calculada).
 
 No hace falta tocar `records` a mano en ningún caso — alcanza con cambiar el estado del pedido. Un detalle: si confirmás un pedido y después le cambiás el estado de nuevo (a mano, por error), al volver a marcarlo `confirmado` se resta el stock una segunda vez. En el uso normal (marcás `confirmado` una sola vez, cuando llega la transferencia) esto no pasa.
+
+## 8. Discos "próximo ingreso"
+
+Para un disco que ya conseguiste y está en camino, pero todavía no querés vender directo (por ejemplo, mientras confirmás que llega bien): marcá `coming_soon = true` en **Table Editor > records**. En la web aparece con el badge "Próximo ingreso" y, en vez de poder agregarse al carrito, muestra un botón "Reservar por WhatsApp".
+
+Es parecido a `pre_order` ("a pedido") pero con una diferencia clave: `pre_order` es para discos que ni siquiera tenés todavía (hay que encargarlos), mientras que `coming_soon` es para discos que ya compraste y solo estás esperando que lleguen. Cuando el disco efectivamente llega, editá esa fila y poné `coming_soon = false` — vuelve a ser un disco normal, comprable desde el carrito.

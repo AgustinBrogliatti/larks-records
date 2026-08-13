@@ -21,6 +21,9 @@ create table if not exists records (
   disc_count integer,
   stock integer not null default 1,
   pre_order boolean not null default false,
+  -- Ya lo conseguimos y está en camino, pero todavía no se puede comprar directo:
+  -- se reserva por WhatsApp. A diferencia de pre_order, no hay que encargarlo.
+  coming_soon boolean not null default false,
   edition_details jsonb,
   -- Reserva temporal (24hs) al finalizar una compra, para que dos personas no
   -- reserven el mismo disco mientras se confirma el pago. Ver reserve_records().

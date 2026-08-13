@@ -39,6 +39,9 @@ export interface VinylRecord {
   stock?: number
   // true = disco "a pedido": no hay stock físico, se consulta disponibilidad y se reserva con seña.
   preOrder?: boolean
+  // true = "próximo ingreso": ya lo conseguimos y está en camino, pero todavía no se puede
+  // comprar directo — se reserva por WhatsApp, igual que "a pedido" pero sin tener que encargarlo.
+  comingSoon?: boolean
   // Reserva temporal (24hs) mientras se confirma un pago. Se pone al finalizar una compra.
   reservedUntil?: string
 }
@@ -66,10 +69,10 @@ export function getDisplayGenre(record: VinylRecord): string {
   return record.subgenres?.[0] ?? record.genre
 }
 
-// Pieza única a punto de agotarse. No aplica a "a pedido": ahí el stock no
-// representa una unidad física en el local, es solo un dato del catálogo.
+// Pieza única a punto de agotarse. No aplica a "a pedido" ni "próximo ingreso":
+// ahí el stock no representa una unidad física ya disponible en el local.
 export function isLastUnit(record: VinylRecord): boolean {
-  return !record.preOrder && getStock(record) === 1 && !isSoldOut(record)
+  return !record.preOrder && !record.comingSoon && getStock(record) === 1 && !isSoldOut(record)
 }
 
 // undefined cuando es simple (1 vinilo o sin definir): no hay nada que destacar en la UI.

@@ -23,6 +23,7 @@ const soldOut = computed(() => (record.value ? isSoldOut(record.value) : false))
 const reserved = computed(() => (record.value ? isReserved(record.value) : false))
 const lastUnit = computed(() => (record.value ? isLastUnit(record.value) : false))
 const isPreOrder = computed(() => record.value?.preOrder === true)
+const isComingSoon = computed(() => record.value?.comingSoon === true)
 // El tope es el stock total del disco, no lo que ya tengas en el carrito:
 // tener el disco en tu carrito no lo deja "sin stock" para vos.
 const maxAddable = computed(() => (record.value ? getStock(record.value) : 0))
@@ -56,6 +57,17 @@ function consultPreOrder() {
     `${record.value.artist} - ${record.value.album} ($ ${record.value.price.toLocaleString('es-AR')})`,
     '',
     '¿Podés confirmarme si está disponible?',
+  ].join('\n')
+  const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`
+  window.open(waUrl, '_blank', 'noopener,noreferrer')
+}
+
+function reserveComingSoon() {
+  if (!record.value) return
+  const message = [
+    'Hola! Quiero reservar este disco que está por llegar:',
+    '',
+    `${record.value.artist} - ${record.value.album} ($ ${record.value.price.toLocaleString('es-AR')})`,
   ].join('\n')
   const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`
   window.open(waUrl, '_blank', 'noopener,noreferrer')
@@ -167,6 +179,12 @@ const editionRows = computed(() => {
             A pedido
           </span>
           <span
+            v-if="isComingSoon"
+            class="rounded-full border border-maroon/20 bg-maroon/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-maroon"
+          >
+            Próximo ingreso
+          </span>
+          <span
             v-if="formatLabel"
             class="rounded-full border border-neutral-300 bg-neutral-100 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600"
           >
@@ -187,6 +205,18 @@ const editionRows = computed(() => {
           <p class="mt-3 text-sm text-neutral-500">
             Este disco es a pedido: no está en stock. Se reserva con una
             seña y demora aproximadamente 15 días hábiles en llegar. Precio referencial sujeto a tipo de cambio.
+          </p>
+        </div>
+        <div v-else-if="isComingSoon" class="mt-6">
+          <button
+            type="button"
+            class="rounded bg-maroon px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark"
+            @click="reserveComingSoon"
+          >
+            Reservar por WhatsApp
+          </button>
+          <p class="mt-3 text-sm text-neutral-500">
+            Ya lo conseguimos y está en camino. Todavía no se puede comprar directo — reservalo por WhatsApp y te avisamos apenas llega.
           </p>
         </div>
         <p v-else-if="soldOut" class="mt-6 inline-block rounded bg-neutral-200 px-4 py-2 text-sm font-semibold uppercase tracking-wide text-neutral-500">

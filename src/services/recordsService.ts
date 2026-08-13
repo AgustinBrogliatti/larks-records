@@ -18,6 +18,7 @@ interface RecordRow {
   disc_count: number | null
   stock: number
   pre_order: boolean
+  coming_soon: boolean
   edition_details: EditionDetails | null
   reserved_until: string | null
 }
@@ -40,6 +41,7 @@ function mapRow(row: RecordRow): VinylRecord {
     discCount: row.disc_count ?? undefined,
     stock: row.stock,
     preOrder: row.pre_order,
+    comingSoon: row.coming_soon,
     editionDetails: row.edition_details ?? undefined,
     reservedUntil: row.reserved_until ?? undefined,
   }
