@@ -538,19 +538,21 @@
     "year": 1998,
     "description": "Reedición doble de 2020 (Thrill Jockey). Sellado de fábrica.",
     "images": [
-      "/records/tortoise-tnt/1.jpg"
+      "/records/tortoise-tnt/1.jpg",
+      "/records/tortoise-tnt/2.jpg",
+      "/records/tortoise-tnt/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-03",
     "stock": 1,
     "editionDetails": {
-      "editionYear": 2012,
+      "editionYear": 2016,
       "label": "Thrill Jockey",
-      "discogsUrl": "https://www.discogs.com/release/17244916-Tortoise-TNT",
+      "discogsUrl": "https://www.discogs.com/release/8024994-Tortoise-TNT",
       "country": "US",
-      "barcode": "790377005011"
+      "barcode": "790377005011",
+      "isGatefold": true
     },
-    "comingSoon": true,
     "discCount": 2,
     "subgenres": [
       "Post Rock",
@@ -661,12 +663,12 @@
     "description": "Reedición de Future Days. CAN es una de las bandas más influyentes del krautrock y la música experimental. Sellado de fábrica.",
     "images": [
       "/records/can-future-days/1.jpg",
-      "/records/can-future-days/2.jpg"
+      "/records/can-future-days/2.jpg",
+      "/records/can-future-days/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-07",
     "stock": 2,
-    "comingSoon": true,
     "subgenres": [
       "Krautrock",
       "Ambient"
@@ -677,6 +679,7 @@
       "vinylColor": "Dorado",
       "barcode": "724596938560",
       "label": "Mute / Spoon Records",
+      "specialEdition": "Tapa embossed",
       "discogsUrl": "https://www.discogs.com/release/18531604-Can-Future-Days"
     }
   },
@@ -915,13 +918,14 @@
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1993,
-    "description": "Tercer álbum de Stereolab, entre el motorik y el pop experimental. Disponible a pedido.",
+    "description": "Tercer álbum de Stereolab, entre el motorik y el pop experimental.",
     "images": [
-      "/records/stereolab-transient-random-noise/1.jpg"
+      "/records/stereolab-transient-random-noise/1.jpg",
+      "/records/stereolab-transient-random-noise/2.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
-    "preOrder": true,
+    "stock": 0,
     "subgenres": [
       "Krautrock",
       "Indie Rock",
@@ -1465,7 +1469,10 @@
     "year": 1970,
     "description": "Obra maestra del jazz eléctrico, disco bisagra que abrió la puerta al jazz-fusion. Sellado de fábrica.",
     "images": [
-      "/records/miles-bitches-brew/1.jpg"
+      "/records/miles-bitches-brew/1.jpg",
+      "/records/miles-bitches-brew/2.jpg",
+      "/records/miles-bitches-brew/3.jpg",
+      "/records/miles-bitches-brew/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-12",
@@ -1480,7 +1487,6 @@
       "isGatefold": true,
       "specialEdition": "180 gramos"
     },
-    "preOrder": true,
     "subgenres": [
       "Fusion"
     ]
@@ -1501,13 +1507,13 @@
     "createdAt": "2026-08-12",
     "stock": 1,
     "editionDetails": {
-      "editionYear": 2016,
-      "label": "De Agostini / Columbia",
-      "discogsUrl": "https://www.discogs.com/release/8011801-Miles-Davis-Kind-Of-Blue",
-      "country": "UK",
-      "specialEdition": "180 gramos, edición de la colección Jazz At 33⅓ rpm"
+      "editionYear": 2015,
+      "label": "Columbia / Legacy / Sony Music",
+      "discogsUrl": "https://www.discogs.com/release/21542230-Miles-Davis-Kind-Of-Blue",
+      "country": "Europe",
+      "barcode": "888751119215",
+      "specialEdition": "180 gramos"
     },
-    "comingSoon": true,
     "subgenres": [
       "Modal"
     ]
@@ -1522,20 +1528,21 @@
     "year": 1969,
     "description": "Disco bisagra entre el jazz acústico y el jazz-fusion eléctrico de Miles Davis. Sellado de fábrica.",
     "images": [
-      "/records/miles-silent/1.jpg"
+      "/records/miles-silent/1.jpg",
+      "/records/miles-silent/2.jpg",
+      "/records/miles-silent/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-12",
     "stock": 1,
     "editionDetails": {
       "editionYear": 2015,
-      "label": "Columbia / Legacy",
-      "discogsUrl": "https://www.discogs.com/release/7682704-Miles-Davis-In-A-Silent-Way",
-      "country": "Worldwide",
+      "label": "Columbia / Legacy / Sony Music",
+      "discogsUrl": "https://www.discogs.com/release/24821150-Miles-Davis-In-A-Silent-Way",
+      "country": "Europe",
       "barcode": "888751119413",
       "specialEdition": "180 gramos"
     },
-    "comingSoon": true,
     "subgenres": [
       "Post Bop",
       "Fusion",
@@ -1688,6 +1695,107 @@
     "subgenres": [
       "Hard Rock",
       "Prog Rock"
+    ]
+  },
+  {
+    "id": 57,
+    "artist": "Brian Eno",
+    "album": "Apollo: Atmospheres & Soundtracks",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1983,
+    "description": "Banda sonora ambient compuesta por Brian Eno junto a Daniel Lanois y Roger Eno, inspirada en las misiones espaciales del programa Apolo. Esta edición extendida de 2019 suma un segundo álbum inédito, \"For All Mankind\", compuesto especialmente para el documental homónimo. Sellado de fábrica.",
+    "images": [
+      "/records/brian-eno-apollo/1.jpg",
+      "/records/brian-eno-apollo/2.jpg",
+      "/records/brian-eno-apollo/3.jpg",
+      "/records/brian-eno-apollo/4.jpg",
+      "/records/brian-eno-apollo/5.jpg",
+      "/records/brian-eno-apollo/6.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-18",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2019,
+      "label": "UMC / Virgin EMI Records",
+      "discogsUrl": "https://www.discogs.com/release/13896514-Brian-Eno-With-Daniel-Lanois-Roger-Eno-Apollo-Atmospheres-Soundtracks-Extended-Edition",
+      "country": "Europe",
+      "barcode": "602577477720",
+      "isGatefold": true,
+      "specialEdition": "Extended Edition — incluye el álbum bonus \"For All Mankind\", 180 gramos"
+    },
+    "subgenres": [
+      "Ambient"
+    ]
+  },
+  {
+    "id": 58,
+    "artist": "Viejas Raíces",
+    "album": "De Las Colonias Del Río De La Plata",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Jazz",
+    "year": 1976,
+    "description": "Grupo de fusión liderado por Jorge López Ruiz y Pocho Lapouble, que combina candombe, folklore rioplatense y jazz eléctrico de los años 70. Reedición desde las cintas máster originales. Sellado de fábrica.",
+    "images": [
+      "/records/viejas-raices-colonias/1.jpg",
+      "/records/viejas-raices-colonias/2.jpg",
+      "/records/viejas-raices-colonias/3.jpg",
+      "/records/viejas-raices-colonias/4.jpg",
+      "/records/viejas-raices-colonias/5.jpg",
+      "/records/viejas-raices-colonias/6.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-18",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2021,
+      "label": "Altercat Records",
+      "discogsUrl": "https://www.discogs.com/release/20140813-Viejas-Raíces-De-Las-Colonias-Del-Río-De-La-Plata",
+      "country": "Germany",
+      "barcode": "0048753258675",
+      "specialEdition": "Reedición desde cintas máster, con OBI"
+    },
+    "subgenres": [
+      "Latin Jazz",
+      "Fusion",
+      "Candombe"
+    ]
+  },
+  {
+    "id": 59,
+    "artist": "Jorge López Ruiz",
+    "album": "Bronca Buenos Aires",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Jazz",
+    "year": 1971,
+    "description": "Disco conceptual de jazz y poesía hablada, con la voz de José Tcherkaski recitando sobre arreglos de jazz de vanguardia inspirados en Buenos Aires. Pieza clave del jazz experimental argentino de los años 70. Sellado de fábrica.",
+    "images": [
+      "/records/jorge-lopez-ruiz-bronca-buenos-aires/1.jpg",
+      "/records/jorge-lopez-ruiz-bronca-buenos-aires/2.jpg",
+      "/records/jorge-lopez-ruiz-bronca-buenos-aires/3.jpg",
+      "/records/jorge-lopez-ruiz-bronca-buenos-aires/4.jpg",
+      "/records/jorge-lopez-ruiz-bronca-buenos-aires/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-18",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "Altercat Records",
+      "discogsUrl": "https://www.discogs.com/release/25205353-Jorge-López-Ruiz-Bronca-Buenos-Aires",
+      "country": "Germany",
+      "barcode": "0048753258828",
+      "specialEdition": "Reedición desde cintas máster"
+    },
+    "subgenres": [
+      "Avant-Garde",
+      "Free Jazz",
+      "Spoken Word"
     ]
   }
 ]
