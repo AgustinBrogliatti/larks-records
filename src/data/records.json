@@ -1797,5 +1797,65 @@
       "Free Jazz",
       "Spoken Word"
     ]
+  },
+  {
+    "id": 60,
+    "artist": "Gustavo Santaolalla",
+    "album": "Ronroco",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Folk",
+    "year": 1998,
+    "description": "Disco instrumental de Gustavo Santaolalla, con el charango y el ronroco como protagonistas de un paisaje sonoro andino y cinematográfico, mundialmente conocido por su uso en bandas sonoras como Babel y Diarios de Motocicleta.",
+    "images": [
+      "/records/gustavo-santaolalla-ronroco/1.jpg",
+      "/records/gustavo-santaolalla-ronroco/2.jpg",
+      "/records/gustavo-santaolalla-ronroco/3.jpg",
+      "/records/gustavo-santaolalla-ronroco/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-26",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2024,
+      "label": "Nonesuch",
+      "discogsUrl": "https://www.discogs.com/release/29604676-Gustavo-Santaolalla-Ronroco",
+      "country": "Worldwide",
+      "barcode": "075597901627"
+    },
+    "subgenres": [
+      "Acoustic",
+      "World"
+    ]
+  },
+  {
+    "id": 61,
+    "artist": "Roy Ayers Ubiquity",
+    "album": "He's Coming",
+    "price": 74800,
+    "condition": "Nuevo",
+    "genre": "Funk",
+    "year": 1972,
+    "description": "Uno de los discos más buscados del soul-jazz setentero, con Roy Ayers Ubiquity fusionando funk, jazz y soul en clave espiritual. Esta es la reedición de la serie Verve Vault, 180 gramos.",
+    "images": [
+      "/records/roy-ayers-hes-coming/1.jpg",
+      "/records/roy-ayers-hes-coming/2.jpg",
+      "/records/roy-ayers-hes-coming/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-26",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2026,
+      "label": "Polydor / Verve Records",
+      "discogsUrl": "https://www.discogs.com/release/37828986-Roy-Ayers-Ubiquity-Hes-Coming",
+      "country": "Germany",
+      "barcode": "199957337441",
+      "specialEdition": "Verve Vault Series, 180 gramos"
+    },
+    "subgenres": [
+      "Soul-Jazz",
+      "Jazz-Funk"
+    ]
   }
 ]
