@@ -1857,5 +1857,158 @@
       "Soul-Jazz",
       "Jazz-Funk"
     ]
+  },
+  {
+    "id": 62,
+    "artist": "Radiohead",
+    "album": "Kid A",
+    "price": 98000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2000,
+    "description": "Cuarto álbum de Radiohead, el quiebre hacia la electrónica y el rock experimental que redefinió su sonido en el cambio de milenio. Reedición europea, doble vinilo con funda gatefold y postales incluidas.",
+    "images": [
+      "/records/radiohead-kid-a/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-31",
+    "stock": 1,
+    "discCount": 2,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "XL Recordings",
+      "discogsUrl": "https://www.discogs.com/release/9097173",
+      "country": "Europa",
+      "barcode": "634904078201",
+      "isGatefold": true
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "IDM",
+      "Experimental",
+      "Art Rock"
+    ]
+  },
+  {
+    "id": 63,
+    "artist": "The Velvet Underground",
+    "album": "The Velvet Underground & Nico",
+    "price": 79000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1967,
+    "description": "Disco debut de la Velvet Underground junto a Nico, producido por Andy Warhol, pieza fundacional del rock experimental y el art rock. Esta edición reproduce la icónica tapa de la banana despegable, 180 gramos con funda gatefold, e incluye el bonus track \"Chelsea Girls\".",
+    "images": [
+      "/records/velvet-underground-nico/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-31",
+    "stock": 1,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2008,
+      "label": "Vinyl Lovers",
+      "discogsUrl": "https://www.discogs.com/release/1839185",
+      "country": "Europa",
+      "barcode": "8013252900051",
+      "isGatefold": true,
+      "specialEdition": "180 gramos, tapa con banana despegable de Andy Warhol, incluye el bonus track \"Chelsea Girls\""
+    },
+    "subgenres": [
+      "Art Rock",
+      "Psychedelic Rock",
+      "Experimental"
+    ]
+  },
+  {
+    "id": 64,
+    "artist": "Daft Punk",
+    "album": "Homework",
+    "price": 88000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1997,
+    "description": "Álbum debut de Daft Punk, disco bisagra entre el house francés y la música de baile de los años 90. Reedición en doble vinilo, funda gatefold con logo embossed e inner sleeves impresas a color.",
+    "images": [
+      "/records/daft-punk-homework/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-31",
+    "stock": 1,
+    "discCount": 2,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "Soma Quality Recordings / ADA",
+      "discogsUrl": "https://www.discogs.com/release/22988906",
+      "country": "Worldwide",
+      "barcode": "190296611926",
+      "isGatefold": true,
+      "specialEdition": "Logo \"Daft Punk\" embossed en tapa"
+    },
+    "subgenres": [
+      "House",
+      "Techno",
+      "Disco",
+      "Electro",
+      "French House"
+    ]
+  },
+  {
+    "id": 65,
+    "artist": "Tricky",
+    "album": "Different When It's Silent",
+    "price": 94500,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2026,
+    "description": "Nuevo álbum de Tricky, con Mitch Sanders como colaborador principal, que retoma el sonido oscuro y atmosférico que lo hizo conocido en los 90 con texturas de broken beat y drum n bass. Edición limitada en vinilo rojo.",
+    "images": [
+      "/records/tricky-different-when-its-silent/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-31",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2026,
+      "label": "False Idols",
+      "discogsUrl": "https://www.discogs.com/release/37878957",
+      "country": "Alemania",
+      "barcode": "4062548143225",
+      "vinylColor": "Rojo",
+      "specialEdition": "Edición limitada en vinilo rojo"
+    },
+    "subgenres": [
+      "Broken Beat",
+      "Drum n Bass"
+    ]
+  },
+  {
+    "id": 66,
+    "artist": "Neu!",
+    "album": "Neu! '75",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1975,
+    "description": "Tercer álbum de Neu!, banda pionera del krautrock alemán, que combina los pulsos motorik de Klaus Dinger y Michael Rother con pasajes más melódicos y atmosféricos. Reedición en picture disc.",
+    "images": [
+      "/records/neu-75/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-08-31",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Grönland Records",
+      "discogsUrl": "https://www.discogs.com/release/33574644",
+      "country": "UK & Europa",
+      "barcode": "5061010502095",
+      "specialEdition": "Picture disc"
+    },
+    "subgenres": [
+      "Krautrock"
+    ]
   }
 ]
