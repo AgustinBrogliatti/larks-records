@@ -2010,5 +2010,181 @@
     "subgenres": [
       "Krautrock"
     ]
+  },
+  {
+    "id": 67,
+    "artist": "De La Soul",
+    "album": "3 Feet High and Rising",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Hip Hop",
+    "year": 1989,
+    "description": "Disco debut de De La Soul, pilar fundacional del hip hop consciente y del sampleo psicodélico de fines de los 80. Reedición en vinilo amarillo opaco, 180 gramos, con insert tipo cómic.",
+    "images": [
+      "/records/de-la-soul-3-feet-high-and-rising/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-01",
+    "discCount": 2,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2023,
+      "label": "AOI Records / Chrysalis",
+      "discogsUrl": "https://www.discogs.com/release/26293016",
+      "country": "US",
+      "barcode": "810098502580",
+      "specialEdition": "180 gramos, vinilo amarillo opaco (Yellow Opaque), incluye insert tipo cómic"
+    },
+    "subgenres": [
+      "Conscious"
+    ]
+  },
+  {
+    "id": 68,
+    "artist": "Joy Division",
+    "album": "Unknown Pleasures",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1979,
+    "description": "Álbum debut de Joy Division, uno de los discos fundacionales del post-punk, con la producción atmosférica de Martin Hannett y la icónica tapa diseñada por Peter Saville. Reedición de 180 gramos con funda texturada, remasterizada desde las cintas de 2007.",
+    "images": [
+      "/records/joy-division-unknown-pleasures/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-01",
+    "stock": 1,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2015,
+      "label": "Factory / Warner Records 90",
+      "discogsUrl": "https://www.discogs.com/release/7132498",
+      "country": "Europa",
+      "barcode": "0825646183906",
+      "specialEdition": "180 gramos, funda texturada, remasterizado desde las cintas de 2007"
+    },
+    "subgenres": [
+      "New Wave",
+      "Post-Punk"
+    ]
+  },
+  {
+    "id": 69,
+    "artist": "Cocteau Twins",
+    "album": "Heaven Or Las Vegas",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1990,
+    "description": "Sexto álbum de Cocteau Twins, cumbre del dream pop y la voz etérea de Elizabeth Fraser sobre texturas de guitarra y sintetizador. Reedición de 180 gramos remasterizada desde cintas HD Audio.",
+    "images": [
+      "/records/cocteau-twins-heaven-or-las-vegas/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-01",
+    "stock": 1,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2014,
+      "label": "4AD",
+      "discogsUrl": "https://www.discogs.com/release/5876465",
+      "country": "UK, Europa y US",
+      "barcode": "652637342017",
+      "specialEdition": "180 gramos, remasterizado desde HD Audio"
+    },
+    "subgenres": [
+      "Dream Pop",
+      "Ethereal"
+    ]
+  },
+  {
+    "id": 70,
+    "artist": "Aphex Twin",
+    "album": "Richard D. James Album",
+    "price": 89000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1996,
+    "description": "Tercer álbum de Richard D. James bajo el nombre Aphex Twin, que combina melodías delicadas con breakbeats distorsionados y programación extrema. Reedición oficial de Warp Records en 180 gramos.",
+    "images": [
+      "/records/aphex-twin-richard-d-james-album/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-01",
+    "stock": 1,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2012,
+      "label": "Warp Records",
+      "discogsUrl": "https://www.discogs.com/release/3979643",
+      "country": "UK",
+      "barcode": "801061004316",
+      "specialEdition": "180 gramos, reedición oficial de Warp"
+    },
+    "subgenres": [
+      "IDM",
+      "Acid",
+      "Abstract",
+      "Jungle",
+      "Drum n Bass",
+      "Experimental"
+    ]
+  },
+  {
+    "id": 71,
+    "artist": "Coldplay",
+    "album": "Parachutes",
+    "price": 79000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2000,
+    "description": "Álbum debut de Coldplay, con \"Yellow\" como su tema más emblemático, que los catapultó a la escena del rock británico de comienzos de los 2000. Edición conmemorativa en vinilo transparente inyectado, fabricado con botellas de agua recicladas.",
+    "images": [
+      "/records/coldplay-parachutes/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-01",
+    "stock": 1,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Parlophone",
+      "discogsUrl": "https://www.discogs.com/release/34818842",
+      "country": "Worldwide",
+      "barcode": "5021732630865",
+      "vinylColor": "Transparente",
+      "specialEdition": "Vinilo inyectado fabricado con botellas de agua recicladas (EcoRecord), 140 gramos"
+    },
+    "subgenres": [
+      "Pop Rock"
+    ]
+  },
+  {
+    "id": 72,
+    "artist": "Pulp",
+    "album": "More.",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2025,
+    "description": "Álbum de regreso de Pulp después de 24 años, que retoma su mirada irónica y observacional sobre la vida cotidiana. Primera edición en vinilo negro estándar.",
+    "images": [
+      "/records/pulp-more/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-01",
+    "stock": 1,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Rough Trade",
+      "discogsUrl": "https://www.discogs.com/release/34172569",
+      "country": "Europa",
+      "barcode": "191402054118"
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Alternative Rock"
+    ]
   }
 ]
