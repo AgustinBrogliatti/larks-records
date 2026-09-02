@@ -52,50 +52,54 @@ async function goToCheckout() {
 
     <div v-else class="flex flex-col gap-8">
       <ul class="divide-y divide-neutral-200 border-y border-neutral-200">
-        <li v-for="item in cartStore.items" :key="item.record.id" class="flex items-center gap-4 py-4">
-          <RouterLink :to="{ name: 'record-detail', params: { id: item.record.id } }" class="shrink-0">
-            <img
-              :src="item.record.images[0]"
-              :alt="`${item.record.artist} - ${item.record.album}`"
-              class="h-20 w-20 rounded object-cover"
-            />
-          </RouterLink>
-          <div class="flex-1">
-            <p class="text-sm text-neutral-500">{{ item.record.artist }}</p>
-            <p class="font-medium">{{ item.record.album }}</p>
-            <p class="text-sm text-maroon">$ {{ item.record.price.toLocaleString('es-AR') }}</p>
+        <li v-for="item in cartStore.items" :key="item.record.id" class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-4">
+          <div class="flex items-center gap-4 sm:contents">
+            <RouterLink :to="{ name: 'record-detail', params: { id: item.record.id } }" class="shrink-0">
+              <img
+                :src="item.record.images[0]"
+                :alt="`${item.record.artist} - ${item.record.album}`"
+                class="h-20 w-20 rounded object-cover"
+              />
+            </RouterLink>
+            <div class="min-w-0 flex-1">
+              <p class="text-sm text-neutral-500">{{ item.record.artist }}</p>
+              <p class="font-medium">{{ item.record.album }}</p>
+              <p class="text-sm text-maroon">$ {{ item.record.price.toLocaleString('es-AR') }}</p>
+            </div>
           </div>
-          <div class="flex items-center rounded border border-neutral-300">
+          <div class="flex items-center justify-between gap-3 sm:contents">
+            <div class="flex items-center rounded border border-neutral-300">
+              <button
+                type="button"
+                class="px-3 py-1.5 text-neutral-500 hover:text-neutral-900"
+                aria-label="Restar cantidad"
+                @click="cartStore.setQuantity(item.record.id, item.quantity - 1)"
+              >
+                −
+              </button>
+              <span class="min-w-[2ch] text-center text-sm">{{ item.quantity }}</span>
+              <button
+                type="button"
+                class="px-3 py-1.5 text-neutral-500 hover:text-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
+                aria-label="Sumar cantidad"
+                :disabled="item.quantity >= getStock(item.record)"
+                @click="cartStore.setQuantity(item.record.id, item.quantity + 1)"
+              >
+                +
+              </button>
+            </div>
+            <p class="text-right font-medium sm:w-24">
+              $ {{ (item.record.price * item.quantity).toLocaleString('es-AR') }}
+            </p>
             <button
               type="button"
-              class="px-3 py-1.5 text-neutral-500 hover:text-neutral-900"
-              aria-label="Restar cantidad"
-              @click="cartStore.setQuantity(item.record.id, item.quantity - 1)"
+              class="shrink-0 pl-2 pr-1 text-sm text-neutral-400 hover:text-maroon sm:pr-0"
+              aria-label="Quitar del carrito"
+              @click="cartStore.removeItem(item.record.id)"
             >
-              −
-            </button>
-            <span class="min-w-[2ch] text-center text-sm">{{ item.quantity }}</span>
-            <button
-              type="button"
-              class="px-3 py-1.5 text-neutral-500 hover:text-neutral-900 disabled:cursor-not-allowed disabled:opacity-40"
-              aria-label="Sumar cantidad"
-              :disabled="item.quantity >= getStock(item.record)"
-              @click="cartStore.setQuantity(item.record.id, item.quantity + 1)"
-            >
-              +
+              Quitar
             </button>
           </div>
-          <p class="w-24 text-right font-medium">
-            $ {{ (item.record.price * item.quantity).toLocaleString('es-AR') }}
-          </p>
-          <button
-            type="button"
-            class="text-sm text-neutral-400 hover:text-maroon"
-            aria-label="Quitar del carrito"
-            @click="cartStore.removeItem(item.record.id)"
-          >
-            Quitar
-          </button>
         </li>
       </ul>
 

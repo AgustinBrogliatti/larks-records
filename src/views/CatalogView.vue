@@ -1,11 +1,17 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { computed, onMounted } from 'vue'
 import { useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
 import RecordCard from '@/components/RecordCard.vue'
 
 const recordsStore = useRecordsStore()
 const cartStore = useCartStore()
+
+// Los "próximo ingreso" van en su propia grilla arriba, separados del stock
+// actual (disponible o vendido), para que no se confundan con lo que ya se
+// puede comprar hoy.
+const comingSoonRecords = computed(() => recordsStore.filteredRecords.filter((r) => r.comingSoon))
+const stockRecords = computed(() => recordsStore.filteredRecords.filter((r) => !r.comingSoon))
 
 onMounted(() => {
   recordsStore.fetchRecords()
@@ -83,8 +89,16 @@ onMounted(() => {
         {{ recordsStore.filteredRecords.length === 1 ? 'disco encontrado' : 'discos encontrados' }}
       </p>
 
+      <div v-if="comingSoonRecords.length > 0" class="mb-10">
+        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Próximos ingresos</h2>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4">
+          <RecordCard v-for="record in comingSoonRecords" :key="record.id" :record="record" />
+        </div>
+        <div class="mt-10 border-b border-neutral-200" />
+      </div>
+
       <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4">
-        <RecordCard v-for="record in recordsStore.filteredRecords" :key="record.id" :record="record" />
+        <RecordCard v-for="record in stockRecords" :key="record.id" :record="record" />
       </div>
     </template>
   </div>
