@@ -12,6 +12,6 @@ export const STORE_CONFIG = {
   // esto se muestra públicamente en el footer y en el checkout.
   address: 'La Plata, Buenos Aires, Argentina',
   instagramUrl: 'https://www.instagram.com/larks.records/',
-  shippingToBranch: 6300,
-  shippingToHome: 9500,
+  shippingToBranch: 6700,
+  shippingToHome: 9600,
 }
