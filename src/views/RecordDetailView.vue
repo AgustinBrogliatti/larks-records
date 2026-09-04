@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import { useRecordsStore } from '@/stores/records'
+import { HIDE_COMING_SOON, useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
 import { getFormatLabel, getStock, isLastUnit, isReserved, isSoldOut } from '@/types/record'
 import type { VinylRecord } from '@/types/record'
@@ -91,8 +91,11 @@ async function loadRecord() {
     await recordsStore.fetchRecords()
   }
   const found = await recordsStore.getRecord(props.id)
-  record.value = found ?? null
-  notFound.value = !found
+  // Mientras dure el ocultamiento, ni siquiera el link directo debe mostrar
+  // la ficha de un "próximo ingreso" (ver HIDE_COMING_SOON en stores/records.ts).
+  const hidden = HIDE_COMING_SOON && found?.comingSoon === true
+  record.value = hidden ? null : (found ?? null)
+  notFound.value = !found || hidden
   quantity.value = Math.min(1, maxAddable.value)
 }
 

@@ -6,6 +6,11 @@ import { getAllRecords, getRecordById } from '@/services/recordsService'
 type ConditionFilter = RecordCondition | 'all'
 type PriceSort = 'none' | 'price-asc' | 'price-desc'
 
+// Ocultamos temporalmente los discos "próximo ingreso" del sitio (catálogo,
+// inicio y búsqueda) para guardar la exclusividad de cara a un evento.
+// Cuando termine el evento, volver a poner en false.
+export const HIDE_COMING_SOON = true
+
 interface RecordsState {
   records: VinylRecord[]
   loading: boolean
@@ -60,7 +65,8 @@ export const useRecordsStore = defineStore('records', {
 
   getters: {
     // El catálogo a pedido es una lista aparte: nunca se mezcla con el catálogo en stock.
-    catalogRecords: (state): VinylRecord[] => state.records.filter((r) => !r.preOrder),
+    catalogRecords: (state): VinylRecord[] =>
+      state.records.filter((r) => !r.preOrder && !(HIDE_COMING_SOON && r.comingSoon)),
     preOrderRecords(): VinylRecord[] {
       return applyConditionAndSort(
         this.records.filter((r: VinylRecord) => r.preOrder),
