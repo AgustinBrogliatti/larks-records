@@ -9,7 +9,7 @@ type PriceSort = 'none' | 'price-asc' | 'price-desc'
 // Ocultamos temporalmente los discos "próximo ingreso" del sitio (catálogo,
 // inicio y búsqueda) para guardar la exclusividad de cara a un evento.
 // Cuando termine el evento, volver a poner en false.
-export const HIDE_COMING_SOON = true
+export const HIDE_COMING_SOON = false
 
 interface RecordsState {
   records: VinylRecord[]
