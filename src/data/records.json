@@ -214,7 +214,9 @@
     "year": 2000,
     "description": "Reedición doble de 2015. Sellado de fábrica.",
     "images": [
-      "/records/dangelo-voodoo/1.jpg"
+      "/records/dangelo-voodoo/1.jpg",
+      "/records/dangelo-voodoo/2.jpg",
+      "/records/dangelo-voodoo/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-02",
@@ -242,7 +244,9 @@
     "year": 1997,
     "description": "Una mezcla de psicodelia, cuerdas y loops: esta obra conceptual de Spiritualized invita a dejarse llevar y flotar en el espacio. Sellado de fábrica.",
     "images": [
-      "/records/spiritualized-ladies-and-gentlemen/1.jpg"
+      "/records/spiritualized-ladies-and-gentlemen/1.jpg",
+      "/records/spiritualized-ladies-and-gentlemen/2.jpg",
+      "/records/spiritualized-ladies-and-gentlemen/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-02",
@@ -570,7 +574,9 @@
     "description": "Reedición limitada, remasterizada y en vinilo naranja de 2019, del disco emblema del krautrock. Sellado de fábrica.",
     "images": [
       "/records/can-tago-mago/1.jpg",
-      "/records/can-tago-mago/2.jpg"
+      "/records/can-tago-mago/2.jpg",
+      "/records/can-tago-mago/3.jpg",
+      "/records/can-tago-mago/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-04",
@@ -1868,7 +1874,9 @@
     "year": 2000,
     "description": "Cuarto álbum de Radiohead, el quiebre hacia la electrónica y el rock experimental que redefinió su sonido en el cambio de milenio. Reedición europea, doble vinilo con funda gatefold y postales incluidas.",
     "images": [
-      "/records/radiohead-kid-a/1.jpg"
+      "/records/radiohead-kid-a/1.jpg",
+      "/records/radiohead-kid-a/2.jpg",
+      "/records/radiohead-kid-a/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-31",
@@ -1900,7 +1908,11 @@
     "year": 1967,
     "description": "Disco debut de la Velvet Underground junto a Nico, producido por Andy Warhol, pieza fundacional del rock experimental y el art rock. Esta edición reproduce la icónica tapa de la banana despegable, 180 gramos con funda gatefold, e incluye el bonus track \"Chelsea Girls\".",
     "images": [
-      "/records/velvet-underground-nico/1.jpg"
+      "/records/velvet-underground-nico/1.jpg",
+      "/records/velvet-underground-nico/2.jpg",
+      "/records/velvet-underground-nico/3.jpg",
+      "/records/velvet-underground-nico/4.jpg",
+      "/records/velvet-underground-nico/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-31",
@@ -1994,7 +2006,8 @@
     "year": 1975,
     "description": "Tercer álbum de Neu!, banda pionera del krautrock alemán, que combina los pulsos motorik de Klaus Dinger y Michael Rother con pasajes más melódicos y atmosféricos. Reedición en picture disc.",
     "images": [
-      "/records/neu-75/1.jpg"
+      "/records/neu-75/1.jpg",
+      "/records/neu-75/2.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-31",
@@ -2078,7 +2091,9 @@
     "year": 1990,
     "description": "Sexto álbum de Cocteau Twins, cumbre del dream pop y la voz etérea de Elizabeth Fraser sobre texturas de guitarra y sintetizador. Reedición de 180 gramos remasterizada desde cintas HD Audio.",
     "images": [
-      "/records/cocteau-twins-heaven-or-las-vegas/1.jpg"
+      "/records/cocteau-twins-heaven-or-las-vegas/1.jpg",
+      "/records/cocteau-twins-heaven-or-las-vegas/2.jpg",
+      "/records/cocteau-twins-heaven-or-las-vegas/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-01",
@@ -2140,7 +2155,10 @@
     "year": 2000,
     "description": "Álbum debut de Coldplay, con \"Yellow\" como su tema más emblemático, que los catapultó a la escena del rock británico de comienzos de los 2000. Edición conmemorativa en vinilo transparente inyectado, fabricado con botellas de agua recicladas.",
     "images": [
-      "/records/coldplay-parachutes/1.jpg"
+      "/records/coldplay-parachutes/1.jpg",
+      "/records/coldplay-parachutes/2.jpg",
+      "/records/coldplay-parachutes/3.jpg",
+      "/records/coldplay-parachutes/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-01",
@@ -2169,7 +2187,11 @@
     "year": 2025,
     "description": "Álbum de regreso de Pulp después de 24 años, que retoma su mirada irónica y observacional sobre la vida cotidiana. Primera edición en vinilo negro estándar.",
     "images": [
-      "/records/pulp-more/1.jpg"
+      "/records/pulp-more/1.jpg",
+      "/records/pulp-more/2.jpg",
+      "/records/pulp-more/3.jpg",
+      "/records/pulp-more/4.jpg",
+      "/records/pulp-more/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-01",
