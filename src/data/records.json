@@ -308,7 +308,11 @@
     "year": 1999,
     "description": "Un Clásico de los 90s: una explosión de energía, melodías clásicas y beats que marcaron el cambio de milenio. Sellado de fábrica.",
     "images": [
-      "/records/chemical-brothers-surrender/1.jpg"
+      "/records/chemical-brothers-surrender/1.jpg",
+      "/records/chemical-brothers-surrender/2.jpg",
+      "/records/chemical-brothers-surrender/3.jpg",
+      "/records/chemical-brothers-surrender/4.jpg",
+      "/records/chemical-brothers-surrender/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-07",
@@ -755,7 +759,9 @@
     "year": 1994,
     "description": "Segundo álbum de Massive Attack, pilar del trip hop. Disponible a pedido.",
     "images": [
-      "/records/massive-attack-protection/1.jpg"
+      "/records/massive-attack-protection/1.jpg",
+      "/records/massive-attack-protection/2.jpg",
+      "/records/massive-attack-protection/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
@@ -1625,7 +1631,10 @@
     "year": 1994,
     "description": "Disco debut de Portishead y pieza fundacional del trip hop, con la voz de Beth Gibbons sobre bases cinematográficas y samples de jazz. Ganador del Mercury Prize 1995, uno de los discos más influyentes de los años 90. Sellado de fábrica.",
     "images": [
-      "/records/portishead-dummy/1.jpg"
+      "/records/portishead-dummy/1.jpg",
+      "/records/portishead-dummy/2.jpg",
+      "/records/portishead-dummy/3.jpg",
+      "/records/portishead-dummy/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-12",
@@ -1943,7 +1952,9 @@
     "year": 1997,
     "description": "Álbum debut de Daft Punk, disco bisagra entre el house francés y la música de baile de los años 90. Reedición en doble vinilo, funda gatefold con logo embossed e inner sleeves impresas a color.",
     "images": [
-      "/records/daft-punk-homework/1.jpg"
+      "/records/daft-punk-homework/1.jpg",
+      "/records/daft-punk-homework/2.jpg",
+      "/records/daft-punk-homework/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-31",
@@ -2093,7 +2104,9 @@
     "images": [
       "/records/cocteau-twins-heaven-or-las-vegas/1.jpg",
       "/records/cocteau-twins-heaven-or-las-vegas/2.jpg",
-      "/records/cocteau-twins-heaven-or-las-vegas/3.jpg"
+      "/records/cocteau-twins-heaven-or-las-vegas/3.jpg",
+      "/records/cocteau-twins-heaven-or-las-vegas/4.jpg",
+      "/records/cocteau-twins-heaven-or-las-vegas/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-01",
