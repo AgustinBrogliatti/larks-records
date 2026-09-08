@@ -17,8 +17,8 @@ export const STORE_CONFIG = {
   // hasta 3 discos en total el envío entra en el tramo liviano (~1kg); a partir
   // de 4 discos pasa al tramo siguiente. Ver getCartWeightTier() en
   // src/services/shipping.ts para la lógica completa.
-  shippingToBranchLight: 6740,
-  shippingToHomeLight: 9650,
-  shippingToBranchHeavy: 7930,
-  shippingToHomeHeavy: 9930,
+  shippingToBranchLight: 6700,
+  shippingToHomeLight: 9600,
+  shippingToBranchHeavy: 7900,
+  shippingToHomeHeavy: 9900,
 }
