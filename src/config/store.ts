@@ -12,6 +12,13 @@ export const STORE_CONFIG = {
   // esto se muestra públicamente en el footer y en el checkout.
   address: 'La Plata, Buenos Aires, Argentina',
   instagramUrl: 'https://www.instagram.com/larks.records/',
-  shippingToBranch: 6700,
-  shippingToHome: 9600,
+  // Correo Argentino cobra por peso. Con el packaging real (~500-600g el primer
+  // disco simple, +200g por cada disco adicional, contando cada "doble" como 2),
+  // hasta 3 discos en total el envío entra en el tramo liviano (~1kg); a partir
+  // de 4 discos pasa al tramo siguiente. Ver getCartWeightTier() en
+  // src/services/shipping.ts para la lógica completa.
+  shippingToBranchLight: 6740,
+  shippingToHomeLight: 9650,
+  shippingToBranchHeavy: 7930,
+  shippingToHomeHeavy: 9930,
 }

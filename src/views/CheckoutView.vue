@@ -8,6 +8,7 @@ import { STORE_CONFIG } from '@/config/store'
 import { reserveRecords } from '@/services/recordsService'
 import { buildUnavailableMessage, findUnavailableRecordIds } from '@/services/availability'
 import { createOrder } from '@/services/ordersService'
+import { getShippingWeightTier } from '@/services/shipping'
 
 const router = useRouter()
 const cartStore = useCartStore()
@@ -26,31 +27,38 @@ interface ShippingOption {
   note: string
 }
 
-const shippingOptions: ShippingOption[] = [
-  { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: "Zona Plaza Moreno" },
-  {
-    value: 'pickup-caba',
-    label: 'Retirar en CABA (zona Retiro)',
-    cost: 0,
-    note: 'Av. Leandro Alem y Av. Córdoba, CABA. (Consultar disponibilidad)',
-  },
-  {
-    value: 'branch',
-    label: 'Envío a sucursal',
-    cost: STORE_CONFIG.shippingToBranch,
-    note: 'Entrega de 3 a 5 días hábiles.',
-  },
-  {
-    value: 'home',
-    label: 'Envío a domicilio',
-    cost: STORE_CONFIG.shippingToHome,
-    note: 'Entrega de 3 a 5 días hábiles.',
-  },
-]
+// El costo de envío depende del peso total del carrito (cuántos discos físicos
+// hay, contando los dobles/triples como corresponde) — ver getShippingWeightTier.
+const shippingWeightTier = computed(() => getShippingWeightTier(cartStore.items))
+
+const shippingOptions = computed<ShippingOption[]>(() => {
+  const heavy = shippingWeightTier.value === 'heavy'
+  return [
+    { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: 'Zona Plaza Moreno' },
+    {
+      value: 'pickup-caba',
+      label: 'Retirar en CABA (zona Retiro)',
+      cost: 0,
+      note: 'Av. Leandro Alem y Av. Córdoba, CABA. (Consultar disponibilidad)',
+    },
+    {
+      value: 'branch',
+      label: 'Envío a sucursal',
+      cost: heavy ? STORE_CONFIG.shippingToBranchHeavy : STORE_CONFIG.shippingToBranchLight,
+      note: 'Entrega de 3 a 5 días hábiles.',
+    },
+    {
+      value: 'home',
+      label: 'Envío a domicilio',
+      cost: heavy ? STORE_CONFIG.shippingToHomeHeavy : STORE_CONFIG.shippingToHomeLight,
+      note: 'Entrega de 3 a 5 días hábiles.',
+    },
+  ]
+})
 
 const shippingMethod = ref<ShippingMethod>('pickup-la-plata')
 const selectedShipping = computed(
-  () => shippingOptions.find((option) => option.value === shippingMethod.value) ?? shippingOptions[0],
+  () => shippingOptions.value.find((option) => option.value === shippingMethod.value) ?? shippingOptions.value[0],
 )
 const shippingCost = computed(() => selectedShipping.value.cost)
 const total = computed(() => cartStore.subtotal + shippingCost.value)
