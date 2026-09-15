@@ -2367,7 +2367,8 @@
       "Trip Hop",
       "Pop Rap",
       "Leftfield"
-    ]
+    ],
+    "stock": 1
   },
   {
     "id": 79,
@@ -2395,7 +2396,8 @@
     },
     "subgenres": [
       "Synth-pop"
-    ]
+    ],
+    "stock": 1
   },
   {
     "id": 80,
@@ -2424,7 +2426,8 @@
     "subgenres": [
       "Alternative Rock",
       "Experimental"
-    ]
+    ],
+    "stock": 1
   },
   {
     "id": 81,
@@ -2452,7 +2455,8 @@
     },
     "subgenres": [
       "Krautrock"
-    ]
+    ],
+    "stock": 1
   },
   {
     "id": 82,
@@ -2479,7 +2483,8 @@
     "subgenres": [
       "Alternative Rock",
       "Indie Rock"
-    ]
+    ],
+    "stock": 1
   },
   {
     "id": 83,
@@ -2508,7 +2513,8 @@
       "Ambient",
       "Shoegaze",
       "Dub"
-    ]
+    ],
+    "stock": 1
   },
   {
     "id": 84,
@@ -2536,7 +2542,8 @@
     "subgenres": [
       "Experimental",
       "Indie Rock"
-    ]
+    ],
+    "stock": 1
   },
   {
     "id": 85,
@@ -2564,6 +2571,7 @@
     "subgenres": [
       "Experimental",
       "Indie Rock"
-    ]
+    ],
+    "stock": 1
   }
 ]
