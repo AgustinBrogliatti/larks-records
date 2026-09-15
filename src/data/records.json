@@ -622,7 +622,8 @@
       "editionYear": 2020,
       "label": "New West Records",
       "discogsUrl": "https://www.discogs.com/release/16183824-Pylon-Gyrate",
-      "barcode": "607396536214"
+      "barcode": "607396536214",
+      "country": "UK, Europe & US"
     },
     "subgenres": [
       "Post-Punk",
@@ -891,7 +892,7 @@
       "editionYear": 2014,
       "label": "Goofin' Records",
       "discogsUrl": "https://www.discogs.com/release/5746111-Sonic-Youth-Daydream-Nation",
-      "country": "EU",
+      "country": "US",
       "barcode": "787996801711",
       "isGatefold": true
     }
@@ -916,10 +917,10 @@
       "Britpop"
     ],
     "editionDetails": {
-      "editionYear": 2016,
+      "editionYear": 2022,
       "label": "XL Recordings",
       "discogsUrl": "https://www.discogs.com/release/23449382-Radiohead-The-Bends",
-      "country": "EU",
+      "country": "Worldwide",
       "barcode": "634904078010"
     }
   },
@@ -947,11 +948,11 @@
     ],
     "discCount": 2,
     "editionDetails": {
-      "editionYear": 2019,
+      "editionYear": 2025,
       "label": "Duophonic Ultra High Frequency Disks / Warp Records",
-      "discogsUrl": "https://www.discogs.com/release/13581643-Stereolab-Transient-Random-Noise-Bursts-With-Announcements",
-      "country": "EU",
-      "barcode": "5060384615158"
+      "discogsUrl": "https://www.discogs.com/release/33267162-Stereolab-Transient-Random-Noise-Bursts-With-Announcements",
+      "country": "UK, Europe & US",
+      "barcode": "5056818800368"
     }
   },
   {
