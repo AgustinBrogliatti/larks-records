@@ -459,13 +459,13 @@
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1994,
-    "description": "Reedición remasterizada 180gr de 2012 del álbum debut de Tortoise. Sellado de fábrica.",
+    "description": "Álbum debut de Tortoise, uno de los discos fundacionales del post-rock instrumental de Chicago, con la mezcla de dub, jazz y minimalismo que la banda llevaría a su máxima expresión en discos posteriores.",
     "images": [
       "/records/tortoise-tortoise/1.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-04",
-    "stock": 0,
+    "createdAt": "2026-09-14",
+    "stock": 1,
     "editionDetails": {
       "editionYear": 2012,
       "label": "Thrill Jockey",
@@ -476,7 +476,8 @@
     "preOrder": false,
     "subgenres": [
       "Post Rock"
-    ]
+    ],
+    "comingSoon": true
   },
   {
     "id": 16,
@@ -2220,6 +2221,348 @@
     "subgenres": [
       "Indie Rock",
       "Alternative Rock"
+    ]
+  },
+  {
+    "id": 73,
+    "artist": "Godspeed You! Black Emperor",
+    "album": "F♯ A♯ ∞",
+    "price": 75000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1997,
+    "description": "Álbum debut de Godspeed You! Black Emperor, una sinfonía apocalíptica de post-rock instrumental construida en capas que crecen durante más de sesenta minutos. Reedición canadiense en 180 gramos, con las etiquetas en forma de cartel vial que caracterizan a esta prensación.",
+    "images": [
+      "/records/godspeed-fa-infinity/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "stock": 1,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2018,
+      "label": "Constellation",
+      "discogsUrl": "https://www.discogs.com/release/11945675",
+      "country": "Canadá",
+      "barcode": "666561000318",
+      "specialEdition": "180 gramos, edición \"Road Sign\" (etiquetas con forma de cartel vial)"
+    },
+    "subgenres": [
+      "Post Rock"
+    ]
+  },
+  {
+    "id": 74,
+    "artist": "Godspeed You! Black Emperor",
+    "album": "Yanqui U.X.O.",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2002,
+    "description": "Cuarto álbum de Godspeed You! Black Emperor, grabado por Steve Albini, con la crudeza política que caracteriza a la banda montada sobre crescendos instrumentales de más de quince minutos. Reedición canadiense doble en 180 gramos.",
+    "images": [
+      "/records/godspeed-yanqui-uxo/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "stock": 1,
+    "discCount": 2,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2018,
+      "label": "Constellation",
+      "discogsUrl": "https://www.discogs.com/release/12247022",
+      "country": "Canadá",
+      "barcode": "666561002411",
+      "isGatefold": true,
+      "specialEdition": "180 gramos"
+    },
+    "subgenres": [
+      "Post Rock"
+    ]
+  },
+  {
+    "id": 75,
+    "artist": "Gang Of Four",
+    "album": "Solid Gold",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1981,
+    "description": "Segundo álbum de Gang Of Four, post-punk seco y funkeado con la guitarra cortante de Andy Gill como sello. Reedición remasterizada desde las cintas originales en Abbey Road.",
+    "images": [
+      "/records/gang-of-four-solid-gold/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "stock": 1,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2021,
+      "label": "Matador",
+      "discogsUrl": "https://www.discogs.com/release/18341044",
+      "country": "US",
+      "barcode": "191401156615",
+      "specialEdition": "Remasterizado desde las cintas originales en Abbey Road"
+    },
+    "subgenres": [
+      "New Wave",
+      "Post-Punk"
+    ]
+  },
+  {
+    "id": 77,
+    "artist": "Interpol",
+    "album": "Turn On The Bright Lights",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2002,
+    "description": "Álbum debut de Interpol, post-punk revival neoyorquino con guitarras filosas y la voz grave de Paul Banks. Uno de los discos que definió el resurgimiento del indie rock a comienzos de los 2000.",
+    "images": [
+      "/records/interpol-turn-on-the-bright-lights/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "stock": 1,
+    "comingSoon": true,
+    "editionDetails": {
+      "editionYear": 2010,
+      "label": "Matador",
+      "discogsUrl": "https://www.discogs.com/release/2569370",
+      "country": "US",
+      "barcode": "744861054504",
+      "specialEdition": "120 gramos, incluye código de descarga digital"
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 78,
+    "artist": "Gorillaz",
+    "album": "Gorillaz",
+    "price": 86000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2001,
+    "description": "Álbum debut de Gorillaz, el proyecto animado de Damon Albarn y Jamie Hewlett, que mezcla hip hop, dub y pop electrónico con invitados como Del The Funky Homosapien e Ibrahim Ferrer.",
+    "images": [
+      "/records/gorillaz-gorillaz/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "discCount": 2,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2015,
+      "label": "Parlophone",
+      "discogsUrl": "https://www.discogs.com/release/6880569",
+      "country": "Europa",
+      "isGatefold": true
+    },
+    "subgenres": [
+      "Trip Hop",
+      "Pop Rap",
+      "Leftfield"
+    ]
+  },
+  {
+    "id": 79,
+    "artist": "Depeche Mode",
+    "album": "Music For The Masses",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1987,
+    "description": "Sexto álbum de Depeche Mode, el disco que los catapultó al estrellato masivo en Estados Unidos, con el synth-pop oscuro y las texturas industriales que definieron su sonido de fines de los 80.",
+    "images": [
+      "/records/depeche-mode-music-for-the-masses/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Mute / Columbia",
+      "discogsUrl": "https://www.discogs.com/release/33600936",
+      "country": "US",
+      "barcode": "198028411219",
+      "isGatefold": true,
+      "specialEdition": "Remasterizado"
+    },
+    "subgenres": [
+      "Synth-pop"
+    ]
+  },
+  {
+    "id": 80,
+    "artist": "Radiohead",
+    "album": "Hail To The Thief",
+    "price": 98000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2003,
+    "description": "Sexto álbum de Radiohead, un regreso a estructuras de canción más directas después de Kid A y Amnesiac, sin perder la experimentación electrónica. Edición doble a 45 RPM para mayor fidelidad de sonido.",
+    "images": [
+      "/records/radiohead-hail-to-the-thief/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "discCount": 2,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "XL Recordings",
+      "discogsUrl": "https://www.discogs.com/release/25815409",
+      "country": "Europa",
+      "isGatefold": true,
+      "specialEdition": "Edición a 45 RPM"
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Experimental"
+    ]
+  },
+  {
+    "id": 81,
+    "artist": "Harmonia",
+    "album": "Musik Von Harmonia",
+    "price": 75000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1974,
+    "description": "Álbum debut de Harmonia, el súper grupo krautrock formado por Michael Rother (Neu!) y Dieter Moebius y Hans-Joachim Roedelius (Cluster). Uno de los discos más influyentes de la música electrónica y ambient de los 70.",
+    "images": [
+      "/records/harmonia-musik-von-harmonia/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2015,
+      "label": "Grönland Records / Brain",
+      "discogsUrl": "https://www.discogs.com/release/7693949",
+      "country": "Alemania",
+      "barcode": "5060238632058",
+      "isGatefold": true,
+      "specialEdition": "Remasterizado, funda troquelada según edición original"
+    },
+    "subgenres": [
+      "Krautrock"
+    ]
+  },
+  {
+    "id": 82,
+    "artist": "Sonic Youth",
+    "album": "Rather Ripped",
+    "price": 74000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2006,
+    "description": "Decimocuarto álbum de Sonic Youth, con canciones más cortas y melódicas que su obra anterior, sin resignar la afinación alternativa y el ruido controlado que los define.",
+    "images": [
+      "/records/sonic-youth-rather-ripped/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "Geffen Records",
+      "discogsUrl": "https://www.discogs.com/release/8771646",
+      "country": "US",
+      "specialEdition": "Remasterizado"
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 83,
+    "artist": "Seefeel",
+    "album": "Quique",
+    "price": 92000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1993,
+    "description": "Álbum debut de Seefeel, un puente entre el shoegaze y la electrónica ambient que se adelantó varios años al post-rock y al IDM de fines de los 90.",
+    "images": [
+      "/records/seefeel-quique/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "discCount": 2,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Too Pure",
+      "discogsUrl": "https://www.discogs.com/release/33539187",
+      "country": "UK",
+      "barcode": "6449180374 15"
+    },
+    "subgenres": [
+      "Ambient",
+      "Shoegaze",
+      "Dub"
+    ]
+  },
+  {
+    "id": 84,
+    "artist": "Stereolab",
+    "album": "Cobra And Phases Group Play Voltage In The Milky Night",
+    "price": 94000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1999,
+    "description": "Séptimo álbum de Stereolab, con la producción de Jim O'Rourke y John McEntire, que profundiza el costado más experimental y orquestal de la banda. Reedición doble remasterizada.",
+    "images": [
+      "/records/stereolab-cobra-and-phases/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "discCount": 2,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Duophonic Ultra High Frequency Disks / Warp Records",
+      "discogsUrl": "https://www.discogs.com/release/33268086",
+      "country": "UK & Europa",
+      "specialEdition": "Remasterizado"
+    },
+    "subgenres": [
+      "Experimental",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 85,
+    "artist": "Stereolab",
+    "album": "Emperor Tomato Ketchup",
+    "price": 94000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1996,
+    "description": "Quinto álbum de Stereolab, considerado por muchos su obra cumbre: motorik krautrock, melodías pop y letras políticas envueltas en analógicos vintage.",
+    "images": [
+      "/records/stereolab-emperor-tomato-ketchup/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-14",
+    "discCount": 2,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Duophonic Ultra High Frequency Disks / Warp Records",
+      "discogsUrl": "https://www.discogs.com/release/33267690",
+      "country": "UK, Europa & US",
+      "specialEdition": "Remasterizado"
+    },
+    "subgenres": [
+      "Experimental",
+      "Indie Rock"
     ]
   }
 ]
