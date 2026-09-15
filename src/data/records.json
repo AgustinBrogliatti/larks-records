@@ -2573,5 +2573,37 @@
       "Indie Rock"
     ],
     "stock": 1
+  },
+  {
+    "id": 86,
+    "artist": "DJ Shadow",
+    "album": "Endtroducing.....",
+    "price": 94000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1996,
+    "description": "Álbum debut de DJ Shadow, considerado el primer disco construido casi enteramente a partir de samples. Pieza fundacional del instrumental hip hop y el trip hop. Edición 25 aniversario masterizada a media velocidad en Abbey Road.",
+    "images": [
+      "/records/dj-shadow-endtroducing/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-15",
+    "discCount": 2,
+    "stock": 1,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2024,
+      "label": "Mo Wax / Island Records / [PIAS]",
+      "discogsUrl": "https://www.discogs.com/release/30298511-DJ-Shadow-Endtroducing",
+      "country": "Europa",
+      "barcode": "5400863157159",
+      "isGatefold": true,
+      "specialEdition": "25th Anniversary Edition, masterizado a media velocidad en Abbey Road"
+    },
+    "subgenres": [
+      "Instrumental Hip Hop",
+      "Downtempo",
+      "Trip Hop"
+    ]
   }
 ]
