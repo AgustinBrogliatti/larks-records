@@ -2605,5 +2605,36 @@
       "Downtempo",
       "Trip Hop"
     ]
+  },
+  {
+    "id": 87,
+    "artist": "The Chemical Brothers",
+    "album": "Exit Planet Dust",
+    "price": 88000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1995,
+    "description": "Álbum debut de The Chemical Brothers, el disco que definió el sonido big beat con la fusión de breaks, hip hop y música de baile de los 90.",
+    "images": [
+      "/records/chemical-brothers-exit-planet-dust/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-15",
+    "discCount": 2,
+    "stock": 1,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2017,
+      "label": "Astralwerks / Capitol Music Group",
+      "discogsUrl": "https://www.discogs.com/release/9658363-The-Chemical-Brothers-Exit-Planet-Dust",
+      "country": "US",
+      "barcode": "602557275292",
+      "specialEdition": "Reempaquetado con el arte original de la primera prensa, cortado desde los lacquers originales por Mike Marsh, aprobado por Ed Simons y Tom Rowlands"
+    },
+    "subgenres": [
+      "Breakbeat",
+      "Trip Hop",
+      "Big Beat"
+    ]
   }
 ]
