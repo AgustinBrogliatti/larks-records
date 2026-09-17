@@ -2242,7 +2242,7 @@
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1997,
-    "description": "Álbum debut de Godspeed You! Black Emperor, una sinfonía apocalíptica de post-rock instrumental construida en capas que crecen durante más de sesenta minutos. Reedición canadiense en 180 gramos, con las etiquetas en forma de cartel vial que caracterizan a esta prensación.",
+    "description": "Álbum debut de Godspeed You! Black Emperor, una sinfonía apocalíptica de post-rock instrumental construida en capas que crecen durante más de sesenta minutos. Repress canadiense edición \"Train\", con la imagen de la locomotora en la portada gatefold.",
     "images": [
       "/records/godspeed-fa-infinity/1.jpg",
       "/records/godspeed-fa-infinity/2.jpg",
@@ -2256,12 +2256,12 @@
     "stock": 1,
     "comingSoon": true,
     "editionDetails": {
-      "editionYear": 2018,
+      "editionYear": 1997,
       "label": "Constellation",
-      "discogsUrl": "https://www.discogs.com/release/11945675",
+      "discogsUrl": "https://www.discogs.com/release/1093854-Godspeed-You-Black-Emperor-F-A-",
       "country": "Canadá",
-      "barcode": "666561000318",
-      "specialEdition": "180 gramos, edición \"Road Sign\" (etiquetas con forma de cartel vial)"
+      "isGatefold": true,
+      "specialEdition": "Repress edición \"Train\": portada gatefold con imagen de locomotora, etiquetas debossed, sticker \"original 1997 lp\" en el slipcover plástico. Incluye etching de locomotora, sobre con hoja de créditos, handbill de un show y una moneda aplastada por tren."
     },
     "subgenres": [
       "Post Rock"
