@@ -613,7 +613,7 @@
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1980,
-    "description": "Reedición de 2020 (New West Records) del álbum debut de Pylon, pieza clave del post-punk de Athens, Georgia. Sellado de fábrica.",
+    "description": "Reedición 2025 (New West Records) del álbum debut de Pylon, pieza clave del post-punk de Athens, Georgia, en vinilo splatter multicolor. Sellado de fábrica.",
     "images": [
       "/records/pylon-gyrate/1.jpg",
       "/records/pylon-gyrate/2.jpg",
@@ -623,11 +623,13 @@
     "createdAt": "2026-08-07",
     "stock": 0,
     "editionDetails": {
-      "editionYear": 2020,
+      "editionYear": 2025,
       "label": "New West Records",
-      "discogsUrl": "https://www.discogs.com/release/16183824-Pylon-Gyrate",
-      "barcode": "607396536214",
-      "country": "UK, Europe & US"
+      "discogsUrl": "https://www.discogs.com/release/35986843-Pylon-Gyrate",
+      "barcode": "607396598311",
+      "country": "US",
+      "vinylColor": "Multi-Color Splatter Vinyl",
+      "specialEdition": "Limited Edition, Reissue, Remasterizado"
     },
     "subgenres": [
       "Post-Punk",
