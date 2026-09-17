@@ -461,7 +461,9 @@
     "year": 1994,
     "description": "Álbum debut de Tortoise, uno de los discos fundacionales del post-rock instrumental de Chicago, con la mezcla de dub, jazz y minimalismo que la banda llevaría a su máxima expresión en discos posteriores.",
     "images": [
-      "/records/tortoise-tortoise/1.jpg"
+      "/records/tortoise-tortoise/1.jpg",
+      "/records/tortoise-tortoise/2.jpg",
+      "/records/tortoise-tortoise/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -613,7 +615,9 @@
     "year": 1980,
     "description": "Reedición de 2020 (New West Records) del álbum debut de Pylon, pieza clave del post-punk de Athens, Georgia. Sellado de fábrica.",
     "images": [
-      "/records/pylon-gyrate/1.jpg"
+      "/records/pylon-gyrate/1.jpg",
+      "/records/pylon-gyrate/2.jpg",
+      "/records/pylon-gyrate/3.jpg"
     ],
     "featured": true,
     "createdAt": "2026-08-07",
@@ -1990,7 +1994,10 @@
     "year": 2026,
     "description": "Nuevo álbum de Tricky, con Mitch Sanders como colaborador principal, que retoma el sonido oscuro y atmosférico que lo hizo conocido en los 90 con texturas de broken beat y drum n bass. Edición limitada en vinilo rojo.",
     "images": [
-      "/records/tricky-different-when-its-silent/1.jpg"
+      "/records/tricky-different-when-its-silent/1.jpg",
+      "/records/tricky-different-when-its-silent/2.jpg",
+      "/records/tricky-different-when-its-silent/3.jpg",
+      "/records/tricky-different-when-its-silent/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-31",
@@ -2075,7 +2082,8 @@
     "year": 1979,
     "description": "Álbum debut de Joy Division, uno de los discos fundacionales del post-punk, con la producción atmosférica de Martin Hannett y la icónica tapa diseñada por Peter Saville. Reedición de 180 gramos con funda texturada, remasterizada desde las cintas de 2007.",
     "images": [
-      "/records/joy-division-unknown-pleasures/1.jpg"
+      "/records/joy-division-unknown-pleasures/1.jpg",
+      "/records/joy-division-unknown-pleasures/2.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-01",
@@ -2234,7 +2242,12 @@
     "year": 1997,
     "description": "Álbum debut de Godspeed You! Black Emperor, una sinfonía apocalíptica de post-rock instrumental construida en capas que crecen durante más de sesenta minutos. Reedición canadiense en 180 gramos, con las etiquetas en forma de cartel vial que caracterizan a esta prensación.",
     "images": [
-      "/records/godspeed-fa-infinity/1.jpg"
+      "/records/godspeed-fa-infinity/1.jpg",
+      "/records/godspeed-fa-infinity/2.jpg",
+      "/records/godspeed-fa-infinity/3.jpg",
+      "/records/godspeed-fa-infinity/4.jpg",
+      "/records/godspeed-fa-infinity/5.jpg",
+      "/records/godspeed-fa-infinity/6.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -2262,7 +2275,9 @@
     "year": 2002,
     "description": "Cuarto álbum de Godspeed You! Black Emperor, grabado por Steve Albini, con la crudeza política que caracteriza a la banda montada sobre crescendos instrumentales de más de quince minutos. Reedición canadiense doble en 180 gramos.",
     "images": [
-      "/records/godspeed-yanqui-uxo/1.jpg"
+      "/records/godspeed-yanqui-uxo/1.jpg",
+      "/records/godspeed-yanqui-uxo/2.jpg",
+      "/records/godspeed-yanqui-uxo/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -2292,7 +2307,10 @@
     "year": 1981,
     "description": "Segundo álbum de Gang Of Four, post-punk seco y funkeado con la guitarra cortante de Andy Gill como sello. Reedición remasterizada desde las cintas originales en Abbey Road.",
     "images": [
-      "/records/gang-of-four-solid-gold/1.jpg"
+      "/records/gang-of-four-solid-gold/1.jpg",
+      "/records/gang-of-four-solid-gold/2.jpg",
+      "/records/gang-of-four-solid-gold/3.jpg",
+      "/records/gang-of-four-solid-gold/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -2321,7 +2339,9 @@
     "year": 2002,
     "description": "Álbum debut de Interpol, post-punk revival neoyorquino con guitarras filosas y la voz grave de Paul Banks. Uno de los discos que definió el resurgimiento del indie rock a comienzos de los 2000.",
     "images": [
-      "/records/interpol-turn-on-the-bright-lights/1.jpg"
+      "/records/interpol-turn-on-the-bright-lights/1.jpg",
+      "/records/interpol-turn-on-the-bright-lights/2.jpg",
+      "/records/interpol-turn-on-the-bright-lights/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
