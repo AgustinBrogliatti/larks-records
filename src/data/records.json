@@ -2658,5 +2658,64 @@
       "Trip Hop",
       "Big Beat"
     ]
+  },
+  {
+    "id": 88,
+    "artist": "Pixies",
+    "album": "Bossanova",
+    "price": 76000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1990,
+    "description": "Tercer álbum de Pixies, con Velouria y Dig For Fire, donde la banda vira hacia sonoridades más surf y espaciales sin perder la tensión ruidosa que los define.",
+    "images": [
+      "/records/pixies-bossanova/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-17",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2008,
+      "label": "4AD",
+      "discogsUrl": "https://www.discogs.com/release/1899480-Pixies-Bossanova",
+      "country": "UK",
+      "barcode": "652637001013",
+      "specialEdition": "180 gramos"
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Indie Rock",
+      "Noise Rock"
+    ]
+  },
+  {
+    "id": 89,
+    "artist": "Sonic Youth",
+    "album": "A Thousand Leaves",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1998,
+    "description": "Undécimo álbum de Sonic Youth, grabado en su propio estudio y con canciones extensas e hipnóticas que combinan afinaciones alternativas con pasajes de ruido e improvisación.",
+    "images": [
+      "/records/sonic-youth-a-thousand-leaves/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-17",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "DGC / UMe",
+      "discogsUrl": "https://www.discogs.com/release/9153373-Sonic-Youth-A-Thousand-Leaves",
+      "country": "US",
+      "barcode": "602547431042",
+      "specialEdition": "Remasterizado de los masters analógicos originales, incluye descarga digital"
+    },
+    "subgenres": [
+      "Noise Rock",
+      "Experimental",
+      "Indie Rock"
+    ]
   }
 ]
