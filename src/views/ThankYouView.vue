@@ -46,8 +46,8 @@ const checkoutStore = useCheckoutStore()
           <a :href="`https://wa.me/${STORE_CONFIG.whatsappNumber}`" target="_blank" rel="noopener noreferrer" class="text-maroon underline">
             {{ STORE_CONFIG.whatsappDisplay }}
           </a>
-          con el <span class="font-semibold text-neutral-900">alias</span> <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.bankAlias }}</span> o <span class="font-semibold text-neutral-900">CVU </span>
-          <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.cvu }}</span> a nombre de <span class="font-semibold text-neutral-900">{{ STORE_CONFIG.bankAccountName }}</span>.
+          con el <span class="font-semibold text-neutral-900">alias</span> <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.bankAlias }}</span> o <span class="font-semibold text-neutral-900">CBU </span>
+          <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.CBU }}</span> ({{ STORE_CONFIG.bankName }}) a nombre de <span class="font-semibold text-neutral-900">{{ STORE_CONFIG.bankAccountName }}</span>, CUIL <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.cuil }}</span>.
         </p>
         <p class="mt-3 leading-relaxed">
           Recordá que el producto queda reservado solo por 24hs hasta que envíes el comprobante de pago — pasado

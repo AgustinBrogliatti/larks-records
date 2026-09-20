@@ -406,21 +406,31 @@ async function confirmOrder() {
 
           <div class="flex items-center justify-between gap-3">
             <div>
-              <dt class="text-sm font-semibold uppercase tracking-wide text-neutral-900">CVU</dt>
-              <dd class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.cvu }}</dd>
+              <dt class="text-sm font-semibold uppercase tracking-wide text-neutral-900">CBU</dt>
+              <dd class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.CBU }}</dd>
             </div>
             <button
               type="button"
               class="shrink-0 rounded border border-maroon px-3 py-1.5 text-xs font-semibold uppercase tracking-wide text-maroon hover:bg-maroon-tint"
-              @click="copy(STORE_CONFIG.cvu, 'cvu')"
+              @click="copy(STORE_CONFIG.CBU, 'CBU')"
             >
-              {{ copiedField === 'cvu' ? 'Copiado ✓' : 'Copiar' }}
+              {{ copiedField === 'CBU' ? 'Copiado ✓' : 'Copiar' }}
             </button>
           </div>
 
           <div>
             <dt class="text-sm font-semibold uppercase tracking-wide text-neutral-900">Titular</dt>
             <dd class="font-medium text-neutral-800">{{ STORE_CONFIG.bankAccountName }}</dd>
+          </div>
+
+          <div>
+            <dt class="text-sm font-semibold uppercase tracking-wide text-neutral-900">CUIL</dt>
+            <dd class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.cuil }}</dd>
+          </div>
+
+          <div>
+            <dt class="text-sm font-semibold uppercase tracking-wide text-neutral-900">Banco</dt>
+            <dd class="font-medium text-neutral-800">{{ STORE_CONFIG.bankName }}</dd>
           </div>
         </dl>
       </section>

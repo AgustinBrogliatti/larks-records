@@ -2,9 +2,11 @@
 export const STORE_CONFIG = {
   storeName: 'Larks Records',
   aboutBlurb: 'Disquería virtual de vinilos, nuevos y usados. Especializada en krautrock, post-rock, electronica, post-punk, indie, experimental, art-rock y más.',
-  bankAlias: 'agus.larks',
-  cvu: '0000003100125346811128',
-  bankAccountName: 'Agustín Brogliatti',
+  bankAlias: 'larks.records',
+  CBU: '0070722230004010936341',
+  cuil: '20-42780108-0',
+  bankAccountName: 'Agustin Brogliatti',
+  bankName: 'Banco Galicia',
   whatsappNumber: '5493364379499', // formato internacional sin '+' ni espacios
   whatsappDisplay: '+54 9 336 437-9499',
   contactEmail: 'larks.records@gmail.com',
