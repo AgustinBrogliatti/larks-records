@@ -46,10 +46,33 @@ const checkoutStore = useCheckoutStore()
           <a :href="`https://wa.me/${STORE_CONFIG.whatsappNumber}`" target="_blank" rel="noopener noreferrer" class="text-maroon underline">
             {{ STORE_CONFIG.whatsappDisplay }}
           </a>
-          con el <span class="font-semibold text-neutral-900">alias</span> <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.bankAlias }}</span> o <span class="font-semibold text-neutral-900">CBU </span>
-          <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.CBU }}</span> ({{ STORE_CONFIG.bankName }}) a nombre de <span class="font-semibold text-neutral-900">{{ STORE_CONFIG.bankAccountName }}</span>, CUIL <span class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.cuil }}</span>.
+          con estos datos:
         </p>
-        <p class="mt-3 leading-relaxed">
+
+        <dl class="mt-4 space-y-2">
+          <div class="flex justify-between gap-3">
+            <dt class="text-neutral-500">Alias</dt>
+            <dd class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.bankAlias }}</dd>
+          </div>
+          <div class="flex justify-between gap-3">
+            <dt class="text-neutral-500">CBU</dt>
+            <dd class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.CBU }}</dd>
+          </div>
+          <div class="flex justify-between gap-3">
+            <dt class="text-neutral-500">Banco</dt>
+            <dd class="font-medium text-neutral-800">{{ STORE_CONFIG.bankName }}</dd>
+          </div>
+          <div class="flex justify-between gap-3">
+            <dt class="text-neutral-500">Titular</dt>
+            <dd class="font-medium text-neutral-800">{{ STORE_CONFIG.bankAccountName }}</dd>
+          </div>
+          <div class="flex justify-between gap-3">
+            <dt class="text-neutral-500">CUIL</dt>
+            <dd class="font-mono font-medium text-neutral-800">{{ STORE_CONFIG.cuil }}</dd>
+          </div>
+        </dl>
+
+        <p class="mt-4 leading-relaxed">
           Recordá que el producto queda reservado solo por 24hs hasta que envíes el comprobante de pago — pasado
           ese tiempo, vuelve a estar disponible en la tienda.
         </p>
