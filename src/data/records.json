@@ -342,7 +342,10 @@
     "year": 1998,
     "description": "Con una producción impecable y una atmósfera oscura e hipnótica, se convirtió en una referencia obligada del trip hop y la música electrónica. Sellado de fábrica.",
     "images": [
-      "/records/massive-attack-mezzanine/1.jpg"
+      "/records/massive-attack-mezzanine/1.jpg",
+      "/records/massive-attack-mezzanine/2.jpg",
+      "/records/massive-attack-mezzanine/3.jpg",
+      "/records/massive-attack-mezzanine/4.jpg"
     ],
     "featured": true,
     "createdAt": "2026-08-06",
@@ -923,10 +926,10 @@
       "Britpop"
     ],
     "editionDetails": {
-      "editionYear": 2022,
+      "editionYear": 2025,
       "label": "XL Recordings",
-      "discogsUrl": "https://www.discogs.com/release/23449382-Radiohead-The-Bends",
-      "country": "Worldwide",
+      "discogsUrl": "https://www.discogs.com/release/34838990-Radiohead-The-Bends",
+      "country": "Australia & Nueva Zelanda",
       "barcode": "634904078010"
     }
   },
@@ -2351,12 +2354,11 @@
     "stock": 1,
     "comingSoon": true,
     "editionDetails": {
-      "editionYear": 2010,
+      "editionYear": 2015,
       "label": "Matador",
-      "discogsUrl": "https://www.discogs.com/release/2569370",
-      "country": "US",
-      "barcode": "744861054504",
-      "specialEdition": "120 gramos, incluye código de descarga digital"
+      "discogsUrl": "https://www.discogs.com/release/12684150-Interpol-Turn-On-The-Bright-Lights",
+      "country": "UK & US",
+      "barcode": "744861054504"
     },
     "subgenres": [
       "Alternative Rock",
@@ -2764,11 +2766,11 @@
     "createdAt": "2026-09-21",
     "stock": 1,
     "editionDetails": {
-      "editionYear": 2013,
-      "label": "Warner Bros. Records / Music On Vinyl",
-      "discogsUrl": "https://www.discogs.com/release/4988965-Miles-Davis-Doo-Bop",
-      "country": "Países Bajos",
-      "specialEdition": "180 gramos, remasterizado"
+      "editionYear": 2025,
+      "label": "Warner Records / Plaza Independencia Música",
+      "discogsUrl": "https://www.discogs.com/release/34268299-Miles-Davis-Doo-Bop",
+      "country": "Argentina",
+      "barcode": "075992693813"
     },
     "subgenres": [
       "Hip Hop",
