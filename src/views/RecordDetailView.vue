@@ -194,18 +194,17 @@ const editionRows = computed(() => {
           >
             {{ formatLabel }}
           </span>
-          <span
-            v-if="onSale"
-            class="rounded-full bg-red-600 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-white"
-          >
-            Oferta
-          </span>
         </div>
         <p class="mt-4 flex items-baseline gap-3">
           <span v-if="onSale" class="text-base text-neutral-400 line-through">
             $ {{ record.originalPrice!.toLocaleString('es-AR') }}
           </span>
-          <span class="text-xl font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</span>
+          <span
+            class="text-xl font-semibold"
+            :class="onSale ? 'rounded-lg bg-maroon px-2 py-0.5 text-white' : 'text-maroon'"
+          >
+            $ {{ record.price.toLocaleString('es-AR') }}
+          </span>
         </p>
         <p class="mt-2 text-sm text-neutral-500">Con Transferencia o Efectivo</p>
 
