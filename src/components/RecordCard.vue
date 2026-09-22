@@ -56,6 +56,12 @@ const displayGenre = computed(() => getDisplayGenre(props.record))
         <span class="h-1.5 w-1.5 rounded-full bg-cream" />
         Última unidad
       </span>
+      <span
+        v-if="onSale"
+        class="absolute right-2 top-2 rounded-full bg-red-600 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wide text-white shadow-sm"
+      >
+        Oferta
+      </span>
     </RouterLink>
 
     <p class="mt-0.5 text-[11px] font-medium uppercase tracking-wide text-neutral-400">

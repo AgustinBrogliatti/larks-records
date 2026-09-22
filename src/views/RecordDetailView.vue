@@ -194,6 +194,12 @@ const editionRows = computed(() => {
           >
             {{ formatLabel }}
           </span>
+          <span
+            v-if="onSale"
+            class="rounded-full bg-red-600 px-3 py-1 text-xs font-bold uppercase tracking-[0.2em] text-white"
+          >
+            Oferta
+          </span>
         </div>
         <p class="mt-4 flex items-baseline gap-3">
           <span v-if="onSale" class="text-base text-neutral-400 line-through">
