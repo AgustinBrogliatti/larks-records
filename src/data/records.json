@@ -913,8 +913,7 @@
     "year": 1995,
     "description": "Segundo álbum de Radiohead, el salto que los consagró. Disponible a pedido.",
     "images": [
-      "/records/radiohead-the-bends/1.jpg",
-      "/records/radiohead-the-bends/2.jpg"
+      "/records/radiohead-the-bends/1.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
@@ -1151,8 +1150,7 @@
     "year": 1975,
     "description": "Uno de los discos más aclamados de Frank Zappa junto a The Mothers Of Invention, entre el jazz-rock y el art rock. Sellado de fábrica.",
     "images": [
-      "/records/zappa-one-size/1.jpg",
-      "/records/zappa-one-size/2.jpg"
+      "/records/zappa-one-size/1.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
@@ -2580,8 +2578,7 @@
     "year": 1996,
     "description": "Quinto álbum de Stereolab, considerado por muchos su obra cumbre: motorik krautrock, melodías pop y letras políticas envueltas en analógicos vintage.",
     "images": [
-      "/records/stereolab-emperor-tomato-ketchup/1.jpg",
-      "/records/stereolab-emperor-tomato-ketchup/2.jpg"
+      "/records/stereolab-emperor-tomato-ketchup/1.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -2642,8 +2639,7 @@
     "year": 1995,
     "description": "Álbum debut de The Chemical Brothers, el disco que definió el sonido big beat con la fusión de breaks, hip hop y música de baile de los 90.",
     "images": [
-      "/records/chemical-brothers-exit-planet-dust/1.jpg",
-      "/records/chemical-brothers-exit-planet-dust/2.jpg"
+      "/records/chemical-brothers-exit-planet-dust/1.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-15",
@@ -2674,8 +2670,7 @@
     "year": 1990,
     "description": "Tercer álbum de Pixies, con Velouria y Dig For Fire, donde la banda vira hacia sonoridades más surf y espaciales sin perder la tensión ruidosa que los define.",
     "images": [
-      "/records/pixies-bossanova/1.jpg",
-      "/records/pixies-bossanova/2.jpg"
+      "/records/pixies-bossanova/1.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-17",
@@ -2763,8 +2758,7 @@
     "year": 1992,
     "description": "Último álbum de estudio de Miles Davis, publicado póstumamente, donde fusiona el jazz con el hip hop de principios de los 90 junto al productor Easy Mo Bee.",
     "images": [
-      "/records/miles-davis-doo-bop/1.jpg",
-      "/records/miles-davis-doo-bop/2.jpg"
+      "/records/miles-davis-doo-bop/1.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-21",
@@ -2907,8 +2901,7 @@
     "year": 1981,
     "description": "Octavo álbum de King Crimson, el disco que reinició la banda con una formación nueva y un sonido angular de polirritmias e interlocking guitars, entre el rock progresivo y el post-punk.",
     "images": [
-      "/records/king-crimson-discipline/1.jpg",
-      "/records/king-crimson-discipline/2.jpg"
+      "/records/king-crimson-discipline/1.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-22",
