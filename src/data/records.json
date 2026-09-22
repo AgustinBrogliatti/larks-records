@@ -2890,5 +2890,32 @@
     "subgenres": [
       "Alternative Rock"
     ]
+  },
+  {
+    "id": 96,
+    "artist": "King Crimson",
+    "album": "Discipline",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1981,
+    "description": "Octavo álbum de King Crimson, el disco que reinició la banda con una formación nueva y un sonido angular de polirritmias e interlocking guitars, entre el rock progresivo y el post-punk.",
+    "images": [
+      "/records/king-crimson-discipline/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-22",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "Discipline Global Mobile / Panegyric / Inner Knot",
+      "discogsUrl": "https://www.discogs.com/release/24968023-King-Crimson-Discipline",
+      "country": "Worldwide",
+      "barcode": "633367794512",
+      "specialEdition": "200 gramos super heavyweight, 40th Anniversary Edition, mezclas estéreo de Steven Wilson y Robert Fripp"
+    },
+    "subgenres": [
+      "Prog Rock"
+    ]
   }
 ]
