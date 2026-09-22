@@ -2717,5 +2717,177 @@
       "Experimental",
       "Indie Rock"
     ]
+  },
+  {
+    "id": 90,
+    "artist": "Daft Punk",
+    "album": "Random Access Memories",
+    "price": 92000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2013,
+    "description": "Cuarto álbum de Daft Punk, un homenaje al disco y al funk de los 70-80 grabado con músicos e instrumentos reales, incluye Get Lucky e Instant Crush.",
+    "images": [
+      "/records/daft-punk-random-access-memories/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-21",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2013,
+      "label": "Columbia",
+      "discogsUrl": "https://www.discogs.com/release/4570366-Daft-Punk-Random-Access-Memories",
+      "country": "UK, Europa & US",
+      "specialEdition": "180 gramos, doble LP"
+    },
+    "subgenres": [
+      "Disco",
+      "Funk",
+      "Synth-pop"
+    ]
+  },
+  {
+    "id": 91,
+    "artist": "Miles Davis",
+    "album": "Doo-Bop",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Jazz",
+    "year": 1992,
+    "description": "Último álbum de estudio de Miles Davis, publicado póstumamente, donde fusiona el jazz con el hip hop de principios de los 90 junto al productor Easy Mo Bee.",
+    "images": [
+      "/records/miles-davis-doo-bop/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-21",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2013,
+      "label": "Warner Bros. Records / Music On Vinyl",
+      "discogsUrl": "https://www.discogs.com/release/4988965-Miles-Davis-Doo-Bop",
+      "country": "Países Bajos",
+      "specialEdition": "180 gramos, remasterizado"
+    },
+    "subgenres": [
+      "Hip Hop",
+      "Jazz Fusion",
+      "Trip Hop"
+    ]
+  },
+  {
+    "id": 92,
+    "artist": "The Cure",
+    "album": "Seventeen Seconds",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1980,
+    "description": "Segundo álbum de The Cure, el disco donde la banda vira hacia un sonido más oscuro y minimalista que sentó las bases del post-punk gótico de los 80.",
+    "images": [
+      "/records/the-cure-seventeen-seconds/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-21",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "Fiction Records / Rhino",
+      "discogsUrl": "https://www.discogs.com/release/9018165-The-Cure-Seventeen-Seconds",
+      "country": "US",
+      "specialEdition": "180 gramos, remasterizado"
+    },
+    "subgenres": [
+      "New Wave",
+      "Post-Punk",
+      "Synth-pop"
+    ]
+  },
+  {
+    "id": 93,
+    "artist": "Morphine",
+    "album": "Cure for Pain",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Segundo álbum de Morphine, con el bajo de dos cuerdas y el saxo barítono que definieron su sonido de \"jazz-noir\" y consolidaron su lugar en el rock alternativo de los 90.",
+    "images": [
+      "/records/morphine-cure-for-pain/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-21",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2024,
+      "label": "Rykodisc / Rhino Records",
+      "discogsUrl": "https://www.discogs.com/release/31917505-Morphine-Cure-For-Pain",
+      "country": "US",
+      "barcode": "603497824557",
+      "isGatefold": true,
+      "specialEdition": "Remasterizado"
+    },
+    "subgenres": [
+      "Alternative Rock"
+    ]
+  },
+  {
+    "id": 94,
+    "artist": "Smashing Pumpkins",
+    "album": "Siamese Dream",
+    "price": 94000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Segundo álbum de Smashing Pumpkins, con capas de guitarras superpuestas y la producción de Butch Vig que lo convirtieron en un pilar del rock alternativo de los 90.",
+    "images": [
+      "/records/smashing-pumpkins-siamese-dream/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-21",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Capitol Records / UMe / Martha's Music",
+      "discogsUrl": "https://www.discogs.com/release/33664920-Smashing-Pumpkins-Siamese-Dream",
+      "country": "Europa",
+      "barcode": "00602465173406",
+      "isGatefold": true,
+      "specialEdition": "180 gramos, remasterizado"
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Shoegaze",
+      "Grunge"
+    ]
+  },
+  {
+    "id": 95,
+    "artist": "Smashing Pumpkins",
+    "album": "Mellon Collie And The Infinite Sadness",
+    "price": 230000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1995,
+    "description": "Tercer álbum de Smashing Pumpkins, un doble álbum conceptual de 28 canciones que va del bombast orquestal a la balada íntima. Caja de 4LP con el álbum completo.",
+    "images": [
+      "/records/smashing-pumpkins-mellon-collie/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-21",
+    "stock": 1,
+    "discCount": 4,
+    "editionDetails": {
+      "editionYear": 2014,
+      "label": "Virgin",
+      "discogsUrl": "https://www.discogs.com/release/7139534-The-Smashing-Pumpkins-Mellon-Collie-And-The-Infinite-Sadness",
+      "country": "US",
+      "barcode": "5099997855316",
+      "specialEdition": "Box set 4LP, 180 gramos, remasterizado"
+    },
+    "subgenres": [
+      "Alternative Rock"
+    ]
   }
 ]
