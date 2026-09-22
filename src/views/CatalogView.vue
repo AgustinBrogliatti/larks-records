@@ -34,7 +34,7 @@ onMounted(() => {
         <p class="mb-2 text-xs font-medium uppercase tracking-wide text-neutral-500">Estado</p>
         <div class="flex gap-2">
           <button
-            v-for="option in ['all', 'Nuevo', 'Usado'] as const"
+            v-for="option in ['all', 'Nuevo', 'Usado', 'oferta'] as const"
             :key="option"
             type="button"
             class="rounded-full border px-4 py-1.5 text-sm transition"
@@ -45,7 +45,7 @@ onMounted(() => {
             "
             @click="recordsStore.conditionFilter = option"
           >
-            {{ option === 'all' ? 'Todos' : option }}
+            {{ option === 'all' ? 'Todos' : option === 'oferta' ? 'En oferta' : option }}
           </button>
         </div>
       </div>

@@ -6,6 +6,7 @@ interface RecordRow {
   artist: string
   album: string
   price: number
+  original_price: number | null
   condition: 'Nuevo' | 'Usado'
   condition_grade: string | null
   genre: string
@@ -29,6 +30,7 @@ function mapRow(row: RecordRow): VinylRecord {
     artist: row.artist,
     album: row.album,
     price: row.price,
+    originalPrice: row.original_price ?? undefined,
     condition: row.condition,
     conditionGrade: row.condition_grade ?? undefined,
     genre: row.genre,

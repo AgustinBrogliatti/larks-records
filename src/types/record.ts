@@ -20,6 +20,9 @@ export interface VinylRecord {
   artist: string
   album: string
   price: number
+  // Precio de lista antes de la oferta. Si está definido y es mayor a price, el disco
+  // está en oferta: se muestra tachado junto al precio actual.
+  originalPrice?: number
   condition: RecordCondition
   // Grado de estado para usados (escala estándar de vinilos): M, NM, EX, VG+, VG, G+, G, P.
   // Solo tiene sentido cuando condition es "Usado".
@@ -52,6 +55,10 @@ export function getStock(record: VinylRecord): number {
 
 export function isSoldOut(record: VinylRecord): boolean {
   return getStock(record) === 0
+}
+
+export function isOnSale(record: VinylRecord): boolean {
+  return !!record.originalPrice && record.originalPrice > record.price
 }
 
 export function isReserved(record: VinylRecord): boolean {

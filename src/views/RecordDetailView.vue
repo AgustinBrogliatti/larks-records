@@ -3,7 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { HIDE_COMING_SOON, useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
-import { getFormatLabel, getStock, isLastUnit, isReserved, isSoldOut } from '@/types/record'
+import { getFormatLabel, getStock, isLastUnit, isOnSale, isReserved, isSoldOut } from '@/types/record'
 import type { VinylRecord } from '@/types/record'
 import { STORE_CONFIG } from '@/config/store'
 
@@ -22,6 +22,7 @@ let hideToastTimeout: ReturnType<typeof setTimeout> | undefined
 const soldOut = computed(() => (record.value ? isSoldOut(record.value) : false))
 const reserved = computed(() => (record.value ? isReserved(record.value) : false))
 const lastUnit = computed(() => (record.value ? isLastUnit(record.value) : false))
+const onSale = computed(() => (record.value ? isOnSale(record.value) : false))
 const isPreOrder = computed(() => record.value?.preOrder === true)
 const isComingSoon = computed(() => record.value?.comingSoon === true)
 // El tope es el stock total del disco, no lo que ya tengas en el carrito:
@@ -194,7 +195,12 @@ const editionRows = computed(() => {
             {{ formatLabel }}
           </span>
         </div>
-        <p class="mt-4 text-xl font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
+        <p class="mt-4 flex items-baseline gap-3">
+          <span v-if="onSale" class="text-base text-neutral-400 line-through">
+            $ {{ record.originalPrice!.toLocaleString('es-AR') }}
+          </span>
+          <span class="text-xl font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</span>
+        </p>
         <p class="mt-2 text-sm text-neutral-500">Con Transferencia o Efectivo</p>
 
         <div v-if="isPreOrder" class="mt-6">

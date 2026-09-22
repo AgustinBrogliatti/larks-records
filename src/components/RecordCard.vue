@@ -1,13 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { VinylRecord } from '@/types/record'
-import { getDisplayGenre, getFormatLabel, isLastUnit, isReserved, isSoldOut } from '@/types/record'
+import { getDisplayGenre, getFormatLabel, isLastUnit, isOnSale, isReserved, isSoldOut } from '@/types/record'
 
 const props = defineProps<{ record: VinylRecord }>()
 
 const soldOut = computed(() => isSoldOut(props.record))
 const reserved = computed(() => isReserved(props.record))
 const lastUnit = computed(() => isLastUnit(props.record))
+const onSale = computed(() => isOnSale(props.record))
 const formatLabel = computed(() => getFormatLabel(props.record))
 const displayGenre = computed(() => getDisplayGenre(props.record))
 </script>
@@ -62,7 +63,12 @@ const displayGenre = computed(() => getDisplayGenre(props.record))
     </p>
     <p class="text-sm font-medium">{{ record.artist }}</p>
     <p class="text-sm text-neutral-600">{{ record.album }}</p>
-    <p class="mt-1 text-sm font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</p>
+    <p class="mt-1 flex items-baseline gap-2">
+      <span v-if="onSale" class="text-xs text-neutral-400 line-through">
+        $ {{ record.originalPrice!.toLocaleString('es-AR') }}
+      </span>
+      <span class="text-sm font-semibold text-maroon">$ {{ record.price.toLocaleString('es-AR') }}</span>
+    </p>
     <p class="mt-1 flex flex-wrap items-center gap-2 text-xs">
       <span v-if="record.condition === 'Nuevo'" class="rounded-full border border-maroon/20 bg-maroon/10 px-2 py-0.5 font-medium text-maroon">
         Sellado

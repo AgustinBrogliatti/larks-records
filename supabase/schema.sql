@@ -6,6 +6,9 @@ create table if not exists records (
   artist text not null,
   album text not null,
   price numeric not null,
+  -- Precio de lista antes de la oferta. Si esta definido y es mayor a price, el disco
+  -- esta en oferta: se muestra tachado y aparece en el filtro "En oferta".
+  original_price numeric,
   condition text not null check (condition in ('Nuevo', 'Usado')),
   -- Grado de estado para usados (NM, EX, VG+, etc.). Solo aplica cuando condition = 'Usado'.
   condition_grade text,

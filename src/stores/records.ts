@@ -1,9 +1,9 @@
 import { defineStore } from 'pinia'
 import type { RecordCondition, VinylRecord } from '@/types/record'
-import { isSoldOut } from '@/types/record'
+import { isSoldOut, isOnSale } from '@/types/record'
 import { getAllRecords, getRecordById } from '@/services/recordsService'
 
-type ConditionFilter = RecordCondition | 'all'
+type ConditionFilter = RecordCondition | 'all' | 'oferta'
 type PriceSort = 'none' | 'price-asc' | 'price-desc'
 
 // Ocultamos temporalmente los discos "próximo ingreso" del sitio (catálogo,
@@ -45,7 +45,12 @@ function applyConditionAndSort(
   conditionFilter: ConditionFilter,
   priceSort: PriceSort,
 ): VinylRecord[] {
-  let results = conditionFilter === 'all' ? records : records.filter((r) => r.condition === conditionFilter)
+  let results =
+    conditionFilter === 'all'
+      ? records
+      : conditionFilter === 'oferta'
+        ? records.filter(isOnSale)
+        : records.filter((r) => r.condition === conditionFilter)
   if (priceSort === 'price-asc') results = [...results].sort((a, b) => a.price - b.price)
   else if (priceSort === 'price-desc') results = [...results].sort((a, b) => b.price - a.price)
   else results = sortNewestFirst(results)

@@ -38,7 +38,7 @@ lines.push('-- la crea. Seguro de correr las veces que haga falta, no truncatea 
 lines.push('');
 lines.push('insert into records');
 lines.push(
-  '  (artist, album, price, condition, condition_grade, genre, subgenres, year, description, images, featured, created_at, disc_count, stock, pre_order, coming_soon, edition_details)',
+  '  (artist, album, price, original_price, condition, condition_grade, genre, subgenres, year, description, images, featured, created_at, disc_count, stock, pre_order, coming_soon, edition_details)',
 );
 lines.push('values');
 
@@ -47,6 +47,7 @@ const rows = records.map((r) => {
     sqlStr(r.artist),
     sqlStr(r.album),
     r.price,
+    sqlNum(r.originalPrice),
     sqlStr(r.condition),
     sqlStr(r.conditionGrade),
     sqlStr(r.genre),
@@ -68,6 +69,7 @@ const rows = records.map((r) => {
 lines.push(rows.join(',\n'));
 lines.push('on conflict (artist, album) do update set');
 lines.push('  price = excluded.price,');
+lines.push('  original_price = excluded.original_price,');
 lines.push('  condition = excluded.condition,');
 lines.push('  condition_grade = excluded.condition_grade,');
 lines.push('  genre = excluded.genre,');
