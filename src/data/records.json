@@ -930,7 +930,8 @@
       "label": "XL Recordings",
       "discogsUrl": "https://www.discogs.com/release/34838990-Radiohead-The-Bends",
       "country": "Australia & Nueva Zelanda",
-      "barcode": "634904078010"
+      "barcode": "634904078010",
+      "specialEdition": "Fabricado en República Checa"
     }
   },
   {
@@ -2590,7 +2591,8 @@
       "editionYear": 2025,
       "label": "Duophonic Ultra High Frequency Disks / Warp Records",
       "discogsUrl": "https://www.discogs.com/release/33267690",
-      "country": "UK, Europa & US",
+      "country": "EU",
+      "barcode": "5056818800382",
       "specialEdition": "Remasterizado"
     },
     "subgenres": [
@@ -2683,7 +2685,7 @@
       "discogsUrl": "https://www.discogs.com/release/1899480-Pixies-Bossanova",
       "country": "UK",
       "barcode": "652637001013",
-      "specialEdition": "180 gramos"
+      "specialEdition": "180 gramos, fabricado en República Checa"
     },
     "subgenres": [
       "Alternative Rock",
