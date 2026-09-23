@@ -2919,5 +2919,221 @@
     "subgenres": [
       "Prog Rock"
     ]
+  },
+  {
+    "id": 97,
+    "artist": "Nico",
+    "album": "Desertshore",
+    "price": 73000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1970,
+    "description": "Tercer álbum de Nico, producido por John Cale, un disco austero y espectral construido en torno a su armonio y su voz grave. Uno de los pilares del art rock experimental de los 70.",
+    "images": [
+      "/records/nico-desertshore/1.jpg",
+      "/records/nico-desertshore/2.jpg",
+      "/records/nico-desertshore/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-22",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2024,
+      "label": "Domino",
+      "discogsUrl": "https://www.discogs.com/release/30222212-Nico-Desertshore",
+      "country": "Worldwide"
+    },
+    "subgenres": [
+      "Folk Rock",
+      "Experimental",
+      "Avant-Garde"
+    ]
+  },
+  {
+    "id": 98,
+    "artist": "Marilyn Manson",
+    "album": "One Assassination Under God (Chapter 2)",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2026,
+    "description": "Segunda parte del díptico conceptual de Marilyn Manson, que continúa la crudeza industrial y teatral de \"Chapter 1\" con una producción más oscura y directa.",
+    "images": [
+      "/records/marilyn-manson-chapter-2/1.jpg",
+      "/records/marilyn-manson-chapter-2/2.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-22",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2026,
+      "label": "Nuclear Blast Records",
+      "discogsUrl": "https://www.discogs.com/release/38132055-Marilyn-Manson-One-Assassination-Under-God-Chapter-2",
+      "country": "Worldwide",
+      "vinylColor": "Green And Blue Marble",
+      "barcode": "4065629763275"
+    },
+    "subgenres": [
+      "Goth Rock",
+      "Alternative Rock",
+      "Industrial Metal"
+    ]
+  },
+  {
+    "id": 99,
+    "artist": "Red Hot Chili Peppers",
+    "album": "By The Way",
+    "price": 55000,
+    "condition": "Usado",
+    "genre": "Rock",
+    "year": 2002,
+    "description": "Séptimo álbum de Red Hot Chili Peppers, con un costado más melódico y luminoso que sus discos anteriores, apoyado en las armonías vocales de John Frusciante.",
+    "images": [
+      "/records/red-hot-chili-peppers-by-the-way/1.jpg",
+      "/records/red-hot-chili-peppers-by-the-way/2.jpg",
+      "/records/red-hot-chili-peppers-by-the-way/3.jpg",
+      "/records/red-hot-chili-peppers-by-the-way/4.jpg",
+      "/records/red-hot-chili-peppers-by-the-way/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-22",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2023,
+      "label": "Warner Records",
+      "discogsUrl": "https://www.discogs.com/release/27915669-Red-Hot-Chili-Peppers-By-The-Way",
+      "country": "Argentina",
+      "barcode": "093624814016",
+      "specialEdition": "Serie Vinilos De Colección"
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Funk Rock"
+    ]
+  },
+  {
+    "id": 100,
+    "artist": "Sonic Youth",
+    "album": "Dirty",
+    "price": 65000,
+    "condition": "Usado",
+    "genre": "Rock",
+    "year": 1992,
+    "description": "Sexto álbum de Sonic Youth, el más directo y cercano al rock alternativo mainstream de su catálogo, producido junto a Butch Vig.",
+    "images": [
+      "/records/sonic-youth-dirty/1.jpg",
+      "/records/sonic-youth-dirty/2.jpg",
+      "/records/sonic-youth-dirty/3.jpg",
+      "/records/sonic-youth-dirty/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-22",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "DGC / UMe",
+      "discogsUrl": "https://www.discogs.com/release/8667735-Sonic-Youth-Dirty",
+      "country": "US",
+      "barcode": "602547349354"
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Noise Rock",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 101,
+    "artist": "Daft Punk",
+    "album": "Homework (Nacional)",
+    "price": 52000,
+    "condition": "Usado",
+    "genre": "Electrónica",
+    "year": 1997,
+    "description": "Álbum debut de Daft Punk, pilar del French House. Edición nacional argentina en vinilo rojo con funda gatefold.",
+    "images": [
+      "/records/daft-punk-homework-nacional/1.jpg",
+      "/records/daft-punk-homework-nacional/2.jpg",
+      "/records/daft-punk-homework-nacional/3.jpg",
+      "/records/daft-punk-homework-nacional/4.jpg",
+      "/records/daft-punk-homework-nacional/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-22",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "Parlophone / Plaza Independencia Música",
+      "discogsUrl": "https://www.discogs.com/release/30557413-Daft-Punk-Homework",
+      "country": "Argentina",
+      "barcode": "724384260910",
+      "vinylColor": "Rojo",
+      "isGatefold": true,
+      "specialEdition": "Edición nacional"
+    },
+    "subgenres": [
+      "French House"
+    ]
+  },
+  {
+    "id": 102,
+    "artist": "Gustavo Cerati",
+    "album": "+Bien (Música De La Película Por Gustavo Cerati)",
+    "price": 30000,
+    "condition": "Usado",
+    "genre": "Electrónica",
+    "year": 2001,
+    "description": "Banda sonora compuesta por Gustavo Cerati para la película \"+Bien\", un trabajo instrumental y atmosférico alejado del formato canción, entre el downtempo y el ambient.",
+    "images": [
+      "/records/gustavo-cerati-mas-bien/1.jpg",
+      "/records/gustavo-cerati-mas-bien/2.jpg",
+      "/records/gustavo-cerati-mas-bien/3.jpg",
+      "/records/gustavo-cerati-mas-bien/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-22",
+    "stock": 1,
+    "editionDetails": {
+      "discogsUrl": "https://www.discogs.com/master/410491-Gustavo-Cerati--Bien-Musica-De-La-Pelicula-Por-Gustavo-Cerati"
+    },
+    "subgenres": [
+      "New Age",
+      "Downtempo",
+      "Ambient"
+    ]
+  },
+  {
+    "id": 103,
+    "artist": "Tool",
+    "album": "Undertow (Usado)",
+    "price": 64000,
+    "condition": "Usado",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Álbum debut de Tool, producido junto a Sylvia Massy: un disco denso y oscuro que sentó las bases del metal progresivo de la banda, con \"Sober\" y \"Prison Sex\" como puntas de lanza.",
+    "images": [
+      "/records/tool-undertow-usado/1.jpg",
+      "/records/tool-undertow-usado/2.jpg",
+      "/records/tool-undertow-usado/3.jpg",
+      "/records/tool-undertow-usado/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-22",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2006,
+      "label": "Volcano / Tool Dissectional",
+      "discogsUrl": "https://www.discogs.com/release/1157598-Tool-Undertow",
+      "country": "US",
+      "barcode": "614223105215"
+    },
+    "subgenres": [
+      "Alternative Metal",
+      "Progressive Metal"
+    ]
   }
 ]
