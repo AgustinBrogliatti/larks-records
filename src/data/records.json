@@ -1619,13 +1619,15 @@
     ],
     "featured": false,
     "createdAt": "2026-08-12",
-    "stock": 1,
+    "stock": 0,
     "editionDetails": {
       "editionYear": 2026,
-      "label": "Org Music",
-      "country": "US",
-      "vinylColor": "Rojo (edición Armageddon)",
-      "specialEdition": "Armageddon Red Vinyl, remasterizado de cinta analógica"
+      "label": "Westbound Records / ORG Music",
+      "discogsUrl": "https://www.discogs.com/release/38381925-Funkadelic-Maggot-Brain",
+      "country": "Worldwide",
+      "barcode": "711574979813",
+      "vinylColor": "Armageddon Red (translúcido rojizo)",
+      "specialEdition": "Westbound Records Essential Reissue Series, remasterizado directo de la cinta original"
     },
     "preOrder": true,
     "subgenres": [
@@ -3136,6 +3138,97 @@
     "subgenres": [
       "Alternative Metal",
       "Progressive Metal"
+    ]
+  },
+  {
+    "id": 104,
+    "artist": "The Chemical Brothers",
+    "album": "Dig Your Own Hole",
+    "price": 94000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1997,
+    "description": "Segundo álbum de The Chemical Brothers, con \"Block Rockin' Beats\" y \"Setting Sun\" (con Noel Gallagher), el disco que consagró el big beat como sonido dominante de fin de siglo.",
+    "images": [
+      "/records/chemical-brothers-dig-your-own-hole/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-23",
+    "stock": 1,
+    "discCount": 2,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "Freestyle Dust / Virgin",
+      "discogsUrl": "https://www.discogs.com/release/9250776-The-Chemical-Brothers-Dig-Your-Own-Hole",
+      "country": "Europa",
+      "barcode": "724384295011",
+      "isGatefold": true
+    },
+    "subgenres": [
+      "Breakbeat",
+      "Techno",
+      "Big Beat"
+    ]
+  },
+  {
+    "id": 105,
+    "artist": "Robert Wyatt",
+    "album": "Rock Bottom",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1974,
+    "description": "Primer álbum de Robert Wyatt tras el accidente que lo dejó parapléjico, una obra maestra frágil y experimental del post-Canterbury con \"Sea Song\" como punto más alto.",
+    "images": [
+      "/records/robert-wyatt-rock-bottom/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-23",
+    "stock": 1,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2010,
+      "label": "Domino",
+      "discogsUrl": "https://www.discogs.com/release/2555856-Robert-Wyatt-Rock-Bottom",
+      "country": "US",
+      "barcode": "801390020018",
+      "specialEdition": "Edición limitada de 2000 copias, incluye CD del álbum"
+    },
+    "subgenres": [
+      "Prog Rock",
+      "Avant-Garde",
+      "Psychedelic Rock"
+    ]
+  },
+  {
+    "id": 106,
+    "artist": "Mazzy Star",
+    "album": "So Tonight That I Might See",
+    "price": 76000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Segundo álbum de Mazzy Star, con \"Fade Into You\" como faro, un disco hipnótico entre el dream pop y el desierto sonoro que define a la banda.",
+    "images": [
+      "/records/mazzy-star-so-tonight-that-i-might-see/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-09-23",
+    "stock": 1,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2017,
+      "label": "Capitol Records / UMe",
+      "discogsUrl": "https://www.discogs.com/release/10822495-Mazzy-Star-So-Tonight-That-I-Might-See",
+      "country": "US",
+      "barcode": "602557537574",
+      "specialEdition": "The Capitol Records 75th Anniversary Collection"
+    },
+    "subgenres": [
+      "Dream Pop",
+      "Shoegaze",
+      "Alternative Rock"
     ]
   }
 ]
