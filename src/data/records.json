@@ -945,7 +945,10 @@
     "description": "Tercer álbum de Stereolab, entre el motorik y el pop experimental.",
     "images": [
       "/records/stereolab-transient-random-noise/1.jpg",
-      "/records/stereolab-transient-random-noise/2.jpg"
+      "/records/stereolab-transient-random-noise/2.jpg",
+      "/records/stereolab-transient-random-noise/3.jpg",
+      "/records/stereolab-transient-random-noise/4.jpg",
+      "/records/stereolab-transient-random-noise/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
@@ -1615,7 +1618,10 @@
     "year": 1971,
     "description": "Obra cumbre de Funkadelic, con el legendario solo de guitarra de Eddie Hazel en el tema título. Sellado de fábrica.",
     "images": [
-      "/records/funkadelik-maggot-brain/1.jpg"
+      "/records/funkadelik-maggot-brain/1.jpg",
+      "/records/funkadelik-maggot-brain/2.jpg",
+      "/records/funkadelik-maggot-brain/3.jpg",
+      "/records/funkadelik-maggot-brain/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-12",
@@ -2524,7 +2530,8 @@
     "year": 1993,
     "description": "Álbum debut de Seefeel, un puente entre el shoegaze y la electrónica ambient que se adelantó varios años al post-rock y al IDM de fines de los 90.",
     "images": [
-      "/records/seefeel-quique/1.jpg"
+      "/records/seefeel-quique/1.jpg",
+      "/records/seefeel-quique/2.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -2554,7 +2561,10 @@
     "year": 1999,
     "description": "Séptimo álbum de Stereolab, con la producción de Jim O'Rourke y John McEntire, que profundiza el costado más experimental y orquestal de la banda. Reedición doble remasterizada.",
     "images": [
-      "/records/stereolab-cobra-and-phases/1.jpg"
+      "/records/stereolab-cobra-and-phases/1.jpg",
+      "/records/stereolab-cobra-and-phases/2.jpg",
+      "/records/stereolab-cobra-and-phases/3.jpg",
+      "/records/stereolab-cobra-and-phases/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -2583,7 +2593,9 @@
     "year": 1996,
     "description": "Quinto álbum de Stereolab, considerado por muchos su obra cumbre: motorik krautrock, melodías pop y letras políticas envueltas en analógicos vintage.",
     "images": [
-      "/records/stereolab-emperor-tomato-ketchup/1.jpg"
+      "/records/stereolab-emperor-tomato-ketchup/1.jpg",
+      "/records/stereolab-emperor-tomato-ketchup/2.jpg",
+      "/records/stereolab-emperor-tomato-ketchup/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -2735,7 +2747,8 @@
     "year": 2013,
     "description": "Cuarto álbum de Daft Punk, un homenaje al disco y al funk de los 70-80 grabado con músicos e instrumentos reales, incluye Get Lucky e Instant Crush.",
     "images": [
-      "/records/daft-punk-random-access-memories/1.jpg"
+      "/records/daft-punk-random-access-memories/1.jpg",
+      "/records/daft-punk-random-access-memories/2.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-21",
@@ -2820,7 +2833,11 @@
     "year": 1993,
     "description": "Segundo álbum de Morphine, con el bajo de dos cuerdas y el saxo barítono que definieron su sonido de \"jazz-noir\" y consolidaron su lugar en el rock alternativo de los 90.",
     "images": [
-      "/records/morphine-cure-for-pain/1.jpg"
+      "/records/morphine-cure-for-pain/1.jpg",
+      "/records/morphine-cure-for-pain/2.jpg",
+      "/records/morphine-cure-for-pain/3.jpg",
+      "/records/morphine-cure-for-pain/4.jpg",
+      "/records/morphine-cure-for-pain/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-21",
@@ -2848,7 +2865,11 @@
     "year": 1993,
     "description": "Segundo álbum de Smashing Pumpkins, con capas de guitarras superpuestas y la producción de Butch Vig que lo convirtieron en un pilar del rock alternativo de los 90.",
     "images": [
-      "/records/smashing-pumpkins-siamese-dream/1.jpg"
+      "/records/smashing-pumpkins-siamese-dream/1.jpg",
+      "/records/smashing-pumpkins-siamese-dream/2.jpg",
+      "/records/smashing-pumpkins-siamese-dream/3.jpg",
+      "/records/smashing-pumpkins-siamese-dream/4.jpg",
+      "/records/smashing-pumpkins-siamese-dream/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-21",
