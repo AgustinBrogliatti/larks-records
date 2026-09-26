@@ -2749,11 +2749,13 @@
     "stock": 1,
     "discCount": 2,
     "editionDetails": {
-      "editionYear": 2013,
+      "editionYear": 2022,
       "label": "Columbia",
-      "discogsUrl": "https://www.discogs.com/release/4570366-Daft-Punk-Random-Access-Memories",
-      "country": "UK, Europa & US",
-      "specialEdition": "180 gramos, doble LP"
+      "discogsUrl": "https://www.discogs.com/release/23575493-Daft-Punk-Random-Access-Memories",
+      "country": "US",
+      "barcode": "888837168618",
+      "isGatefold": true,
+      "specialEdition": "180 gramos, doble LP, repress"
     },
     "subgenres": [
       "Disco",
