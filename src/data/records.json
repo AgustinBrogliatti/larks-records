@@ -2792,34 +2792,6 @@
     ]
   },
   {
-    "id": 92,
-    "artist": "The Cure",
-    "album": "Seventeen Seconds",
-    "price": 70000,
-    "condition": "Nuevo",
-    "genre": "Rock",
-    "year": 1980,
-    "description": "Segundo álbum de The Cure, el disco donde la banda vira hacia un sonido más oscuro y minimalista que sentó las bases del post-punk gótico de los 80.",
-    "images": [
-      "/records/the-cure-seventeen-seconds/1.jpg"
-    ],
-    "featured": false,
-    "createdAt": "2026-09-21",
-    "stock": 1,
-    "editionDetails": {
-      "editionYear": 2016,
-      "label": "Fiction Records / Rhino",
-      "discogsUrl": "https://www.discogs.com/release/9018165-The-Cure-Seventeen-Seconds",
-      "country": "US",
-      "specialEdition": "180 gramos, remasterizado"
-    },
-    "subgenres": [
-      "New Wave",
-      "Post-Punk",
-      "Synth-pop"
-    ]
-  },
-  {
     "id": 93,
     "artist": "Morphine",
     "album": "Cure for Pain",
