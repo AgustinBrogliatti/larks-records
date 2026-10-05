@@ -2155,7 +2155,7 @@
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1996,
-    "description": "Tercer álbum de Richard D. James bajo el nombre Aphex Twin, que combina melodías delicadas con breakbeats distorsionados y programación extrema. Reedición oficial de Warp Records en 180 gramos.",
+    "description": "Tercer álbum de Richard D. James bajo el nombre Aphex Twin, que combina melodías delicadas con breakbeats distorsionados y programación extrema. Reedición oficial de Warp Records.",
     "images": [
       "/records/aphex-twin-richard-d-james-album/1.jpg",
       "/records/aphex-twin-richard-d-james-album/2.jpg",
@@ -2166,12 +2166,12 @@
     "stock": 1,
     "comingSoon": true,
     "editionDetails": {
-      "editionYear": 2012,
+      "editionYear": 2020,
       "label": "Warp Records",
-      "discogsUrl": "https://www.discogs.com/release/3979643",
-      "country": "UK",
+      "discogsUrl": "https://www.discogs.com/release/34627420-Aphex-Twin-Richard-D-James-Album",
+      "country": "Europa",
       "barcode": "801061004316",
-      "specialEdition": "180 gramos, reedición oficial de Warp"
+      "specialEdition": "Reedición oficial de Warp"
     },
     "subgenres": [
       "IDM",
@@ -2635,7 +2635,10 @@
     "editionDetails": {
       "editionYear": 2024,
       "label": "Mo Wax / Island Records / [PIAS]",
-      "discogsUrl": "https://www.discogs.com/release/30298511-DJ-Shadow-Endtroducing",
+      "discogsUrl": "https://www.discogs.com/release/33496853-DJ-Shadow-Endtroducing",
+      "extras": [
+        "Obi strip"
+      ],
       "country": "Europa",
       "barcode": "5400863157159",
       "isGatefold": true,
