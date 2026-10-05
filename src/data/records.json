@@ -2712,7 +2712,9 @@
     "year": 1998,
     "description": "Undécimo álbum de Sonic Youth, grabado en su propio estudio y con canciones extensas e hipnóticas que combinan afinaciones alternativas con pasajes de ruido e improvisación.",
     "images": [
-      "/records/sonic-youth-a-thousand-leaves/1.jpg"
+      "/records/sonic-youth-a-thousand-leaves/1.jpg",
+      "/records/sonic-youth-a-thousand-leaves/2.jpg",
+      "/records/sonic-youth-a-thousand-leaves/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-17",
@@ -2866,7 +2868,12 @@
     "year": 1995,
     "description": "Tercer álbum de Smashing Pumpkins, un doble álbum conceptual de 28 canciones que va del bombast orquestal a la balada íntima. Caja de 4LP con el álbum completo.",
     "images": [
-      "/records/smashing-pumpkins-mellon-collie/1.jpg"
+      "/records/smashing-pumpkins-mellon-collie/1.jpg",
+      "/records/smashing-pumpkins-mellon-collie/2.jpg",
+      "/records/smashing-pumpkins-mellon-collie/3.jpg",
+      "/records/smashing-pumpkins-mellon-collie/4.jpg",
+      "/records/smashing-pumpkins-mellon-collie/5.jpg",
+      "/records/smashing-pumpkins-mellon-collie/6.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-21",
