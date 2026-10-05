@@ -2157,7 +2157,9 @@
     "year": 1996,
     "description": "Tercer álbum de Richard D. James bajo el nombre Aphex Twin, que combina melodías delicadas con breakbeats distorsionados y programación extrema. Reedición oficial de Warp Records en 180 gramos.",
     "images": [
-      "/records/aphex-twin-richard-d-james-album/1.jpg"
+      "/records/aphex-twin-richard-d-james-album/1.jpg",
+      "/records/aphex-twin-richard-d-james-album/2.jpg",
+      "/records/aphex-twin-richard-d-james-album/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-01",
@@ -2621,7 +2623,9 @@
     "year": 1996,
     "description": "Álbum debut de DJ Shadow, considerado el primer disco construido casi enteramente a partir de samples. Pieza fundacional del instrumental hip hop y el trip hop. Edición 25 aniversario masterizada a media velocidad en Abbey Road.",
     "images": [
-      "/records/dj-shadow-endtroducing/1.jpg"
+      "/records/dj-shadow-endtroducing/1.jpg",
+      "/records/dj-shadow-endtroducing/2.jpg",
+      "/records/dj-shadow-endtroducing/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-15",
