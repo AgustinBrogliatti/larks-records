@@ -3391,7 +3391,7 @@
     "id": 225,
     "artist": "Pixies",
     "album": "Surfer Rosa",
-    "price": 72000,
+    "price": 74000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1988,
@@ -3449,6 +3449,100 @@
       "Grunge",
       "Alternative Metal",
       "Hard Rock"
+    ]
+  },
+  {
+    "id": 227,
+    "artist": "Echo & The Bunnymen",
+    "album": "Porcupine",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1983,
+    "description": "Tercer álbum de Echo & The Bunnymen, con \"The Cutter\" y \"Back of Love\". Un clásico del post-punk y la new wave británica, grabado entre cuerdas y percusión sobre la tapa de un glaciar islandés. Reedición remasterizada en vinilo de 180 gramos.",
+    "images": [
+      "/records/echo-and-the-bunnymen-porcupine/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-05",
+    "stock": 1,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2021,
+      "label": "Korova (Rhino / Warner)",
+      "discogsUrl": "https://www.discogs.com/release/20600713-Echo-The-Bunnymen-Porcupine",
+      "country": "Europa",
+      "barcode": "190295360870",
+      "specialEdition": "Remasterizado, 180 gramos"
+    },
+    "subgenres": [
+      "Post-Punk",
+      "New Wave",
+      "Alternative Rock"
+    ]
+  },
+  {
+    "id": 228,
+    "artist": "Nine Inch Nails",
+    "album": "The Fragile",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1999,
+    "discCount": 3,
+    "description": "Doble álbum de Nine Inch Nails de 1999, con \"We're in This Together\" y \"The Day the World Went Away\". Edición definitiva en triple LP de 180 gramos, remasterizada en 2016 por Trent Reznor y el director de arte John Crawford.",
+    "images": [
+      "/records/nine-inch-nails-the-fragile/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-05",
+    "stock": 1,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2017,
+      "label": "Nothing Records / Interscope Records",
+      "discogsUrl": "https://www.discogs.com/release/10694620-Nine-Inch-Nails-The-Fragile",
+      "country": "US",
+      "barcode": "602557142778",
+      "specialEdition": "Definitive Edition, 180 gramos, remasterizado en 2016 por Trent Reznor",
+      "extras": [
+        "Tarjeta de descarga en alta resolución"
+      ]
+    },
+    "subgenres": [
+      "Industrial Metal",
+      "Alternative Rock",
+      "Art Rock"
+    ]
+  },
+  {
+    "id": 229,
+    "artist": "New Order",
+    "album": "Substance",
+    "price": 90000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1987,
+    "discCount": 2,
+    "description": "Recopilación de singles de New Order de 1987, con \"Blue Monday\", \"Bizarre Love Triangle\" y \"True Faith\". Reedición remasterizada en doble LP de 180 gramos, con tapa en relieve y fundas internas impresas.",
+    "images": [
+      "/records/new-order-substance/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-05",
+    "stock": 1,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2023,
+      "label": "Factory (Warner Music UK)",
+      "discogsUrl": "https://www.discogs.com/release/28855534-New-Order-Substance",
+      "country": "Mundial",
+      "barcode": "190295928889",
+      "specialEdition": "Remasterizado, 180 gramos, tapa en relieve y fundas internas impresas"
+    },
+    "subgenres": [
+      "Synth-pop",
+      "New Wave"
     ]
   }
 ]
