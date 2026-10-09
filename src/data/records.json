@@ -72,23 +72,26 @@
     "id": 3,
     "artist": "Aphex Twin",
     "album": "Selected Ambient Works 85-92",
-    "price": 90000,
+    "price": 96000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1992,
-    "description": "Reedición doble remasterizada de 2013. Pilar fundamental de la música ambient y el IDM.",
+    "description": "Primer álbum de Aphex Twin, de 1992, y pilar fundamental del ambient y el IDM, con \"Xtal\", \"Tha\" y \"Heliosphan\". Reedición remasterizada en doble LP de Apollo (2021), con inscripciones grabadas a mano en los surcos finales de las cuatro caras.",
     "images": [
-      "/records/aphex-twin-saw-85-92/1.jpg"
+      "/records/aphex-twin-saw-85-92/1.jpg",
+      "/records/aphex-twin-saw-85-92/2.jpg",
+      "/records/aphex-twin-saw-85-92/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-04",
-    "stock": 0,
+    "createdAt": "2026-10-09",
+    "stock": 2,
     "editionDetails": {
       "editionYear": 2021,
-      "label": "Apollo",
+      "label": "Apollo (R&S Records)",
+      "discogsUrl": "https://www.discogs.com/release/17164261-Aphex-Twin-Selected-Ambient-Works-85-92",
+      "country": "UK",
       "barcode": "5055274703046",
-      "discogsUrl": "https://www.discogs.com/release/34596328-Aphex-Twin-Selected-Ambient-Works-85-92",
-      "country": "EU"
+      "specialEdition": "Remasterizado, corte en Metropolis Mastering"
     },
     "discCount": 2,
     "subgenres": [
@@ -1370,26 +1373,28 @@
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1978,
-    "description": "Uno de los discos más influyentes del synth-pop y la música electrónica, con \"The Model\" y \"The Robots\". Sellado de fábrica.",
+    "description": "Uno de los discos más influyentes del synth-pop y la música electrónica, con \"The Model\" y \"The Robots\". Reedición remasterizada en vinilo de 180 gramos, con libro de 16 páginas. Sellado de fábrica.",
     "images": [
       "/records/kraftwerk-man-machine/1.jpg",
-      "/records/kraftwerk-man-machine/2.jpg"
+      "/records/kraftwerk-man-machine/2.jpg",
+      "/records/kraftwerk-man-machine/3.jpg",
+      "/records/kraftwerk-man-machine/4.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-05",
-    "stock": 1,
+    "createdAt": "2026-10-09",
+    "stock": 2,
     "editionDetails": {
-      "editionYear": 2009,
-      "label": "Kling Klang / Mute",
-      "discogsUrl": "https://www.discogs.com/release/2058334-Kraftwerk-The-ManMachine",
-      "country": "UK & Europe",
+      "editionYear": 2015,
+      "label": "Kling Klang / Parlophone",
+      "discogsUrl": "https://www.discogs.com/release/7000973-Kraftwerk-The-ManMachine",
+      "country": "Europa",
       "barcode": "5099996602218",
+      "specialEdition": "Remasterizado, 180 gramos",
       "extras": [
         "Libro de 16 páginas",
         "Sobre interior ilustrado"
       ]
     },
-    "preOrder": true,
     "subgenres": [
       "Electro",
       "Synth-pop"
@@ -1705,28 +1710,34 @@
     "id": 56,
     "artist": "Tool",
     "album": "Undertow",
-    "price": 78000,
+    "price": 80000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1993,
-    "description": "Álbum debut de Tool, producido junto a Sylvia Massy: un disco denso y oscuro que sentó las bases del metal progresivo de la banda, con \"Sober\" y \"Prison Sex\" como puntas de lanza. Reedición en vinilo doble de 2006 (Volcano / Tool Dissectional). Sellado de fábrica.",
+    "description": "Álbum debut de Tool, producido junto a Sylvia Massy: un disco denso y oscuro que sentó las bases del metal progresivo de la banda, con \"Sober\" y \"Prison Sex\" como puntas de lanza. Reedición en vinilo doble de 2025 (Volcano / Tool Dissectional), con la advertencia Parental Advisory impresa directamente en la tapa. Sellado de fábrica.",
     "images": [
-      "/records/tool-undertow/1.jpg"
+      "/records/tool-undertow/1.jpg",
+      "/records/tool-undertow/2.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-13",
-    "stock": 1,
+    "createdAt": "2026-10-09",
+    "stock": 2,
     "discCount": 2,
     "editionDetails": {
-      "editionYear": 2006,
+      "editionYear": 2025,
       "label": "Volcano / Tool Dissectional",
-      "discogsUrl": "https://www.discogs.com/release/1157598-Tool-Undertow",
+      "discogsUrl": "https://www.discogs.com/release/33696378-Tool-2-Undertow",
       "country": "US",
-      "barcode": "614223105215"
+      "barcode": "614223105215",
+      "specialEdition": "Reedición 2025, doble LP",
+      "extras": [
+        "Fundas interiores de papel blanco"
+      ]
     },
     "subgenres": [
       "Hard Rock",
-      "Prog Rock"
+      "Prog Rock",
+      "Progressive Metal"
     ]
   },
   {
@@ -3213,19 +3224,20 @@
     "year": 1993,
     "description": "Segundo álbum de Mazzy Star, con \"Fade Into You\" como faro, un disco hipnótico entre el dream pop y el desierto sonoro que define a la banda.",
     "images": [
-      "/records/mazzy-star-so-tonight-that-i-might-see/1.jpg"
+      "/records/mazzy-star-so-tonight-that-i-might-see/1.jpg",
+      "/records/mazzy-star-so-tonight-that-i-might-see/2.jpg",
+      "/records/mazzy-star-so-tonight-that-i-might-see/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-09-23",
+    "createdAt": "2026-10-09",
     "stock": 1,
-    "preOrder": true,
     "editionDetails": {
       "editionYear": 2017,
       "label": "Capitol Records / UMe",
-      "discogsUrl": "https://www.discogs.com/release/10822495-Mazzy-Star-So-Tonight-That-I-Might-See",
-      "country": "US",
+      "discogsUrl": "https://www.discogs.com/release/37385718-Mazzy-Star-So-Tonight-That-I-Might-See",
+      "country": "Canadá",
       "barcode": "602557537574",
-      "specialEdition": "The Capitol Records 75th Anniversary Collection"
+      "specialEdition": "180 gramos"
     },
     "subgenres": [
       "Dream Pop",
@@ -3543,6 +3555,207 @@
     "subgenres": [
       "Synth-pop",
       "New Wave"
+    ]
+  },
+  {
+    "id": 230,
+    "artist": "Can",
+    "album": "Soundtracks",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1970,
+    "description": "Álbum de 1970 con la música que Can compuso para cine, con \"Mother Sky\", de más de 14 minutos, como pieza central y las voces de Malcolm Mooney y Damo Suzuki. Reedición remasterizada en vinilo violeta transparente de Spoon Records (2022), con código de descarga.",
+    "images": [
+      "/records/can-soundtracks/1.jpg",
+      "/records/can-soundtracks/2.jpg",
+      "/records/can-soundtracks/3.jpg",
+      "/records/can-soundtracks/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-09",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "Spoon Records (Mute)",
+      "discogsUrl": "https://www.discogs.com/release/22836851-Can-Soundtracks",
+      "country": "US y Canadá",
+      "vinylColor": "Violeta transparente",
+      "barcode": "724596942536",
+      "specialEdition": "Remasterizado, vinilo violeta transparente",
+      "extras": [
+        "Código de descarga impreso en la funda interior"
+      ]
+    },
+    "subgenres": [
+      "Krautrock",
+      "Experimental",
+      "Soundtrack"
+    ]
+  },
+  {
+    "id": 231,
+    "artist": "The Cure",
+    "album": "Faith",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1981,
+    "description": "Tercer álbum de The Cure, de 1981: un disco lento, sombrío y atmosférico, con \"The Holy Hour\", \"Primary\" y \"All Cats Are Grey\". Reedición remasterizada en vinilo de 180 gramos.",
+    "images": [
+      "/records/the-cure-faith/1.jpg",
+      "/records/the-cure-faith/2.jpg",
+      "/records/the-cure-faith/3.jpg",
+      "/records/the-cure-faith/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-09",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Elektra / Rhino Records",
+      "discogsUrl": "https://www.discogs.com/release/28583623-The-Cure-Faith",
+      "country": "US",
+      "barcode": "081227981631",
+      "specialEdition": "Remasterizado, 180 gramos, prensado en República Checa"
+    },
+    "subgenres": [
+      "Post-Punk",
+      "Goth Rock",
+      "New Wave"
+    ]
+  },
+  {
+    "id": 232,
+    "artist": "Tame Impala",
+    "album": "Currents",
+    "price": 85000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2015,
+    "description": "Tercer álbum de Tame Impala, de 2015, donde Kevin Parker se pasa al synth-pop psicodélico, con \"Let It Happen\", \"The Less I Know the Better\" y \"Eventually\". Edición en doble LP con funda gatefold texturada.",
+    "images": [
+      "/records/tame-impala-currents/1.jpg",
+      "/records/tame-impala-currents/2.jpg",
+      "/records/tame-impala-currents/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-09",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2023,
+      "label": "Interscope Records",
+      "discogsUrl": "https://www.discogs.com/release/26698010-Tame-Impala-Currents",
+      "country": "US",
+      "barcode": "602547306777",
+      "isGatefold": true,
+      "specialEdition": "Doble LP, funda gatefold texturada"
+    },
+    "subgenres": [
+      "Psychedelic Rock",
+      "Indie Pop",
+      "Synth-pop"
+    ]
+  },
+  {
+    "id": 233,
+    "artist": "David Bowie",
+    "album": "The Rise and Fall of Ziggy Stardust and the Spiders from Mars",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1972,
+    "description": "El álbum con el que David Bowie se transformó en Ziggy Stardust, con \"Starman\", \"Moonage Daydream\" y \"Rock 'n' Roll Suicide\". Reedición remasterizada en vinilo de 180 gramos, prensada en 2025, con funda interior con letras.",
+    "images": [
+      "/records/david-bowie-ziggy-stardust/1.jpg",
+      "/records/david-bowie-ziggy-stardust/2.jpg",
+      "/records/david-bowie-ziggy-stardust/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-09",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Parlophone",
+      "discogsUrl": "https://www.discogs.com/release/36439725-David-Bowie-The-Rise-And-Fall-Of-Ziggy-Stardust-And-The-Spiders-From-Mars",
+      "country": "Europa",
+      "barcode": "825646287376",
+      "specialEdition": "Remasterizado en 2016, 180 gramos, repress 2025",
+      "extras": [
+        "Funda interior con letras"
+      ]
+    },
+    "subgenres": [
+      "Glam",
+      "Art Rock"
+    ]
+  },
+  {
+    "id": 234,
+    "artist": "Fishmans",
+    "album": "Uchu Nippon Setagaya (CD)",
+    "price": 55000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1997,
+    "description": "Álbum en vivo de Fishmans, publicado en 1997, uno de los discos más queridos del dub y la psicodelia japonesa. Edición en CD remasterizado (SHM-CD) de 2016, con obi, folleto de 6 páginas e inserto de 8 páginas.",
+    "images": [
+      "/records/fishmans-uchu-nippon-setagaya/1.jpg",
+      "/records/fishmans-uchu-nippon-setagaya/2.jpg",
+      "/records/fishmans-uchu-nippon-setagaya/3.jpg",
+      "/records/fishmans-uchu-nippon-setagaya/4.jpg",
+      "/records/fishmans-uchu-nippon-setagaya/5.jpg",
+      "/records/fishmans-uchu-nippon-setagaya/6.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-09",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2016,
+      "label": "Universal Music (Polydor)",
+      "discogsUrl": "https://www.discogs.com/release/13419788-Fishmans-%E5%AE%87%E5%AE%99-%E6%97%A5%E6%9C%AC-%E4%B8%96%E7%94%B0%E8%B0%B7-Uchu-Nippon-Setagaya",
+      "country": "Japón",
+      "barcode": "4988031173534",
+      "specialEdition": "CD remasterizado SHM-CD, serie Fishmans 25 - Silver Anniversary",
+      "extras": [
+        "Obi",
+        "Folleto de 6 páginas",
+        "Inserto de 8 páginas"
+      ]
+    },
+    "subgenres": [
+      "Dub",
+      "Rocksteady",
+      "J-pop"
+    ]
+  },
+  {
+    "id": 235,
+    "artist": "Slowdive",
+    "album": "Souvlaki",
+    "price": 76000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Segundo álbum de Slowdive, de 1993, y uno de los discos que mejor definen el shoegaze y el dream pop, con \"Alison\", \"Machine Gun\" y \"When the Sun Hits\". Brian Eno participa en \"Sing\" y \"Here She Comes\". Reedición en vinilo de 2025.",
+    "images": [
+      "/records/slowdive-souvlaki/1.jpg",
+      "/records/slowdive-souvlaki/2.jpg",
+      "/records/slowdive-souvlaki/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-09",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2025,
+      "label": "Sony Music",
+      "discogsUrl": "https://www.discogs.com/release/33601581-Slowdive-Souvlaki",
+      "country": "Europa",
+      "barcode": "198028860512"
+    },
+    "subgenres": [
+      "Shoegaze",
+      "Dream Pop"
     ]
   }
 ]
