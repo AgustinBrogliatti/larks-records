@@ -3,15 +3,25 @@ import { computed, onMounted } from 'vue'
 import { useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
 import RecordCard from '@/components/RecordCard.vue'
+import { isOnSale, isSoldOut } from '@/types/record'
 
 const recordsStore = useRecordsStore()
 const cartStore = useCartStore()
 
-// Los "próximo ingreso" van en su propia grilla arriba, separados del stock
-// actual (disponible o vendido), para que no se confundan con lo que ya se
-// puede comprar hoy.
-const comingSoonRecords = computed(() => recordsStore.filteredRecords.filter((r) => r.comingSoon))
-const stockRecords = computed(() => recordsStore.filteredRecords.filter((r) => !r.comingSoon))
+// Los discos en oferta con stock van arriba de todo, en su propia grilla. Si una
+// oferta está vendida vuelve al final del catálogo como cualquier otro vendido.
+const offerRecords = computed(() => recordsStore.filteredRecords.filter((r) => isOnSale(r) && !isSoldOut(r)))
+const offerIds = computed(() => new Set(offerRecords.value.map((r) => r.id)))
+
+// Los "próximo ingreso" van en su propia grilla debajo de las ofertas, separados
+// del stock actual (disponible o vendido), para que no se confundan con lo que ya
+// se puede comprar hoy.
+const comingSoonRecords = computed(() =>
+  recordsStore.filteredRecords.filter((r) => r.comingSoon && !offerIds.value.has(r.id)),
+)
+const stockRecords = computed(() =>
+  recordsStore.filteredRecords.filter((r) => !r.comingSoon && !offerIds.value.has(r.id)),
+)
 
 onMounted(() => {
   recordsStore.fetchRecords()
@@ -88,6 +98,14 @@ onMounted(() => {
         {{ recordsStore.filteredRecords.length }}
         {{ recordsStore.filteredRecords.length === 1 ? 'disco encontrado' : 'discos encontrados' }}
       </p>
+
+      <div v-if="offerRecords.length > 0" class="mb-10">
+        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Ofertas</h2>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4">
+          <RecordCard v-for="record in offerRecords" :key="record.id" :record="record" />
+        </div>
+        <div v-if="comingSoonRecords.length > 0 || stockRecords.length > 0" class="mt-10 border-b border-neutral-200" />
+      </div>
 
       <div v-if="comingSoonRecords.length > 0" class="mb-10">
         <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Próximos ingresos</h2>
