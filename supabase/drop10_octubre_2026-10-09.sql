@@ -5,9 +5,9 @@
 --     Aphex Twin - Selected Ambient Works 85-92 (stock 2), Kraftwerk - The Man-Machine (sale de pre-order, stock 2),
 --     Tool - Undertow (reedicion 2025, stock 2) y Mazzy Star - So Tonight That I Might See (sale de pre-order).
 --   * Nuevos: Can - Soundtracks, The Cure - Faith, Tame Impala - Currents, David Bowie - The Rise and Fall of
---     Ziggy Stardust, Fishmans - Uchu Nippon Setagaya (CD, stock 0: ya reservado) y Slowdive - Souvlaki.
+--     Ziggy Stardust, Fishmans - Uchu Nippon Setagaya (CD, stock 0: ya reservado), Slowdive - Souvlaki y
+--     The Flaming Lips - Yoshimi Battles the Pink Robots.
 -- Es un upsert por (artist, album): corre completo en el SQL Editor, se puede repetir sin problema.
--- Pendiente de cargar: The Flaming Lips - Yoshimi Battles the Pink Robot (falta la data de Discogs).
 
 -- Aphex Twin - Selected Ambient Works 85-92
 insert into records (artist, album, price, condition, condition_grade, genre, subgenres, year, description, images, featured, created_at, disc_count, stock, pre_order, coming_soon, edition_details)
@@ -93,6 +93,15 @@ on conflict (artist, album) do update set
 -- Slowdive - Souvlaki
 insert into records (artist, album, price, condition, condition_grade, genre, subgenres, year, description, images, featured, created_at, disc_count, stock, pre_order, coming_soon, edition_details)
 values ('Slowdive', 'Souvlaki', 76000, 'Nuevo', null, 'Rock', ARRAY['Shoegaze', 'Dream Pop'], 1993, 'Segundo álbum de Slowdive, de 1993, y uno de los discos que mejor definen el shoegaze y el dream pop, con "Alison", "Machine Gun" y "When the Sun Hits". Brian Eno participa en "Sing" y "Here She Comes". Reedición en vinilo de 2025.', ARRAY['/records/slowdive-souvlaki/1.jpg', '/records/slowdive-souvlaki/2.jpg', '/records/slowdive-souvlaki/3.jpg'], false, '2026-10-09', null, 1, false, false, '{"editionYear": 2025, "label": "Sony Music", "discogsUrl": "https://www.discogs.com/release/33601581-Slowdive-Souvlaki", "country": "Europa", "barcode": "198028860512"}'::jsonb)
+on conflict (artist, album) do update set
+  price = excluded.price, condition = excluded.condition, genre = excluded.genre, subgenres = excluded.subgenres,
+  year = excluded.year, description = excluded.description, images = excluded.images, featured = excluded.featured,
+  created_at = excluded.created_at, disc_count = excluded.disc_count, stock = excluded.stock, pre_order = excluded.pre_order,
+  coming_soon = excluded.coming_soon, edition_details = excluded.edition_details;
+
+-- The Flaming Lips - Yoshimi Battles the Pink Robots
+insert into records (artist, album, price, condition, condition_grade, genre, subgenres, year, description, images, featured, created_at, disc_count, stock, pre_order, coming_soon, edition_details)
+values ('The Flaming Lips', 'Yoshimi Battles the Pink Robots', 70000, 'Nuevo', null, 'Rock', ARRAY['Experimental', 'Indie Rock', 'Synth-pop'], 2002, 'Álbum de 2002 de The Flaming Lips, un disco de rock psicodélico y sintetizadores con "Fight Test", "Do You Realize??" y la historia de Yoshimi contra los robots rosas. Reedición remasterizada en vinilo de Warner (2019), con remasterización de Chris Bellman.', ARRAY['/records/the-flaming-lips-yoshimi-battles-the-pink-robot/1.jpg', '/records/the-flaming-lips-yoshimi-battles-the-pink-robot/2.jpg', '/records/the-flaming-lips-yoshimi-battles-the-pink-robot/3.jpg', '/records/the-flaming-lips-yoshimi-battles-the-pink-robot/4.jpg'], false, '2026-10-09', null, 1, false, false, '{"editionYear": 2019, "label": "Warner Records", "country": "US y Europa", "barcode": "093624952176", "specialEdition": "Remasterizado por Chris Bellman"}'::jsonb)
 on conflict (artist, album) do update set
   price = excluded.price, condition = excluded.condition, genre = excluded.genre, subgenres = excluded.subgenres,
   year = excluded.year, description = excluded.description, images = excluded.images, featured = excluded.featured,

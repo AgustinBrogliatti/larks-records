@@ -3161,22 +3161,26 @@
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1997,
-    "description": "Segundo álbum de The Chemical Brothers, con \"Block Rockin' Beats\" y \"Setting Sun\" (con Noel Gallagher), el disco que consagró el big beat como sonido dominante de fin de siglo.",
+    "description": "Segundo álbum de The Chemical Brothers, con \"Block Rockin' Beats\", \"Setting Sun\" (con Noel Gallagher) y \"Elektrobank\", el disco que consagró el big beat como sonido dominante de fin de siglo. Reedición en doble LP de 2016, con funda gatefold y código de descarga.",
     "images": [
-      "/records/chemical-brothers-dig-your-own-hole/1.jpg"
+      "/records/chemical-brothers-dig-your-own-hole/1.jpg",
+      "/records/chemical-brothers-dig-your-own-hole/2.jpg",
+      "/records/chemical-brothers-dig-your-own-hole/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-09-23",
-    "stock": 1,
+    "createdAt": "2026-10-06",
+    "stock": 0,
     "discCount": 2,
-    "preOrder": true,
     "editionDetails": {
       "editionYear": 2016,
       "label": "Freestyle Dust / Virgin",
       "discogsUrl": "https://www.discogs.com/release/9250776-The-Chemical-Brothers-Dig-Your-Own-Hole",
       "country": "Europa",
       "barcode": "724384295011",
-      "isGatefold": true
+      "isGatefold": true,
+      "extras": [
+        "Código de descarga"
+      ]
     },
     "subgenres": [
       "Breakbeat",
@@ -3756,6 +3760,97 @@
     "subgenres": [
       "Shoegaze",
       "Dream Pop"
+    ]
+  },
+  {
+    "id": 236,
+    "artist": "The Flaming Lips",
+    "album": "Yoshimi Battles the Pink Robots",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2002,
+    "description": "Álbum de 2002 de The Flaming Lips, un disco de rock psicodélico y sintetizadores con \"Fight Test\", \"Do You Realize??\" y la historia de Yoshimi contra los robots rosas. Reedición remasterizada en vinilo de Warner (2019), con remasterización de Chris Bellman.",
+    "images": [
+      "/records/the-flaming-lips-yoshimi-battles-the-pink-robot/1.jpg",
+      "/records/the-flaming-lips-yoshimi-battles-the-pink-robot/2.jpg",
+      "/records/the-flaming-lips-yoshimi-battles-the-pink-robot/3.jpg",
+      "/records/the-flaming-lips-yoshimi-battles-the-pink-robot/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-09",
+    "stock": 1,
+    "editionDetails": {
+      "editionYear": 2019,
+      "label": "Warner Records",
+      "country": "US y Europa",
+      "barcode": "093624952176",
+      "specialEdition": "Remasterizado por Chris Bellman"
+    },
+    "subgenres": [
+      "Experimental",
+      "Indie Rock",
+      "Synth-pop"
+    ]
+  },
+  {
+    "id": 237,
+    "artist": "Nico",
+    "album": "Camera Obscura",
+    "price": 85000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1985,
+    "description": "Último álbum de estudio de Nico, de 1985, grabado junto a The Faction y producido por John Cale: un disco oscuro y de vanguardia, con \"Camera Obscura\", \"Tananore\" y \"My Heart Is Empty\". Edición limitada de Record Store Day 2022 en vinilo azul, 1.500 copias.",
+    "images": [
+      "/records/nico-camera-obscura/1.jpg",
+      "/records/nico-camera-obscura/2.jpg",
+      "/records/nico-camera-obscura/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-06",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "Beggars Archive",
+      "discogsUrl": "https://www.discogs.com/release/22979684-Nico-3-The-Faction-Camera-Obscura",
+      "country": "Europa",
+      "vinylColor": "Azul",
+      "barcode": "607618928216",
+      "specialEdition": "Record Store Day 2022, edición limitada a 1.500 copias, remasterizado"
+    },
+    "subgenres": [
+      "Art Rock",
+      "Avant-Garde"
+    ]
+  },
+  {
+    "id": 238,
+    "artist": "Gentle Giant",
+    "album": "The Power and the Glory",
+    "price": 74000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1974,
+    "description": "Álbum conceptual de Gentle Giant, de 1974, sobre el poder y su corrupción, con \"Proclamation\", \"Cogs in Cogs\" y \"The Face\". Reedición remasterizada de 2014 (Alucard) con funda gatefold, mezclada por Steven Wilson y con una pista oculta al final.",
+    "images": [
+      "/records/gentle-giant-power-and-the-glory/1.jpg",
+      "/records/gentle-giant-power-and-the-glory/2.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-06",
+    "stock": 0,
+    "editionDetails": {
+      "editionYear": 2014,
+      "label": "Alucard",
+      "discogsUrl": "https://www.discogs.com/release/6004767-Gentle-Giant-The-Power-And-The-Glory",
+      "country": "US",
+      "barcode": "804471000237",
+      "isGatefold": true,
+      "specialEdition": "Remasterizado, mezclado por Steven Wilson, con pista oculta"
+    },
+    "subgenres": [
+      "Prog Rock"
     ]
   }
 ]
