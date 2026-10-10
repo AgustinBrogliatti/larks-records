@@ -3852,5 +3852,61 @@
     "subgenres": [
       "Prog Rock"
     ]
+  },
+  {
+    "id": 239,
+    "artist": "Gorillaz",
+    "album": "Demon Days",
+    "price": 92800,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2005,
+    "description": "Segundo álbum de Gorillaz, de 2005, un disco conceptual entre el hip hop, el trip hop y el pop alternativo, con \"Feel Good Inc.\", \"Dare\" y \"Dirty Harry\". Edición en doble LP de Warner Records / Parlophone (2018).",
+    "images": [
+      "/records/gorillaz-demon-days/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-10",
+    "stock": 1,
+    "discCount": 2,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2018,
+      "label": "Warner Records / Parlophone",
+      "barcode": "724387383814"
+    },
+    "subgenres": [
+      "Trip Hop",
+      "Alternative Rock",
+      "Pop Rap"
+    ]
+  },
+  {
+    "id": 240,
+    "artist": "Gorillaz",
+    "album": "Plastic Beach",
+    "price": 88500,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2010,
+    "description": "Tercer álbum de Gorillaz, de 2010, con invitados como Snoop Dogg, Lou Reed, Mick Jones y Paul Simonon, y temas como \"Stylo\" y \"On Melancholy Hill\". Edición estándar en doble LP de Warner Records / Parlophone (2010).",
+    "images": [
+      "/records/gorillaz-plastic-beach/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-10",
+    "stock": 1,
+    "discCount": 2,
+    "preOrder": true,
+    "editionDetails": {
+      "editionYear": 2010,
+      "label": "Warner Records / Parlophone",
+      "barcode": "603497911608"
+    },
+    "subgenres": [
+      "Art Pop",
+      "Synth-pop",
+      "Alternative Rock"
+    ]
   }
 ]
