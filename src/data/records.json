@@ -339,7 +339,7 @@
     "id": 11,
     "artist": "Massive Attack",
     "album": "Mezzanine",
-    "price": 92000,
+    "price": 96000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1998,
@@ -348,7 +348,8 @@
       "/records/massive-attack-mezzanine/1.jpg",
       "/records/massive-attack-mezzanine/2.jpg",
       "/records/massive-attack-mezzanine/3.jpg",
-      "/records/massive-attack-mezzanine/4.jpg"
+      "/records/massive-attack-mezzanine/4.jpg",
+      "/records/massive-attack-mezzanine/5.jpg"
     ],
     "featured": true,
     "createdAt": "2026-08-06",
@@ -370,17 +371,20 @@
     "id": 12,
     "artist": "Stereolab",
     "album": "Dots And Loops",
-    "price": 88000,
+    "price": 96000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1997,
     "description": "Reedición remasterizada de 2025, editada en Reino Unido y Europa. Sellado de fábrica.",
     "images": [
-      "/records/stereolab-dots-and-loops/1.jpg"
+      "/records/stereolab-dots-and-loops/1.jpg",
+      "/records/stereolab-dots-and-loops/2.jpg",
+      "/records/stereolab-dots-and-loops/3.jpg",
+      "/records/stereolab-dots-and-loops/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-01",
-    "stock": 0,
+    "stock": 4,
     "editionDetails": {
       "editionYear": 2025,
       "label": "Duophonic Ultra High Frequency Disks / Warp Records",
@@ -884,13 +888,16 @@
     "id": 29,
     "artist": "Sonic Youth",
     "album": "Daydream Nation",
-    "price": 84000,
+    "price": 94000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1988,
     "description": "Obra cumbre de Sonic Youth, disco doble fundamental del rock alternativo. Disponible a pedido.",
     "images": [
-      "/records/sonic-youth-daydream-nation/1.jpg"
+      "/records/sonic-youth-daydream-nation/1.jpg",
+      "/records/sonic-youth-daydream-nation/2.jpg",
+      "/records/sonic-youth-daydream-nation/3.jpg",
+      "/records/sonic-youth-daydream-nation/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
@@ -907,19 +914,24 @@
       "country": "US",
       "barcode": "787996801711",
       "isGatefold": true
-    }
+    },
+    "stock": 0
   },
   {
     "id": 30,
     "artist": "Radiohead",
     "album": "The Bends",
-    "price": 87000,
+    "price": 86000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1995,
     "description": "Segundo álbum de Radiohead, el salto que los consagró. Disponible a pedido.",
     "images": [
-      "/records/radiohead-the-bends/1.jpg"
+      "/records/radiohead-the-bends/1.jpg",
+      "/records/radiohead-the-bends/2.jpg",
+      "/records/radiohead-the-bends/3.jpg",
+      "/records/radiohead-the-bends/4.jpg",
+      "/records/radiohead-the-bends/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
@@ -935,7 +947,8 @@
       "country": "Australia & Nueva Zelanda",
       "barcode": "634904078010",
       "specialEdition": "Fabricado en República Checa"
-    }
+    },
+    "stock": 2
   },
   {
     "id": 31,
@@ -1158,7 +1171,9 @@
     "year": 1975,
     "description": "Uno de los discos más aclamados de Frank Zappa junto a The Mothers Of Invention, entre el jazz-rock y el art rock. Sellado de fábrica.",
     "images": [
-      "/records/zappa-one-size/1.jpg"
+      "/records/zappa-one-size/1.jpg",
+      "/records/zappa-one-size/2.jpg",
+      "/records/zappa-one-size/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
@@ -1311,7 +1326,8 @@
     "year": 1974,
     "description": "Último álbum de King Crimson antes de su primera disolución, cumbre del prog rock más oscuro y pesado. Sellado de fábrica.",
     "images": [
-      "/records/king-crimson-red/1.jpg"
+      "/records/king-crimson-red/1.jpg",
+      "/records/king-crimson-red/2.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
@@ -1615,7 +1631,7 @@
     "id": 53,
     "artist": "Funkadelic",
     "album": "Maggot Brain",
-    "price": 92400,
+    "price": 92000,
     "condition": "Nuevo",
     "genre": "Funk",
     "year": 1971,
@@ -1623,7 +1639,9 @@
     "images": [
       "/records/funkadelik-maggot-brain/1.jpg",
       "/records/funkadelik-maggot-brain/2.jpg",
-      "/records/funkadelik-maggot-brain/3.jpg"
+      "/records/funkadelik-maggot-brain/3.jpg",
+      "/records/funkadelik-maggot-brain/4.jpg",
+      "/records/funkadelik-maggot-brain/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-12",
@@ -1717,7 +1735,8 @@
     "description": "Álbum debut de Tool, producido junto a Sylvia Massy: un disco denso y oscuro que sentó las bases del metal progresivo de la banda, con \"Sober\" y \"Prison Sex\" como puntas de lanza. Reedición en vinilo doble de 2025 (Volcano / Tool Dissectional), con la advertencia Parental Advisory impresa directamente en la tapa. Sellado de fábrica.",
     "images": [
       "/records/tool-undertow/1.jpg",
-      "/records/tool-undertow/2.jpg"
+      "/records/tool-undertow/2.jpg",
+      "/records/tool-undertow/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-10-09",
@@ -2541,7 +2560,10 @@
     "year": 1993,
     "description": "Álbum debut de Seefeel, un puente entre el shoegaze y la electrónica ambient que se adelantó varios años al post-rock y al IDM de fines de los 90.",
     "images": [
-      "/records/seefeel-quique/1.jpg"
+      "/records/seefeel-quique/1.jpg",
+      "/records/seefeel-quique/2.jpg",
+      "/records/seefeel-quique/3.jpg",
+      "/records/seefeel-quique/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -2665,18 +2687,21 @@
     "id": 87,
     "artist": "The Chemical Brothers",
     "album": "Exit Planet Dust",
-    "price": 88000,
+    "price": 86000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1995,
     "description": "Álbum debut de The Chemical Brothers, el disco que definió el sonido big beat con la fusión de breaks, hip hop y música de baile de los 90.",
     "images": [
-      "/records/chemical-brothers-exit-planet-dust/1.jpg"
+      "/records/chemical-brothers-exit-planet-dust/1.jpg",
+      "/records/chemical-brothers-exit-planet-dust/2.jpg",
+      "/records/chemical-brothers-exit-planet-dust/3.jpg",
+      "/records/chemical-brothers-exit-planet-dust/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-15",
     "discCount": 2,
-    "stock": 1,
+    "stock": 2,
     "preOrder": true,
     "editionDetails": {
       "editionYear": 2017,
@@ -2702,7 +2727,10 @@
     "year": 1990,
     "description": "Tercer álbum de Pixies, con Velouria y Dig For Fire, donde la banda vira hacia sonoridades más surf y espaciales sin perder la tensión ruidosa que los define.",
     "images": [
-      "/records/pixies-bossanova/1.jpg"
+      "/records/pixies-bossanova/1.jpg",
+      "/records/pixies-bossanova/2.jpg",
+      "/records/pixies-bossanova/3.jpg",
+      "/records/pixies-bossanova/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-17",
@@ -2920,7 +2948,8 @@
     "year": 1981,
     "description": "Octavo álbum de King Crimson, el disco que reinició la banda con una formación nueva y un sonido angular de polirritmias e interlocking guitars, entre el rock progresivo y el post-punk.",
     "images": [
-      "/records/king-crimson-discipline/1.jpg"
+      "/records/king-crimson-discipline/1.jpg",
+      "/records/king-crimson-discipline/2.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-22",
@@ -3288,7 +3317,10 @@
     "year": 1999,
     "description": "Debut homónimo de American Football, el disco que definió el sonido del midwest emo con guitarras entrelazadas, trompeta y la casa de la tapa como imagen de toda una escena. Edición en vinilo azul humo.",
     "images": [
-      "/records/american-football-self-titled/1.jpg"
+      "/records/american-football-self-titled/1.jpg",
+      "/records/american-football-self-titled/2.jpg",
+      "/records/american-football-self-titled/3.jpg",
+      "/records/american-football-self-titled/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-10-05",
@@ -3312,17 +3344,19 @@
     "id": 222,
     "artist": "Gang of Four",
     "album": "Entertainment!",
-    "price": 92000,
+    "price": 90000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1979,
     "description": "Debut de Gang of Four, uno de los discos fundacionales del post-punk, con guitarras filosas, bajo funk y letras políticas. Reedición 2022 remasterizada desde las cintas originales.",
     "images": [
-      "/records/gang-of-four-entertainment/1.jpg"
+      "/records/gang-of-four-entertainment/1.jpg",
+      "/records/gang-of-four-entertainment/2.jpg",
+      "/records/gang-of-four-entertainment/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-10-05",
-    "stock": 1,
+    "stock": 0,
     "preOrder": true,
     "editionDetails": {
       "editionYear": 2021,
@@ -3407,17 +3441,20 @@
     "id": 225,
     "artist": "Pixies",
     "album": "Surfer Rosa",
-    "price": 74000,
+    "price": 73000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1988,
     "description": "Debut en formato largo de Pixies, grabado por Steve Albini, con \"Gigantic\" y \"Where Is My Mind?\". Edición deluxe en vinilo de 180 gramos.",
     "images": [
-      "/records/pixies-surfer-rosa/1.jpg"
+      "/records/pixies-surfer-rosa/1.jpg",
+      "/records/pixies-surfer-rosa/2.jpg",
+      "/records/pixies-surfer-rosa/3.jpg",
+      "/records/pixies-surfer-rosa/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-10-05",
-    "stock": 1,
+    "stock": 0,
     "preOrder": true,
     "editionDetails": {
       "editionYear": 2004,
@@ -3907,6 +3944,150 @@
       "Art Pop",
       "Synth-pop",
       "Alternative Rock"
+    ]
+  },
+  {
+    "id": 241,
+    "artist": "PJ Harvey",
+    "album": "Stories From The City, Stories From The Sea",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2000,
+    "description": "Quinto álbum de PJ Harvey, de 2000, con \"Big Exit\", \"A Place Called Home\" y \"This Is Love\", y el dúo con Thom Yorke en \"This Mess We're In\". Grabado entre Nueva York y Londres, ganó el Mercury Prize. Sellado de fábrica.",
+    "images": [
+      "/records/pj-harvey-stories-from-the-city/1.jpg",
+      "/records/pj-harvey-stories-from-the-city/2.jpg",
+      "/records/pj-harvey-stories-from-the-city/3.jpg",
+      "/records/pj-harvey-stories-from-the-city/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-16",
+    "stock": 2,
+    "editionDetails": {
+      "label": "Island / Universal",
+      "country": "Europa",
+      "barcode": "602508985416"
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 242,
+    "artist": "Wilco",
+    "album": "Yankee Hotel Foxtrot",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2002,
+    "description": "Cuarto álbum de Wilco, de 2002, con \"I Am Trying to Break Your Heart\", \"Jesus, Etc.\" y \"Heavy Metal Drummer\". Un clásico del rock alternativo, mezclado por Jim O'Rourke. Reedición remasterizada en doble LP de Nonesuch (2022). Sellado de fábrica.",
+    "images": [
+      "/records/wilco-yankee-hotel-foxtrot/1.jpg",
+      "/records/wilco-yankee-hotel-foxtrot/2.jpg",
+      "/records/wilco-yankee-hotel-foxtrot/3.jpg",
+      "/records/wilco-yankee-hotel-foxtrot/4.jpg",
+      "/records/wilco-yankee-hotel-foxtrot/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-16",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "editionYear": 2022,
+      "label": "Nonesuch",
+      "country": "Europa",
+      "barcode": "075597910605",
+      "specialEdition": "Original album, remastered"
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Indie Rock",
+      "Experimental"
+    ]
+  },
+  {
+    "id": 243,
+    "artist": "Pavement",
+    "album": "Crooked Rain, Crooked Rain",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1994,
+    "description": "Segundo álbum de Pavement, de 1994, con \"Cut Your Hair\", \"Gold Soundz\" y \"Range Life\". Uno de los discos fundamentales del indie rock de los 90. Sellado de fábrica.",
+    "images": [
+      "/records/pavement-crooked-rain-crooked-rain/1.jpg",
+      "/records/pavement-crooked-rain-crooked-rain/2.jpg",
+      "/records/pavement-crooked-rain-crooked-rain/3.jpg",
+      "/records/pavement-crooked-rain-crooked-rain/4.jpg",
+      "/records/pavement-crooked-rain-crooked-rain/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-16",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Matador",
+      "barcode": "744861007906"
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Lo-Fi"
+    ]
+  },
+  {
+    "id": 244,
+    "artist": "System of a Down",
+    "album": "Toxicity",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2001,
+    "description": "Segundo álbum de System of a Down, de 2001, con \"Chop Suey!\", \"Toxicity\" y \"Aerials\". Metal alternativo con raíces armenias, intenso y melódico a la vez. Sellado de fábrica.",
+    "images": [
+      "/records/system-of-a-down-toxicity/1.jpg",
+      "/records/system-of-a-down-toxicity/2.jpg",
+      "/records/system-of-a-down-toxicity/3.jpg",
+      "/records/system-of-a-down-toxicity/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-16",
+    "stock": 1,
+    "editionDetails": {
+      "barcode": "190758655918"
+    },
+    "subgenres": [
+      "Alternative Metal",
+      "Nu Metal"
+    ]
+  },
+  {
+    "id": 245,
+    "artist": "Neutral Milk Hotel",
+    "album": "In the Aeroplane Over the Sea",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1998,
+    "description": "Segundo y último álbum de Neutral Milk Hotel, de 1998, con \"Holland, 1945\", \"Two-Headed Boy\" y el tema que da título al disco. Un clásico del indie rock, con las letras de Jeff Mangum inspiradas en Ana Frank. Sellado de fábrica.",
+    "images": [
+      "/records/neutral-milk-hotel-in-the-aeroplane-over-the-sea/1.jpg",
+      "/records/neutral-milk-hotel-in-the-aeroplane-over-the-sea/2.jpg",
+      "/records/neutral-milk-hotel-in-the-aeroplane-over-the-sea/3.jpg",
+      "/records/neutral-milk-hotel-in-the-aeroplane-over-the-sea/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-16",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Merge Records",
+      "country": "US",
+      "barcode": "673855013619"
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Lo-Fi",
+      "Folk Rock"
     ]
   }
 ]
