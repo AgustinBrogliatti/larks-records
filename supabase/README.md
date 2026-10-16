@@ -43,7 +43,7 @@ La web ya lee en vivo desde la tabla `records` de Supabase — `src/data/records
    ```bash
    node supabase/generate-seed.js > supabase/seed.sql
    ```
-3. Pegá `seed.sql` completo en el SQL Editor y corré. Es un **upsert** (matchea por artista + álbum): si la fila ya existe la actualiza en el lugar sin tocar su `id` ni sus reservas/ventas asociadas; si no existe, la crea. Podés correrlo las veces que quieras, sobre catálogo cargado o vacío — nunca hace falta truncar la tabla (de hecho, ya no se puede: `order_items` la referencia por FK, y truncar rompería el registro de ventas).
+3. Pegá `seed.sql` completo en el SQL Editor y corré. Es un **upsert** (matchea por artista + álbum): si la fila ya existe la actualiza en el lugar sin tocar su `id` ni sus reservas/ventas asociadas; si no existe, la crea. Podés correrlo las veces que quieras, sobre catálogo cargado o vacío — nunca hace falta truncar la tabla (los pedidos guardan los discos como texto en `orders`, así que borrar o recrear filas de `records` no rompe el registro de ventas).
 
 Si vas mezclando Table Editor para el día a día y `records.json` para cargas grandes ocasionales, tené en cuenta que **van a desincronizarse** — eso está bien, `records.json` no necesita reflejar el estado real de la tabla en todo momento, es solo un punto de partida para armar altas masivas. Ojo con un caso: si corregís un disco a mano en el Table Editor y *después* corrés un `seed.sql` desactualizado (que todavía tiene los datos viejos de ese disco), el upsert va a pisar tu edición manual con los datos viejos del JSON.
 
@@ -62,9 +62,12 @@ Migraciones aplicadas hasta ahora:
 - [`migration_009_profit_tracking.sql`](./migration_009_profit_tracking.sql) — agrega la tabla `record_costs` y las vistas `sales_profit` / `sales_summary` para calcular ganancia (ver punto 7). **Todavía no corrida.**
 - [`migration_010_coming_soon.sql`](./migration_010_coming_soon.sql) — agrega `coming_soon` a `records`, para discos que ya conseguiste y están en camino pero todavía no se pueden comprar (ver punto 8).
 
+- [`migration_012_orders_inline_items.sql`](./migration_012_orders_inline_items.sql) — agrega a `orders` las columnas `discos` (texto legible) e `items` (jsonb), las completa para los pedidos existentes y hace que `create_order()` y el trigger de stock usen `orders.items` en vez de `order_items`. No borra nada. Termina con un chequeo que tiene que devolver 0 filas.
+- [`migration_013_drop_order_items_and_costs.sql`](./migration_013_drop_order_items_and_costs.sql) — **destructiva.** Borra `order_items`, `record_costs` y las vistas de ganancia. Correrla solo después de la 012 y de verificar `orders.discos`.
+
 ## 6. Ver el registro de ventas
 
-Cada vez que alguien termina el checkout, además de abrirse WhatsApp con el comprobante, queda guardado un pedido en **Table Editor > orders** (datos del pedido, envío, total) con sus discos en **order_items**. Estas tablas no tienen lectura pública — solo las ves vos, logueado en tu cuenta de Supabase.
+Cada vez que alguien termina el checkout, además de abrirse WhatsApp con el comprobante, queda guardado un pedido en **Table Editor > orders** (datos del pedido, envío, total y, en la columna `discos`, qué vinilos compró). Estas tablas no tienen lectura pública — solo las ves vos, logueado en tu cuenta de Supabase.
 
 `orders.status` arranca siempre en `pendiente`. Cuando confirmás el pago por WhatsApp, marcá el pedido como `confirmado` editando esa celda en el Table Editor — un trigger (`migration_006_order_status_automation.sql`) actualiza automáticamente los discos de ese pedido en `records`:
 
@@ -72,16 +75,9 @@ Cada vez que alguien termina el checkout, además de abrirse WhatsApp con el com
 - **`cancelado`** → solo limpia `reserved_until`, sin tocar `stock` — el disco vuelve a estar disponible para la venta porque nunca se llegó a concretar.
 - **`pendiente`** → no dispara nada, es el estado inicial mientras esperás el comprobante.
 
-## 7. Ver la ganancia de las ventas
+## 7. Costos y ganancia
 
-El costo de cada disco vive en **Table Editor > record_costs** — una tabla aparte de `records`, sin lectura pública (nunca se expone a la web, ni siquiera indirectamente). Para cargar el costo de un disco: agregá una fila con `record_id` (el id del disco en `records`, lo ves en esa misma tabla) y `cost`.
-
-Con eso cargado, dos vistas ya calculadas te esperan en **Table Editor**:
-
-- **`sales_profit`** — el detalle, un renglón por disco vendido (solo pedidos `confirmado`): precio de venta, costo y ganancia de ese ítem puntual.
-- **`sales_summary`** — el resumen: cantidad de pedidos confirmados, facturación total, ganancia total, y `items_missing_cost` (cuántos ítems vendidos todavía no tienen costo cargado — esos no suman a la ganancia hasta que lo completes).
-
-No hace falta que cargues el costo antes de vender — podés hacerlo después, incluso para ventas ya confirmadas: `sales_profit` recalcula sola apenas complete el `record_costs` correspondiente. Para ventas nuevas, el costo queda "fotografiado" en el momento de la venta (por si más adelante corregís el costo de ese disco en el catálogo, no te cambia retroactivamente la ganancia ya calculada).
+El costo de cada disco y la ganancia ya no se llevan en Supabase (se borraron `record_costs`, `order_items` y las vistas `sales_profit` / `sales_summary`, ver `migration_013`): se calculan en el Excel.
 
 No hace falta tocar `records` a mano en ningún caso — alcanza con cambiar el estado del pedido. Un detalle: si confirmás un pedido y después le cambiás el estado de nuevo (a mano, por error), al volver a marcarlo `confirmado` se resta el stock una segunda vez. En el uso normal (marcás `confirmado` una sola vez, cuando llega la transferencia) esto no pasa.
 

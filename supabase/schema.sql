@@ -107,36 +107,15 @@ create table if not exists orders (
   province text,
   postal_code text,
   branch_name text,
+  -- Discos del pedido: texto legible para el Table Editor, y el detalle en jsonb
+  -- (lo lee el trigger de stock). Ver migration_012_orders_inline_items.sql.
+  discos text not null default '',
+  items jsonb not null default '[]'::jsonb,
   subtotal numeric not null,
   total numeric not null
 );
 
 alter table orders enable row level security;
-
-create table if not exists order_items (
-  id bigint generated always as identity primary key,
-  order_id bigint not null references orders(id) on delete cascade,
-  record_id bigint references records(id) on delete set null,
-  artist text not null,
-  album text not null,
-  unit_price numeric not null,
-  -- Foto del costo al momento de la venta (ver record_costs más abajo).
-  unit_cost numeric,
-  quantity integer not null
-);
-
-alter table order_items enable row level security;
-
--- Costo de cada disco, para calcular ganancia. NO va como columna en
--- records porque esa tabla tiene lectura pública — esta tabla queda sin
--- ninguna policy, invisible para la clave anon, igual que orders.
-create table if not exists record_costs (
-  record_id bigint primary key references records(id) on delete cascade,
-  cost numeric not null,
-  updated_at timestamptz not null default now()
-);
-
-alter table record_costs enable row level security;
 
 create or replace function create_order(p_customer jsonb, p_shipping jsonb, p_items jsonb)
 returns bigint
@@ -148,75 +127,52 @@ declare
   v_order_id bigint;
   v_subtotal numeric := 0;
   v_shipping_cost numeric := coalesce((p_shipping->>'cost')::numeric, 0);
-  v_item jsonb;
-  v_record_id bigint;
-  v_unit_cost numeric;
+  v_items jsonb;
+  v_discos text;
 begin
   select coalesce(sum((item->>'unitPrice')::numeric * (item->>'quantity')::integer), 0)
   into v_subtotal
   from jsonb_array_elements(p_items) as item;
 
+  select
+    coalesce(jsonb_agg(
+      jsonb_build_object(
+        'record_id', (t.item->>'recordId')::bigint,
+        'artist', t.item->>'artist',
+        'album', t.item->>'album',
+        'unit_price', (t.item->>'unitPrice')::numeric,
+        'quantity', (t.item->>'quantity')::integer
+      ) order by t.n
+    ), '[]'::jsonb),
+    coalesce(string_agg(
+      (t.item->>'artist') || ' - ' || (t.item->>'album')
+        || case when (t.item->>'quantity')::integer > 1
+                then ' (x' || (t.item->>'quantity') || ')' else '' end,
+      ' + ' order by t.n
+    ), '')
+  into v_items, v_discos
+  from jsonb_array_elements(p_items) with ordinality as t(item, n);
+
   insert into orders (
     customer_name, customer_phone, customer_email,
     shipping_method, shipping_label, shipping_cost,
     street, locality, province, postal_code, branch_name,
+    discos, items,
     subtotal, total
   ) values (
     p_customer->>'name', p_customer->>'phone', p_customer->>'email',
     p_shipping->>'method', p_shipping->>'label', v_shipping_cost,
     p_customer->>'street', p_customer->>'locality', p_customer->>'province', p_customer->>'postalCode', p_customer->>'branchName',
+    v_discos, v_items,
     v_subtotal, v_subtotal + v_shipping_cost
   )
   returning id into v_order_id;
-
-  for v_item in select * from jsonb_array_elements(p_items)
-  loop
-    v_record_id := (v_item->>'recordId')::bigint;
-    select cost into v_unit_cost from record_costs where record_id = v_record_id;
-
-    insert into order_items (order_id, record_id, artist, album, unit_price, unit_cost, quantity)
-    values (
-      v_order_id,
-      v_record_id,
-      v_item->>'artist',
-      v_item->>'album',
-      (v_item->>'unitPrice')::numeric,
-      v_unit_cost,
-      (v_item->>'quantity')::integer
-    );
-  end loop;
 
   return v_order_id;
 end;
 $$;
 
 grant execute on function create_order(jsonb, jsonb, jsonb) to anon;
-
--- Ganancia por disco vendido (solo pedidos confirmados). Sin grant a anon:
--- invisible para la clave pública, igual que orders.
-create or replace view sales_profit as
-select
-  oi.id as order_item_id,
-  oi.order_id,
-  o.created_at,
-  oi.artist,
-  oi.album,
-  oi.quantity,
-  oi.unit_price,
-  coalesce(oi.unit_cost, rc.cost) as unit_cost,
-  oi.quantity * (oi.unit_price - coalesce(oi.unit_cost, rc.cost, 0)) as profit
-from order_items oi
-join orders o on o.id = oi.order_id
-left join record_costs rc on rc.record_id = oi.record_id
-where o.status = 'confirmado';
-
-create or replace view sales_summary as
-select
-  count(distinct order_id) as confirmed_orders,
-  count(*) filter (where unit_cost is null) as items_missing_cost,
-  sum(unit_price * quantity) as total_revenue,
-  sum(profit) as total_profit
-from sales_profit;
 
 -- Automatiza records al cambiar el estado de un pedido en el Table Editor:
 -- confirmado resta stock y limpia la reserva, cancelado solo libera la
@@ -229,17 +185,15 @@ as $$
 begin
   if new.status = 'confirmado' then
     update records r
-    set stock = greatest(r.stock - oi.quantity, 0),
+    set stock = greatest(r.stock - i.quantity, 0),
         reserved_until = null
-    from order_items oi
-    where oi.order_id = new.id
-      and oi.record_id = r.id;
+    from jsonb_to_recordset(new.items) as i(record_id bigint, quantity integer)
+    where i.record_id = r.id;
   elsif new.status = 'cancelado' then
     update records r
     set reserved_until = null
-    from order_items oi
-    where oi.order_id = new.id
-      and oi.record_id = r.id;
+    from jsonb_to_recordset(new.items) as i(record_id bigint, quantity integer)
+    where i.record_id = r.id;
   end if;
 
   return new;
