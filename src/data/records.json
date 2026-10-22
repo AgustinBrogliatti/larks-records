@@ -380,11 +380,12 @@
       "/records/stereolab-dots-and-loops/1.jpg",
       "/records/stereolab-dots-and-loops/2.jpg",
       "/records/stereolab-dots-and-loops/3.jpg",
-      "/records/stereolab-dots-and-loops/4.jpg"
+      "/records/stereolab-dots-and-loops/4.jpg",
+      "/records/stereolab-dots-and-loops/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-01",
-    "stock": 4,
+    "stock": 3,
     "editionDetails": {
       "editionYear": 2025,
       "label": "Duophonic Ultra High Frequency Disks / Warp Records",
@@ -1076,29 +1077,32 @@
     "id": 35,
     "artist": "Yo La Tengo",
     "album": "I Can Hear the Heart Beating as One",
-    "price": 96800,
+    "price": 90000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1997,
-    "description": "Uno de los discos más queridos de Yo La Tengo, indie rock sensible y expansivo. Disponible a pedido.",
+    "description": "Uno de los discos más queridos de Yo La Tengo, de 1997: indie rock sensible y expansivo, con \"Autumn Sweater\" y \"Sugarcube\" entre sus canciones más recordadas. Reedición en doble LP de Matador (2019). Sellado de fábrica.",
     "images": [
-      "/records/yo-la-tengo-heart-beating/1.jpg"
+      "/records/yo-la-tengo-heart-beating/1.jpg",
+      "/records/yo-la-tengo-heart-beating/2.jpg",
+      "/records/yo-la-tengo-heart-beating/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
-    "preOrder": true,
+    "preOrder": false,
     "subgenres": [
       "Indie Rock",
       "Noise Pop"
     ],
     "discCount": 2,
     "editionDetails": {
-      "editionYear": 2015,
       "label": "Matador",
-      "discogsUrl": "https://www.discogs.com/release/7456309-Yo-La-Tengo-I-Can-Hear-The-Heart-Beating-As-One",
-      "country": "US",
-      "barcode": "744861022206"
-    }
+      "country": "Europa",
+      "barcode": "744861022206",
+      "discogsUrl": "https://www.discogs.com/release/14309427-Yo-La-Tengo-I-Can-Hear-The-Heart-Beating-As-One",
+      "editionYear": 2019
+    },
+    "stock": 2
   },
   {
     "id": 36,
@@ -1509,7 +1513,7 @@
     "id": 49,
     "artist": "Miles Davis",
     "album": "Bitches Brew",
-    "price": 88000,
+    "price": 90000,
     "condition": "Nuevo",
     "genre": "Jazz",
     "year": 1970,
@@ -1518,7 +1522,8 @@
       "/records/miles-bitches-brew/1.jpg",
       "/records/miles-bitches-brew/2.jpg",
       "/records/miles-bitches-brew/3.jpg",
-      "/records/miles-bitches-brew/4.jpg"
+      "/records/miles-bitches-brew/4.jpg",
+      "/records/miles-bitches-brew/5.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-12",
@@ -2438,13 +2443,15 @@
     "id": 79,
     "artist": "Depeche Mode",
     "album": "Music For The Masses",
-    "price": 78000,
+    "price": 82000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1987,
     "description": "Sexto álbum de Depeche Mode, el disco que los catapultó al estrellato masivo en Estados Unidos, con el synth-pop oscuro y las texturas industriales que definieron su sonido de fines de los 80.",
     "images": [
-      "/records/depeche-mode-music-for-the-masses/1.jpg"
+      "/records/depeche-mode-music-for-the-masses/1.jpg",
+      "/records/depeche-mode-music-for-the-masses/2.jpg",
+      "/records/depeche-mode-music-for-the-masses/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-09-14",
@@ -4088,6 +4095,103 @@
       "Indie Rock",
       "Lo-Fi",
       "Folk Rock"
+    ]
+  },
+  {
+    "id": 246,
+    "artist": "Stereolab",
+    "album": "Instant Holograms On Metal Film",
+    "price": 90000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2025,
+    "description": "Álbum de 2025 de Stereolab, con \"Aerial Troubles\", \"Melodie Is a Wound\" e \"If You Remember I Forgot How to Dream\". Doble LP en vinilo negro con funda gatefold, editado por Duophonic Ultra High Frequency Disks y Warp Records. Sellado de fábrica.",
+    "images": [
+      "/records/stereolab-instant-holograms/1.jpg",
+      "/records/stereolab-instant-holograms/2.jpg",
+      "/records/stereolab-instant-holograms/3.jpg",
+      "/records/stereolab-instant-holograms/4.jpg",
+      "/records/stereolab-instant-holograms/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-21",
+    "stock": 2,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Duophonic Ultra High Frequency Disks / Warp Records",
+      "country": "UK y Europa",
+      "barcode": "5056818801013",
+      "discogsUrl": "https://www.discogs.com/release/34050637-Stereolab-Instant-Holograms-On-Metal-Film",
+      "isGatefold": true,
+      "editionYear": 2025,
+      "specialEdition": "Vinilo negro, doble LP"
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Experimental",
+      "Post Rock"
+    ]
+  },
+  {
+    "id": 247,
+    "artist": "Stereolab",
+    "album": "Mars Audiac Quintet",
+    "price": 98000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1994,
+    "description": "Tercer álbum de Stereolab, de 1994, con \"Ping Pong\", \"Wow and Flutter\" y \"Three-Dee Melodie\", entre el motorik, el pop retrofuturista y los sintetizadores analógicos. Reedición remasterizada en doble LP de 2025. Sellado de fábrica.",
+    "images": [
+      "/records/stereolab-mars-audiac-quintet/1.jpg",
+      "/records/stereolab-mars-audiac-quintet/2.jpg",
+      "/records/stereolab-mars-audiac-quintet/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-21",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Duophonic Ultra High Frequency Disks / Warp Records",
+      "country": "UK y Europa",
+      "barcode": "5056818800375",
+      "discogsUrl": "https://www.discogs.com/release/33267531-Stereolab-Mars-Audiac-Quintet",
+      "editionYear": 2025,
+      "specialEdition": "Remasterizado"
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Experimental"
+    ]
+  },
+  {
+    "id": 248,
+    "artist": "Angelo Badalamenti",
+    "album": "Music From Twin Peaks",
+    "price": 82000,
+    "condition": "Nuevo",
+    "genre": "Jazz",
+    "year": 1990,
+    "description": "La banda sonora original de la serie de David Lynch, compuesta por Angelo Badalamenti: \"Twin Peaks Theme\", \"Laura Palmer's Theme\" y \"Falling\", con la voz de Julee Cruise. Reedición en vinilo de 180 gramos de Warner Records (2020). Sellado de fábrica.",
+    "images": [
+      "/records/angelo-badalamenti-music-from-twin-peaks/1.jpg",
+      "/records/angelo-badalamenti-music-from-twin-peaks/2.jpg",
+      "/records/angelo-badalamenti-music-from-twin-peaks/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-21",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Warner Records",
+      "country": "USA y Europa",
+      "barcode": "081227940300",
+      "discogsUrl": "https://www.discogs.com/release/15908168-Angelo-Badalamenti-Music-From-Twin-Peaks",
+      "editionYear": 2020,
+      "specialEdition": "180 gramos"
+    },
+    "subgenres": [
+      "Soundtrack",
+      "Score",
+      "Ambient"
     ]
   }
 ]
