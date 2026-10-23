@@ -3579,14 +3579,17 @@
     "id": 229,
     "artist": "New Order",
     "album": "Substance",
-    "price": 90000,
+    "price": 92000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1987,
     "discCount": 2,
     "description": "Recopilación de singles de New Order de 1987, con \"Blue Monday\", \"Bizarre Love Triangle\" y \"True Faith\". Reedición remasterizada en doble LP de 180 gramos, con tapa en relieve y fundas internas impresas.",
     "images": [
-      "/records/new-order-substance/1.jpg"
+      "/records/new-order-substance/1.jpg",
+      "/records/new-order-substance/2.jpg",
+      "/records/new-order-substance/3.jpg",
+      "/records/new-order-substance/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-10-05",
@@ -3929,23 +3932,29 @@
     "id": 240,
     "artist": "Gorillaz",
     "album": "Plastic Beach",
-    "price": 88500,
+    "price": 90000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 2010,
-    "description": "Tercer álbum de Gorillaz, de 2010, con invitados como Snoop Dogg, Lou Reed, Mick Jones y Paul Simonon, y temas como \"Stylo\" y \"On Melancholy Hill\". Edición estándar en doble LP de Warner Records / Parlophone (2010).",
+    "description": "Tercer álbum de Gorillaz, de 2010, con invitados como Snoop Dogg, Lou Reed, Mick Jones y Paul Simonon, y temas como \"Stylo\" y \"On Melancholy Hill\". Edición estándar en doble LP de Parlophone (2010).",
     "images": [
-      "/records/gorillaz-plastic-beach/1.jpg"
+      "/records/gorillaz-plastic-beach/1.jpg",
+      "/records/gorillaz-plastic-beach/2.jpg",
+      "/records/gorillaz-plastic-beach/3.jpg",
+      "/records/gorillaz-plastic-beach/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-10-10",
-    "stock": 1,
+    "stock": 0,
     "discCount": 2,
     "preOrder": true,
     "editionDetails": {
+      "label": "Parlophone",
+      "country": "US",
+      "barcode": "603497911608",
+      "discogsUrl": "https://www.discogs.com/release/5813899-Gorillaz-Plastic-Beach",
       "editionYear": 2010,
-      "label": "Warner Records / Parlophone",
-      "barcode": "603497911608"
+      "specialEdition": "Doble LP, prensado en Alemania"
     },
     "subgenres": [
       "Art Pop",
@@ -4192,6 +4201,72 @@
       "Soundtrack",
       "Score",
       "Ambient"
+    ]
+  },
+  {
+    "id": 249,
+    "artist": "PJ Harvey",
+    "album": "Rid Of Me",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Segundo álbum de PJ Harvey, de 1993, grabado con Steve Albini, con \"50 Ft Queenie\", \"Man-Size\" y \"Rub 'Til It Bleeds\". Reedición de 2020 en vinilo de 180 gramos de Island Records, con funda interior impresa y código de descarga. Sellado de fábrica.",
+    "images": [
+      "/records/pj-harvey-rid-of-me/1.jpg",
+      "/records/pj-harvey-rid-of-me/2.jpg",
+      "/records/pj-harvey-rid-of-me/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-23",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Island Records",
+      "country": "Mundial",
+      "barcode": "602508511127",
+      "discogsUrl": "https://www.discogs.com/release/15792475-P-J-Harvey-Rid-Of-Me",
+      "editionYear": 2020,
+      "specialEdition": "Reedición, 180 gramos, prensado en Alemania",
+      "extras": [
+        "Código de descarga",
+        "Funda interior impresa"
+      ]
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Alternative Rock",
+      "Noise Rock"
+    ]
+  },
+  {
+    "id": 250,
+    "artist": "Pink Floyd",
+    "album": "Wish You Were Here (Yellow Flame)",
+    "price": 89000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1975,
+    "description": "Noveno álbum de Pink Floyd, de 1975, con \"Shine On You Crazy Diamond\", \"Welcome to the Machine\" y \"Wish You Were Here\". Edición limitada del 50 aniversario en vinilo Yellow Flame (2025), remasterizada. Sellado de fábrica.",
+    "images": [
+      "/records/pink-floyd-wish-you-were-here/1.jpg",
+      "/records/pink-floyd-wish-you-were-here/2.jpg",
+      "/records/pink-floyd-wish-you-were-here/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-10-23",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Columbia / Sony Music",
+      "country": "Mundial",
+      "barcode": "198029746310",
+      "discogsUrl": "https://www.discogs.com/release/35906401-Pink-Floyd-Wish-You-Were-Here-",
+      "vinylColor": "Yellow Flame (amarillo llama)",
+      "editionYear": 2025,
+      "specialEdition": "50 aniversario, edición limitada, remasterizado"
+    },
+    "subgenres": [
+      "Art Rock",
+      "Prog Rock"
     ]
   }
 ]
