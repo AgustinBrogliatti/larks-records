@@ -140,13 +140,13 @@ const editionRows = computed(() => {
     </p>
 
     <div v-else-if="record" class="grid gap-10 md:grid-cols-2">
-      <div>
+      <div class="min-w-0">
         <img
           :src="record.images[activeImage]"
           :alt="`${record.artist} - ${record.album}`"
           class="aspect-square w-full rounded object-cover"
         />
-        <div v-if="record.images.length > 1" class="mt-3 flex gap-3">
+        <div v-if="record.images.length > 1" class="mt-3 flex flex-wrap gap-3">
           <button
             v-for="(image, index) in record.images"
             :key="image"
@@ -160,7 +160,7 @@ const editionRows = computed(() => {
         </div>
       </div>
 
-      <div>
+      <div class="min-w-0">
         <p class="text-sm uppercase tracking-wide text-neutral-500">{{ record.artist }}</p>
         <div class="mt-1 flex flex-wrap items-center gap-3">
           <h1 class="text-2xl font-semibold">{{ record.album }}</h1>
