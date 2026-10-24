@@ -7,7 +7,7 @@ import RecordCard from '@/components/RecordCard.vue'
 import PaginationNav from '@/components/PaginationNav.vue'
 import { isOnSale, isSoldOut } from '@/types/record'
 
-// 24 = 8 filas de 3 en pantalla grande (y también cierra justo en 2 columnas).
+// 24 = 6 filas de 4 en pantalla grande (y también cierra justo en 2 y 3 columnas).
 const PAGE_SIZE = 24
 
 const recordsStore = useRecordsStore()
@@ -210,7 +210,7 @@ onMounted(() => {
 
     <div
       v-if="recordsStore.loading"
-      class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3"
+      class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4"
       aria-busy="true"
       aria-label="Cargando discos"
     >
@@ -234,7 +234,7 @@ onMounted(() => {
 
       <div v-if="currentPage === 1 && offerRecords.length > 0" class="mb-10">
         <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Ofertas</h2>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
           <RecordCard v-for="record in offerRecords" :key="record.id" :record="record" />
         </div>
         <div v-if="comingSoonRecords.length > 0 || stockRecords.length > 0" class="mt-10 border-b border-neutral-200" />
@@ -242,13 +242,13 @@ onMounted(() => {
 
       <div v-if="currentPage === 1 && comingSoonRecords.length > 0" class="mb-10">
         <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Próximos ingresos</h2>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
           <RecordCard v-for="record in comingSoonRecords" :key="record.id" :record="record" />
         </div>
         <div class="mt-10 border-b border-neutral-200" />
       </div>
 
-      <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
         <RecordCard v-for="record in pagedStockRecords" :key="record.id" :record="record" />
       </div>
 
