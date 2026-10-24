@@ -98,7 +98,7 @@ function consultOtherTitles() {
       No encontramos discos a pedido que coincidan con los filtros seleccionados.
     </p>
 
-    <div v-else class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
+    <div v-else class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3">
       <RecordCard v-for="record in recordsStore.preOrderRecords" :key="record.id" :record="record" />
     </div>
   </div>
