@@ -45,13 +45,13 @@ const shippingOptions = computed<ShippingOption[]>(() => {
       value: 'branch',
       label: 'Envío a sucursal',
       cost: heavy ? STORE_CONFIG.shippingToBranchHeavy : STORE_CONFIG.shippingToBranchLight,
-      note: 'Entrega de 3 a 5 días hábiles.',
+      note: 'Por Correo Argentino: retirás en la sucursal de Correo Argentino que elijas. Entrega de 3 a 5 días hábiles.',
     },
     {
       value: 'home',
       label: 'Envío a domicilio',
       cost: heavy ? STORE_CONFIG.shippingToHomeHeavy : STORE_CONFIG.shippingToHomeLight,
-      note: 'Entrega de 3 a 5 días hábiles.',
+      note: 'Por Correo Argentino. Entrega de 3 a 5 días hábiles.',
     },
   ]
 })
@@ -138,7 +138,7 @@ function buildWhatsAppMessage(): string {
           `Localidad: ${customerLocality.value}`,
           `Provincia: ${customerProvince.value}`,
           `Código postal: ${customerPostalCode.value}`,
-          ...(isBranchDelivery.value ? [`Sucursal: ${customerBranchName.value}`] : []),
+          ...(isBranchDelivery.value ? [`Sucursal de Correo Argentino: ${customerBranchName.value}`] : []),
         ]
       : []),
     '',
@@ -290,19 +290,23 @@ async function confirmOrder() {
                   id="customer-street"
                   v-model="customerStreet"
                   type="text"
-                  placeholder="Calle, altura, piso, dpto"
+                  placeholder="Ej: Calle 14 1234, 2° C"
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                 />
               </div>
               <div v-else-if="isBranchDelivery">
-                <label for="customer-branch-name" class="mb-1 block text-xs text-neutral-500">Nombre de sucursal</label>
+                <label for="customer-branch-name" class="mb-1 block text-xs text-neutral-500">Sucursal de Correo Argentino</label>
                 <input
                   id="customer-branch-name"
                   v-model="customerBranchName"
                   type="text"
-                  placeholder="Sucursal San Martín"
+                  placeholder="Ej: Sucursal La Plata"
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                 />
+                <p class="mt-1 text-xs text-neutral-500">
+                  Enviamos por Correo Argentino: indicá el nombre de una sucursal de Correo Argentino (podés buscarla en
+                  correoargentino.com.ar).
+                </p>
               </div>
               <div>
                 <label for="customer-locality" class="mb-1 block text-xs text-neutral-500">Localidad</label>
@@ -310,7 +314,7 @@ async function confirmOrder() {
                   id="customer-locality"
                   v-model="customerLocality"
                   type="text"
-                  placeholder="Villa Carlos Paz"
+                  placeholder="La Plata"
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                 />
               </div>
@@ -320,7 +324,7 @@ async function confirmOrder() {
                   id="customer-province"
                   v-model="customerProvince"
                   type="text"
-                  placeholder="Córdoba"
+                  placeholder="Buenos Aires"
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                 />
               </div>
@@ -330,7 +334,7 @@ async function confirmOrder() {
                   id="customer-postal-code"
                   v-model="customerPostalCode"
                   type="text"
-                  placeholder="5152"
+                  placeholder="1900"
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                 />
               </div>

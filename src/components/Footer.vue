@@ -62,6 +62,14 @@ const year = new Date().getFullYear()
     </div>
 
     <div class="border-t border-neutral-800">
+      <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-6 py-5">
+        <p class="text-sm font-semibold uppercase tracking-wide text-neutral-300">Medios de envío</p>
+        <img src="/correo-argentino.png" alt="Correo Argentino" class="h-9 w-auto rounded" width="100" height="36" />
+        <p class="text-xs text-neutral-500">Enviamos a todo el país por Correo Argentino.</p>
+      </div>
+    </div>
+
+    <div class="border-t border-neutral-800">
       <div class="mx-auto max-w-6xl px-6 py-5 text-xs text-neutral-500">
         © {{ year }} {{ STORE_CONFIG.storeName }}. Todos los derechos reservados.
       </div>
