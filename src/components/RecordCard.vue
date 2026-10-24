@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import type { VinylRecord } from '@/types/record'
 import { getDisplayGenre, getFormatLabel, isLastUnit, isOnSale, isReserved, isSoldOut } from '@/types/record'
 
@@ -11,6 +11,16 @@ const lastUnit = computed(() => isLastUnit(props.record))
 const onSale = computed(() => isOnSale(props.record))
 const formatLabel = computed(() => getFormatLabel(props.record))
 const displayGenre = computed(() => getDisplayGenre(props.record))
+
+// La grilla usa la miniatura de la portada (/records/x/thumb-1.jpg, ~100KB) en vez de la foto
+// completa (~500KB). Si una miniatura no existe (disco recién cargado, o una portada con otro
+// nombre de archivo), se cae a la foto original.
+const thumbFailed = ref(false)
+const coverSrc = computed(() => {
+  const cover = props.record.images[0]
+  if (thumbFailed.value) return cover
+  return cover.replace(/\/(\d+)\.jpg$/, '/thumb-$1.jpg')
+})
 </script>
 
 <template>
@@ -20,10 +30,12 @@ const displayGenre = computed(() => getDisplayGenre(props.record))
   >
     <RouterLink :to="{ name: 'record-detail', params: { id: record.id } }" class="relative overflow-hidden rounded-lg">
       <img
-        :src="record.images[0]"
+        :src="coverSrc"
         :alt="`${record.artist} - ${record.album}`"
-        class="mb-3 aspect-square w-full rounded object-cover"
+        class="mb-3 aspect-square w-full rounded bg-neutral-200 object-cover"
         loading="lazy"
+        decoding="async"
+        @error="thumbFailed = true"
       />
       <span
         v-if="soldOut"

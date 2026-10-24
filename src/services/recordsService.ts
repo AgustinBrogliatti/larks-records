@@ -24,7 +24,12 @@ interface RecordRow {
   reserved_until: string | null
 }
 
-function mapRow(row: RecordRow): VinylRecord {
+// El catálogo no necesita la descripción ni los datos de edición (son lo más pesado de cada fila):
+// se piden recién al abrir el disco. Todo lo que muestra una tarjeta está en estas columnas.
+const LIST_COLUMNS =
+  'id,artist,album,price,original_price,condition,condition_grade,genre,subgenres,year,images,featured,created_at,disc_count,stock,pre_order,coming_soon,reserved_until'
+
+function mapRow(row: RecordRow, detailLoaded = true): VinylRecord {
   return {
     id: row.id,
     artist: row.artist,
@@ -36,7 +41,7 @@ function mapRow(row: RecordRow): VinylRecord {
     genre: row.genre,
     subgenres: row.subgenres ?? undefined,
     year: row.year,
-    description: row.description,
+    description: row.description ?? '',
     images: row.images,
     featured: row.featured,
     createdAt: row.created_at,
@@ -46,6 +51,7 @@ function mapRow(row: RecordRow): VinylRecord {
     comingSoon: row.coming_soon,
     editionDetails: row.edition_details ?? undefined,
     reservedUntil: row.reserved_until ?? undefined,
+    detailLoaded,
   }
 }
 
@@ -69,13 +75,14 @@ export async function getRecordsByIds(ids: number[]): Promise<VinylRecord[]> {
   if (ids.length === 0) return []
   const { data, error } = await supabase.from('records').select('*').in('id', ids)
   if (error) throw new Error(error.message)
-  return (data as RecordRow[]).map(mapRow)
+  return (data as RecordRow[]).map((row) => mapRow(row))
 }
 
 export async function getAllRecords(): Promise<VinylRecord[]> {
-  const { data, error } = await supabase.from('records').select('*')
+  const { data, error } = await supabase.from('records').select(LIST_COLUMNS)
   if (error) throw new Error(error.message)
-  return (data as RecordRow[]).map(mapRow)
+  // Las filas del listado no traen descripción ni edición: quedan marcadas como incompletas.
+  return (data as unknown as RecordRow[]).map((row) => mapRow(row, false))
 }
 
 export async function getRecordById(id: number): Promise<VinylRecord | undefined> {
@@ -87,7 +94,7 @@ export async function getRecordById(id: number): Promise<VinylRecord | undefined
 export async function getFeaturedRecords(): Promise<VinylRecord[]> {
   const { data, error } = await supabase.from('records').select('*').eq('featured', true)
   if (error) throw new Error(error.message)
-  return (data as RecordRow[]).map(mapRow)
+  return (data as RecordRow[]).map((row) => mapRow(row))
 }
 
 export async function getLatestRecords(limit = 6): Promise<VinylRecord[]> {
@@ -97,5 +104,5 @@ export async function getLatestRecords(limit = 6): Promise<VinylRecord[]> {
     .order('created_at', { ascending: false })
     .limit(limit)
   if (error) throw new Error(error.message)
-  return (data as RecordRow[]).map(mapRow)
+  return (data as RecordRow[]).map((row) => mapRow(row))
 }

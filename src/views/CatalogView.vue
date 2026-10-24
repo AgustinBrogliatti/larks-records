@@ -7,7 +7,8 @@ import RecordCard from '@/components/RecordCard.vue'
 import PaginationNav from '@/components/PaginationNav.vue'
 import { isOnSale, isSoldOut } from '@/types/record'
 
-const PAGE_SIZE = 24
+// 30 = 6 filas de 5 en pantalla grande (y también cierra justo en 2 y 3 columnas).
+const PAGE_SIZE = 30
 
 const recordsStore = useRecordsStore()
 const cartStore = useCartStore()
@@ -207,7 +208,19 @@ onMounted(() => {
       </p>
     </div>
 
-    <p v-if="recordsStore.loading" class="text-neutral-500">Cargando discos...</p>
+    <div
+      v-if="recordsStore.loading"
+      class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5"
+      aria-busy="true"
+      aria-label="Cargando discos"
+    >
+      <div v-for="n in 10" :key="n" class="animate-pulse rounded-lg border border-neutral-200 bg-neutral-50/70 p-3">
+        <div class="mb-3 aspect-square w-full rounded bg-neutral-200" />
+        <div class="mb-2 h-3 w-1/3 rounded bg-neutral-200" />
+        <div class="mb-2 h-4 w-3/4 rounded bg-neutral-200" />
+        <div class="h-3 w-1/2 rounded bg-neutral-200" />
+      </div>
+    </div>
     <p v-else-if="recordsStore.error" class="text-red-600">{{ recordsStore.error }}</p>
     <p v-else-if="recordsStore.filteredRecords.length === 0" class="text-neutral-500">
       No encontramos discos que coincidan con los filtros seleccionados.
@@ -221,7 +234,7 @@ onMounted(() => {
 
       <div v-if="currentPage === 1 && offerRecords.length > 0" class="mb-10">
         <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Ofertas</h2>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
           <RecordCard v-for="record in offerRecords" :key="record.id" :record="record" />
         </div>
         <div v-if="comingSoonRecords.length > 0 || stockRecords.length > 0" class="mt-10 border-b border-neutral-200" />
@@ -229,13 +242,13 @@ onMounted(() => {
 
       <div v-if="currentPage === 1 && comingSoonRecords.length > 0" class="mb-10">
         <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Próximos ingresos</h2>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4">
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
           <RecordCard v-for="record in comingSoonRecords" :key="record.id" :record="record" />
         </div>
         <div class="mt-10 border-b border-neutral-200" />
       </div>
 
-      <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4">
+      <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5">
         <RecordCard v-for="record in pagedStockRecords" :key="record.id" :record="record" />
       </div>
 

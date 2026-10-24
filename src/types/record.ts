@@ -47,6 +47,9 @@ export interface VinylRecord {
   comingSoon?: boolean
   // Reserva temporal (24hs) mientras se confirma un pago. Se pone al finalizar una compra.
   reservedUntil?: string
+  // true = ya trae la descripción y los datos de edición. El listado del catálogo los omite
+  // para cargar más rápido; el detalle del disco los pide aparte (ver loadRecordDetail).
+  detailLoaded?: boolean
 }
 
 export function getStock(record: VinylRecord): number {

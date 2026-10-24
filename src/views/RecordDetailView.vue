@@ -98,6 +98,12 @@ async function loadRecord() {
   record.value = hidden ? null : (found ?? null)
   notFound.value = !found || hidden
   quantity.value = Math.min(1, maxAddable.value)
+  // Se muestra enseguida con lo que ya trae el listado y se completa con la descripción
+  // y los datos de edición apenas llegan.
+  if (found && !hidden && !found.detailLoaded) {
+    const full = await recordsStore.loadRecordDetail(props.id)
+    if (full && record.value?.id === full.id) record.value = full
+  }
 }
 
 onMounted(loadRecord)

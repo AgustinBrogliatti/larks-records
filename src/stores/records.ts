@@ -157,5 +157,18 @@ export const useRecordsStore = defineStore('records', {
       if (cached) return cached
       return getRecordById(id)
     },
+
+    // El listado del catálogo viene sin descripción ni datos de edición: acá se piden
+    // completos y se guardan en el store, así no se vuelven a pedir.
+    async loadRecordDetail(id: number): Promise<VinylRecord | undefined> {
+      const cached = this.records.find((r) => r.id === id)
+      if (cached?.detailLoaded) return cached
+      const full = await getRecordById(id)
+      if (full) {
+        const index = this.records.findIndex((r) => r.id === id)
+        if (index >= 0) this.records[index] = full
+      }
+      return full
+    },
   },
 })

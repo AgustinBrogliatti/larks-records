@@ -23,6 +23,10 @@ set -euo pipefail
 
 WIDTH=1200
 QUALITY=78
+# Miniatura para la grilla del catálogo (se muestra a ~350px, así que 640px alcanza
+# hasta para pantallas retina y pesa ~100KB en vez de ~500KB).
+THUMB_WIDTH=640
+THUMB_QUALITY=68
 
 if [ $# -lt 2 ]; then
   echo "Uso: $0 <foto-o-carpeta-origen> <carpeta-destino>"
@@ -40,9 +44,10 @@ mkdir -p "$DEST_DIR"
 optimize_one() {
   local src="$1"
   local next
-  next=$(( $(find "$DEST_DIR" -maxdepth 1 -name "*.jpg" 2>/dev/null | wc -l | tr -d ' ') + 1 ))
+  next=$(( $(find "$DEST_DIR" -maxdepth 1 -name "[0-9]*.jpg" 2>/dev/null | wc -l | tr -d ' ') + 1 ))
   local out="$DEST_DIR/$next.jpg"
   sips -s format jpeg -s formatOptions "$QUALITY" --resampleWidth "$WIDTH" "$src" --out "$out" >/dev/null
+  sips -s format jpeg -s formatOptions "$THUMB_QUALITY" --resampleWidth "$THUMB_WIDTH" "$src" --out "$DEST_DIR/thumb-$next.jpg" >/dev/null
   echo "✓ $out"
 }
 
