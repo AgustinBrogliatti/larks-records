@@ -2,9 +2,11 @@
 import Footer from '@/components/Footer.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton.vue'
+import { useRoute } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 
 const cartStore = useCartStore()
+const route = useRoute()
 </script>
 
 <template>
@@ -62,6 +64,6 @@ const cartStore = useCartStore()
     </main>
 
     <Footer />
-    <WhatsAppFloatingButton />
+    <WhatsAppFloatingButton :raised="route.name === 'checkout'" />
   </div>
 </template>

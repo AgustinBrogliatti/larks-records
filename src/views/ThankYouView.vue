@@ -39,7 +39,7 @@ const checkoutStore = useCheckoutStore()
         <span class="text-lg font-semibold text-maroon">$ {{ checkoutStore.lastOrder.total.toLocaleString('es-AR') }}</span>
       </div>
 
-      <div class="mt-8 rounded-lg bg-cream p-6 text-left text-sm text-neutral-800">
+      <div class="mt-8 rounded-lg border border-maroon/20 bg-maroon-tint p-6 text-left text-sm text-neutral-800">
         <p class="font-medium text-neutral-900">Esperá nuestra confirmación</p>
         <p class="mt-1 leading-relaxed">
           Si todavía no enviaste el comprobante, podés hacerlo por WhatsApp al

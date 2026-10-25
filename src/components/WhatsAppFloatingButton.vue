@@ -1,5 +1,8 @@
 <script setup lang="ts">
 import { STORE_CONFIG } from '@/config/store'
+
+// En el checkout hay una barra fija abajo (en celular): subimos el botón para que no la tape.
+defineProps<{ raised?: boolean }>()
 </script>
 
 <template>
@@ -8,7 +11,8 @@ import { STORE_CONFIG } from '@/config/store'
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Escribinos por WhatsApp"
-    class="fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:shadow-xl"
+    :class="raised ? 'bottom-28 lg:bottom-5' : 'bottom-5'"
+    class="fixed right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:shadow-xl"
   >
     <svg viewBox="0 0 32 32" fill="currentColor" class="h-8 w-8">
       <path

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { VinylRecord } from '@/types/record'
+import { toThumbnail } from '@/services/images'
 import { getDisplayGenre, getFormatLabel, isLastUnit, isOnSale, isReserved, isSoldOut } from '@/types/record'
 
 const props = defineProps<{ record: VinylRecord }>()
@@ -19,7 +20,7 @@ const thumbFailed = ref(false)
 const coverSrc = computed(() => {
   const cover = props.record.images[0]
   if (thumbFailed.value) return cover
-  return cover.replace(/\/(\d+)\.jpg$/, '/thumb-$1.jpg')
+  return toThumbnail(cover)
 })
 </script>
 
