@@ -23,7 +23,7 @@ POST /functions/v1/correo-argentino
 ```
 
 - Cotiza el servicio Clásico de Correo desde La Plata (CP 1900), en una caja de 35 x 35 x 4 cm, a sucursal y a domicilio.
-- El precio vuelve redondeado hacia arriba a los $100, sin margen. Es el que cobra la web.
+- El precio vuelve redondeado al $100 más cercano (1.510 queda en 1.500 y 1.580 en 1.600), sin margen. Es el que cobra la web.
 - `weightGrams`: entero entre 1 y 25000. La web lo calcula con `getCartWeightGrams()` en `src/services/shipping.ts`.
 - Se recuerda una hora por destino y peso. Si falla, la web usa las tarifas fijas de `src/config/store.ts`.
 

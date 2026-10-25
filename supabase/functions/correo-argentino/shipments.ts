@@ -70,7 +70,8 @@ export function buildImportPayload(order: OrderRow, customerId: string): BuildRe
   const missing: string[] = []
   const name = text(order.customer_name)
   const email = text(order.customer_email)
-  const phone = text(order.customer_phone)
+  // MiCorreo espera el teléfono solo con dígitos (característica + número, sin espacios ni guiones).
+  const phone = text(order.customer_phone).replace(/\D/g, '')
   const weight = order.weight_grams
   const subtotal = Number(order.subtotal)
   const provinceCode = text(order.province_code)

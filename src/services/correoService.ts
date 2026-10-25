@@ -34,7 +34,7 @@ export interface ShippingQuote {
 }
 
 // Cotiza el envío (servicio Clásico, desde La Plata) para un código postal y un peso en gramos.
-// La función ya devuelve el precio redondeado hacia arriba a los $100.
+// La función ya devuelve el precio redondeado al $100 más cercano.
 export async function quoteShipping(postalCode: string, weightGrams: number): Promise<ShippingQuote> {
   const { data, error } = await supabase.functions.invoke<ShippingQuote>('correo-argentino', {
     body: { action: 'quote', postalCode, weightGrams },

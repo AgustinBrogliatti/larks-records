@@ -101,7 +101,26 @@ const isBranchDelivery = computed(() => shippingMethod.value === 'branch')
 const requiresShippingDetails = computed(() => isHomeDelivery.value || isBranchDelivery.value)
 
 const customerName = ref('')
-const customerPhone = ref('')
+// Teléfono: característica (sin 0) y número (sin 15) por separado, 10 dígitos en total (ej. 3835 413817).
+const customerPhoneArea = ref('')
+const customerPhoneNumber = ref('')
+const onlyDigits = (value: string) => value.replace(/\D/g, '')
+watch(customerPhoneArea, (value) => {
+  if (onlyDigits(value) !== value) customerPhoneArea.value = onlyDigits(value)
+})
+watch(customerPhoneNumber, (value) => {
+  if (onlyDigits(value) !== value) customerPhoneNumber.value = onlyDigits(value)
+})
+const isPhoneValid = computed(
+  () =>
+    /^[1-9]\d{1,3}$/.test(customerPhoneArea.value) &&
+    /^\d{6,8}$/.test(customerPhoneNumber.value) &&
+    customerPhoneArea.value.length + customerPhoneNumber.value.length === 10,
+)
+const showPhoneError = computed(
+  () => (customerPhoneArea.value.length > 0 || customerPhoneNumber.value.length > 0) && !isPhoneValid.value,
+)
+const customerPhone = computed(() => `${customerPhoneArea.value} ${customerPhoneNumber.value}`.trim())
 const customerEmail = ref('')
 const customerStreetName = ref('')
 const customerStreetNumber = ref('')
@@ -183,7 +202,7 @@ const canConfirm = computed(
     !siteStore.isClosed &&
     !(requiresShippingDetails.value && isQuoting.value) &&
     customerName.value.trim().length > 0 &&
-    customerPhone.value.trim().length > 0 &&
+    isPhoneValid.value &&
     isEmailValid.value &&
     (!requiresShippingDetails.value ||
       (customerProvinceCode.value !== '' &&
@@ -402,15 +421,35 @@ async function confirmOrder() {
               <input id="customer-name" v-model="customerName" type="text" placeholder="Tu nombre completo" class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none" />
             </div>
             <div>
-              <label for="customer-phone" class="mb-1 block text-xs text-neutral-500">Teléfono / WhatsApp</label>
-              <input
-                id="customer-phone"
-                v-model="customerPhone"
-                type="tel"
-                placeholder="Ej: 11 2852-5065"
-                maxlength="25"
-                class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
-              />
+              <div class="flex gap-3">
+                <div class="w-28 shrink-0">
+                  <label for="customer-phone-area" class="mb-1 block text-xs text-neutral-500">Característica</label>
+                  <input
+                    id="customer-phone-area"
+                    v-model="customerPhoneArea"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="4"
+                    placeholder="11"
+                    class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                  />
+                </div>
+                <div class="min-w-0 flex-1">
+                  <label for="customer-phone-number" class="mb-1 block text-xs text-neutral-500">Teléfono / WhatsApp</label>
+                  <input
+                    id="customer-phone-number"
+                    v-model="customerPhoneNumber"
+                    type="tel"
+                    inputmode="numeric"
+                    maxlength="8"
+                    placeholder="28525065"
+                    class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                  />
+                </div>
+              </div>
+              <p class="mt-1 text-xs" :class="showPhoneError ? 'text-red-600' : 'text-neutral-500'">
+                Característica sin 0 y número sin 15: entre los dos suman 10 dígitos (ej. 3835 413817).
+              </p>
             </div>
             <div>
               <label for="customer-email" class="mb-1 block text-xs text-neutral-500">Email</label>

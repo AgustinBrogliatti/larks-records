@@ -142,7 +142,7 @@ export function createCorreoClient(deps: HandlerDeps) {
 
   return {
     // Cotiza el servicio Clásico a sucursal y a domicilio en una sola llamada.
-    // Devuelve el precio de Correo redondeado hacia arriba a los $100.
+    // Devuelve el precio de Correo redondeado al $100 más cercano (1.510 -> 1.500, 1.580 -> 1.600).
     async quote(postalCode: string, weightGrams: number): Promise<ShippingQuote> {
       return withRetry(async () => {
         const { token, customerId } = await login()
@@ -160,7 +160,7 @@ export function createCorreoClient(deps: HandlerDeps) {
 
         const priceFor = (deliveredType: string): number | null => {
           const rate = data.rates!.find((r) => r.deliveredType === deliveredType && r.productType === 'CP')
-          return rate && rate.price > 0 ? Math.ceil(rate.price / PRICE_ROUNDING) * PRICE_ROUNDING : null
+          return rate && rate.price > 0 ? Math.round(rate.price / PRICE_ROUNDING) * PRICE_ROUNDING : null
         }
         const quote = { branch: priceFor('S'), home: priceFor('D') }
         if (quote.branch === null && quote.home === null) throw new UpstreamError('Sin precios para ese destino')
