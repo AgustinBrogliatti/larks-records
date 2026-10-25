@@ -26,3 +26,21 @@ export async function searchBranches(provinceCode: string, query: string): Promi
   }
   return data
 }
+
+export interface ShippingQuote {
+  // Precio del envío a sucursal y a domicilio, o null si Correo no cotiza esa modalidad.
+  branch: number | null
+  home: number | null
+}
+
+// Cotiza el envío (servicio Clásico, desde La Plata) para un código postal y un peso en gramos.
+// La función ya devuelve el precio redondeado hacia arriba a los $100.
+export async function quoteShipping(postalCode: string, weightGrams: number): Promise<ShippingQuote> {
+  const { data, error } = await supabase.functions.invoke<ShippingQuote>('correo-argentino', {
+    body: { action: 'quote', postalCode, weightGrams },
+  })
+  if (error || !data || (data.branch === undefined && data.home === undefined)) {
+    throw new Error('No se pudo cotizar el envío con Correo Argentino')
+  }
+  return data
+}

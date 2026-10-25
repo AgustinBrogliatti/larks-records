@@ -3,7 +3,7 @@
 Intermediaria entre la web y la API **MiCorreo v1** de Correo Argentino. Las credenciales de
 Correo viven como secretos de Supabase: el navegador nunca las ve.
 
-Hoy hace una sola cosa: buscar sucursales donde el cliente puede retirar su envío.
+Hace dos cosas: buscar sucursales donde el cliente puede retirar su envío, y cotizar el envío.
 
 ```
 POST /functions/v1/correo-argentino
@@ -14,6 +14,21 @@ POST /functions/v1/correo-argentino
 - `provinceCode`: letra de provincia de Correo (B = Buenos Aires, C = CABA, X = Córdoba…).
 - `query`: código postal de 4 dígitos, o texto (localidad, nombre de sucursal, calle). Devuelve hasta 20.
 - Las sucursales se guardan una semana en la tabla `correo_agencies`. Si Correo no responde se usa la lista vieja (`"stale": true`); si tampoco hay lista, responde 502 y el checkout deja escribir la sucursal a mano.
+### Cotizar
+
+```
+POST /functions/v1/correo-argentino
+{ "action": "quote", "postalCode": "4750", "weightGrams": 1000 }
+→ { "branch": 7500, "home": 11200 }
+```
+
+- Cotiza el servicio Clásico de Correo desde La Plata (CP 1900), en una caja de 35 x 35 x 4 cm, a sucursal y a domicilio.
+- El precio vuelve redondeado hacia arriba a los $100, sin margen. Es el que cobra la web.
+- `weightGrams`: entero entre 1 y 25000. La web lo calcula con `getCartWeightGrams()` en `src/services/shipping.ts`.
+- Se recuerda una hora por destino y peso. Si falla, la web usa las tarifas fijas de `src/config/store.ts`.
+
+### Notas
+
 - MiCorreo falla de forma intermitente: cada llamada se reintenta hasta 3 veces.
 
 ## Archivos

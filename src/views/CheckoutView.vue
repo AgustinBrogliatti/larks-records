@@ -8,8 +8,9 @@ import { STORE_CONFIG } from '@/config/store'
 import { reserveRecords } from '@/services/recordsService'
 import { buildUnavailableMessage, findUnavailableRecordIds } from '@/services/availability'
 import { createOrder } from '@/services/ordersService'
-import { getShippingWeightTier } from '@/services/shipping'
-import type { CorreoBranch } from '@/services/correoService'
+import { getCartWeightGrams, getShippingWeightTier } from '@/services/shipping'
+import { quoteShipping } from '@/services/correoService'
+import type { CorreoBranch, ShippingQuote } from '@/services/correoService'
 import { PROVINCES, getProvinceName } from '@/config/provinces'
 import BranchPicker from '@/components/BranchPicker.vue'
 
@@ -28,14 +29,31 @@ interface ShippingOption {
   label: string
   cost: number
   note: string
+  // Texto extra sobre el precio (según el código postal) y si todavía se está calculando.
+  priceNote?: string
+  pending?: boolean
 }
 
 // El costo de envío depende del peso total del carrito (cuántos discos físicos
 // hay, contando los dobles/triples como corresponde) — ver getShippingWeightTier.
 const shippingWeightTier = computed(() => getShippingWeightTier(cartStore.items))
 
+// Precio del envío según el código postal, cotizado con Correo Argentino. Si no hay cotización
+// (todavía sin código postal, o Correo no responde) se usan las tarifas fijas de STORE_CONFIG.
+const shippingQuote = ref<ShippingQuote | null>(null)
+const isQuoting = ref(false)
+const quoteFailed = ref(false)
+
+function quotedNote(price: number | null | undefined): Pick<ShippingOption, 'priceNote' | 'pending'> {
+  if (isQuoting.value) return { priceNote: 'Calculando el precio para tu código postal…', pending: true }
+  if (price != null) return { priceNote: 'Precio calculado según tu código postal.' }
+  if (quoteFailed.value) return { priceNote: 'Precio estimado.' }
+  return { priceNote: 'El precio final se calcula con tu código postal.' }
+}
+
 const shippingOptions = computed<ShippingOption[]>(() => {
   const heavy = shippingWeightTier.value === 'heavy'
+  const quoted = shippingQuote.value
   return [
     { value: 'pickup-la-plata', label: 'Retirar en La Plata', cost: 0, note: 'Zona Plaza Moreno' },
     {
@@ -47,14 +65,16 @@ const shippingOptions = computed<ShippingOption[]>(() => {
     {
       value: 'branch',
       label: 'Envío a sucursal',
-      cost: heavy ? STORE_CONFIG.shippingToBranchHeavy : STORE_CONFIG.shippingToBranchLight,
+      cost: quoted?.branch ?? (heavy ? STORE_CONFIG.shippingToBranchHeavy : STORE_CONFIG.shippingToBranchLight),
       note: 'Por Correo Argentino: retirás en la sucursal de Correo Argentino que elijas. Entrega de 3 a 5 días hábiles.',
+      ...quotedNote(quoted?.branch),
     },
     {
       value: 'home',
       label: 'Envío a domicilio',
-      cost: heavy ? STORE_CONFIG.shippingToHomeHeavy : STORE_CONFIG.shippingToHomeLight,
+      cost: quoted?.home ?? (heavy ? STORE_CONFIG.shippingToHomeHeavy : STORE_CONFIG.shippingToHomeLight),
       note: 'Por Correo Argentino. Entrega de 3 a 5 días hábiles.',
+      ...quotedNote(quoted?.home),
     },
   ]
 })
@@ -94,11 +114,46 @@ watch(customerProvinceCode, () => {
   customerBranch.value = null
 })
 
+// Cotiza el envío apenas hay un código postal de 4 dígitos (y de nuevo si cambia el código postal o
+// el peso del carrito). Mientras tanto se descarta la cotización anterior para no cobrar un precio viejo.
+const QUOTE_DELAY_MS = 400
+const postalDigits = computed(() => customerPostalCode.value.match(/\d{4}/)?.[0] ?? '')
+const cartWeightGrams = computed(() => getCartWeightGrams(cartStore.items))
+let quoteTimer: ReturnType<typeof setTimeout> | undefined
+let quoteRequestId = 0
+
+watch(
+  [postalDigits, cartWeightGrams, requiresShippingDetails],
+  ([postalCode, weightGrams, needsShipping]) => {
+    clearTimeout(quoteTimer)
+    const requestId = ++quoteRequestId
+    shippingQuote.value = null
+    isQuoting.value = false
+    quoteFailed.value = false
+    if (!needsShipping || postalCode === '') return
+
+    isQuoting.value = true
+    quoteTimer = setTimeout(async () => {
+      try {
+        const quote = await quoteShipping(postalCode, weightGrams)
+        if (requestId === quoteRequestId) shippingQuote.value = quote
+      } catch {
+        // Sin cotización seguimos con las tarifas fijas: nunca se corta una compra por esto.
+        if (requestId === quoteRequestId) quoteFailed.value = true
+      } finally {
+        if (requestId === quoteRequestId) isQuoting.value = false
+      }
+    }, QUOTE_DELAY_MS)
+  },
+  { immediate: true },
+)
+
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const isEmailValid = computed(() => emailPattern.test(customerEmail.value.trim()))
 
 const canConfirm = computed(
   () =>
+    !(requiresShippingDetails.value && isQuoting.value) &&
     customerName.value.trim().length > 0 &&
     customerPhone.value.trim().length > 0 &&
     isEmailValid.value &&
@@ -386,9 +441,12 @@ async function confirmOrder() {
                   <input v-model="shippingMethod" type="radio" name="shipping" :value="option.value" class="accent-maroon" />
                   {{ option.label }}
                 </span>
-                <span class="font-medium">{{ option.cost === 0 ? 'Gratis' : `$ ${option.cost.toLocaleString('es-AR')}` }}</span>
+                <span class="font-medium">
+                  {{ option.pending ? 'Calculando…' : option.cost === 0 ? 'Gratis' : `$ ${option.cost.toLocaleString('es-AR')}` }}
+                </span>
               </span>
               <span v-if="option.note" class="pl-6 text-xs text-neutral-500">{{ option.note }}</span>
+              <span v-if="option.priceNote" class="pl-6 text-xs text-neutral-500">{{ option.priceNote }}</span>
             </label>
           </div>
         </div>

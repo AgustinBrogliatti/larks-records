@@ -29,12 +29,24 @@ export interface HandlerDeps {
   sleep?: (ms: number) => Promise<void>
 }
 
+export interface ShippingQuote {
+  branch: number | null
+  home: number | null
+}
+
 export interface HandlerResult {
   status: number
   body: Record<string, unknown>
 }
 
 const PROVINCE_CODES = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
+
+// Los envíos salen de La Plata, en una caja de vinilo estándar (cm).
+const ORIGIN_POSTAL_CODE = '1900'
+const PACKAGE_CM = { height: 4, width: 35, length: 35 }
+const MAX_WEIGHT_GRAMS = 25000 // tope de MiCorreo
+const QUOTE_TTL_MS = 60 * 60 * 1000
+const PRICE_ROUNDING = 100
 const CACHE_TTL_MS = 7 * 24 * 60 * 60 * 1000
 const MAX_ATTEMPTS = 3
 const RESULT_LIMIT = 20
@@ -100,6 +112,33 @@ export function createCorreoClient(deps: HandlerDeps) {
   }
 
   return {
+    // Cotiza el servicio Clásico a sucursal y a domicilio en una sola llamada.
+    // Devuelve el precio de Correo redondeado hacia arriba a los $100.
+    async quote(postalCode: string, weightGrams: number): Promise<ShippingQuote> {
+      return withRetry(async () => {
+        const { token, customerId } = await login()
+        const data = (await call('/rates', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customerId,
+            postalCodeOrigin: ORIGIN_POSTAL_CODE,
+            postalCodeDestination: postalCode,
+            dimensions: { weight: weightGrams, ...PACKAGE_CM },
+          }),
+        })) as { rates?: { deliveredType: string; productType: string; price: number }[] }
+        if (!Array.isArray(data.rates)) throw new UpstreamError('Cotización inválida')
+
+        const priceFor = (deliveredType: string): number | null => {
+          const rate = data.rates!.find((r) => r.deliveredType === deliveredType && r.productType === 'CP')
+          return rate && rate.price > 0 ? Math.ceil(rate.price / PRICE_ROUNDING) * PRICE_ROUNDING : null
+        }
+        const quote = { branch: priceFor('S'), home: priceFor('D') }
+        if (quote.branch === null && quote.home === null) throw new UpstreamError('Sin precios para ese destino')
+        return quote
+      })
+    },
+
     async fetchAgencies(provinceCode: string): Promise<Branch[]> {
       return withRetry(async () => {
         const { token, customerId } = await login()
@@ -133,9 +172,35 @@ export function createHandler(deps: HandlerDeps) {
     }
   }
 
+  // Las cotizaciones se repiten mucho (mismo destino y peso), así que se recuerdan una hora.
+  const quotes = new Map<string, { quote: ShippingQuote; expiresAt: number }>()
+
+  async function handleQuote(body: { postalCode?: unknown; weightGrams?: unknown }): Promise<HandlerResult> {
+    const postalCode = typeof body.postalCode === 'string' ? (body.postalCode.match(/\d{4}/)?.[0] ?? '') : ''
+    const weight = body.weightGrams
+    if (!postalCode) return { status: 400, body: { error: 'Código postal no válido' } }
+    if (typeof weight !== 'number' || !Number.isInteger(weight) || weight < 1 || weight > MAX_WEIGHT_GRAMS) {
+      return { status: 400, body: { error: 'Peso no válido' } }
+    }
+
+    const key = `${postalCode}:${weight}`
+    const hit = quotes.get(key)
+    if (hit && hit.expiresAt > now()) return { status: 200, body: { ...hit.quote } }
+
+    try {
+      const quote = await client.quote(postalCode, weight)
+      quotes.set(key, { quote, expiresAt: now() + QUOTE_TTL_MS })
+      return { status: 200, body: { ...quote } }
+    } catch (error) {
+      console.error('correo-argentino: no se pudo cotizar el envío', error)
+      return { status: 502, body: { error: 'No pudimos cotizar el envío con Correo Argentino' } }
+    }
+  }
+
   return async function handle(input: unknown): Promise<HandlerResult> {
     const body = (input ?? {}) as { action?: unknown; provinceCode?: unknown; query?: unknown }
 
+    if (body.action === 'quote') return handleQuote(body as { postalCode?: unknown; weightGrams?: unknown })
     if (body.action !== 'agencies') {
       return { status: 400, body: { error: 'Acción no válida' } }
     }
