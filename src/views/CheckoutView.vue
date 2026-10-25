@@ -101,7 +101,7 @@ const isBranchDelivery = computed(() => shippingMethod.value === 'branch')
 const requiresShippingDetails = computed(() => isHomeDelivery.value || isBranchDelivery.value)
 
 const customerName = ref('')
-// Teléfono: característica (sin 0) y número (sin 15) por separado, 10 dígitos en total (ej. 3835 413817).
+// Teléfono: característica (sin 0) y número (sin 15) por separado, 10 dígitos en total (ej. 11 2345 6789).
 const customerPhoneArea = ref('')
 const customerPhoneNumber = ref('')
 const onlyDigits = (value: string) => value.replace(/\D/g, '')
@@ -442,13 +442,13 @@ async function confirmOrder() {
                     type="tel"
                     inputmode="numeric"
                     maxlength="8"
-                    placeholder="28525065"
+                    placeholder="23456789"
                     class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                   />
                 </div>
               </div>
               <p class="mt-1 text-xs" :class="showPhoneError ? 'text-red-600' : 'text-neutral-500'">
-                Característica sin 0 y número sin 15: entre los dos suman 10 dígitos (ej. 3835 413817).
+                Característica sin 0 y número sin 15: entre los dos suman 10 dígitos (ej. 11 23456789).
               </p>
             </div>
             <div>
