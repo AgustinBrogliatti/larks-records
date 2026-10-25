@@ -9,6 +9,7 @@ interface OrderCustomer {
   province?: string
   postalCode?: string
   branchName?: string
+  branchCode?: string
 }
 
 interface OrderShipping {

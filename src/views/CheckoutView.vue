@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { useCheckoutStore } from '@/stores/checkout'
@@ -9,6 +9,9 @@ import { reserveRecords } from '@/services/recordsService'
 import { buildUnavailableMessage, findUnavailableRecordIds } from '@/services/availability'
 import { createOrder } from '@/services/ordersService'
 import { getShippingWeightTier } from '@/services/shipping'
+import type { CorreoBranch } from '@/services/correoService'
+import { PROVINCES, getProvinceName } from '@/config/provinces'
+import BranchPicker from '@/components/BranchPicker.vue'
 
 const router = useRouter()
 const cartStore = useCartStore()
@@ -71,9 +74,25 @@ const customerPhone = ref('')
 const customerEmail = ref('')
 const customerStreet = ref('')
 const customerLocality = ref('')
-const customerProvince = ref('')
+const customerProvinceCode = ref('')
+const customerProvince = computed(() => getProvinceName(customerProvinceCode.value))
 const customerPostalCode = ref('')
-const customerBranchName = ref('')
+
+// La sucursal sale del buscador de Correo Argentino. Si la lista no carga (o la persona no
+// encuentra la suya) puede escribirla a mano, y en ese caso no hay código de sucursal.
+const customerBranch = ref<CorreoBranch | null>(null)
+const customerBranchManual = ref('')
+const customerBranchName = computed(() =>
+  customerBranch.value
+    ? `${customerBranch.value.name} - ${customerBranch.value.address}, ${customerBranch.value.city}`
+    : customerBranchManual.value.trim(),
+)
+const customerBranchCode = computed(() => customerBranch.value?.code ?? '')
+
+// Las sucursales dependen de la provincia: si cambia, la elegida deja de valer.
+watch(customerProvinceCode, () => {
+  customerBranch.value = null
+})
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const isEmailValid = computed(() => emailPattern.test(customerEmail.value.trim()))
@@ -138,7 +157,11 @@ function buildWhatsAppMessage(): string {
           `Localidad: ${customerLocality.value}`,
           `Provincia: ${customerProvince.value}`,
           `Código postal: ${customerPostalCode.value}`,
-          ...(isBranchDelivery.value ? [`Sucursal de Correo Argentino: ${customerBranchName.value}`] : []),
+          ...(isBranchDelivery.value
+            ? [
+                `Sucursal de Correo Argentino: ${customerBranchName.value}${customerBranchCode.value ? ` (cód. ${customerBranchCode.value})` : ''}`,
+              ]
+            : []),
         ]
       : []),
     '',
@@ -201,6 +224,7 @@ async function confirmOrder() {
           province: customerProvince.value,
           postalCode: customerPostalCode.value,
           branchName: customerBranchName.value,
+          branchCode: customerBranchCode.value,
         },
         { method: shippingMethod.value, label: selectedShipping.value.label, cost: shippingCost.value },
         cartStore.items.map((item) => ({
@@ -294,20 +318,6 @@ async function confirmOrder() {
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                 />
               </div>
-              <div v-else-if="isBranchDelivery">
-                <label for="customer-branch-name" class="mb-1 block text-xs text-neutral-500">Sucursal de Correo Argentino</label>
-                <input
-                  id="customer-branch-name"
-                  v-model="customerBranchName"
-                  type="text"
-                  placeholder="Ej: Sucursal La Plata"
-                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
-                />
-                <p class="mt-1 text-xs text-neutral-500">
-                  Enviamos por Correo Argentino: indicá el nombre de una sucursal de Correo Argentino (podés buscarla en
-                  correoargentino.com.ar).
-                </p>
-              </div>
               <div>
                 <label for="customer-locality" class="mb-1 block text-xs text-neutral-500">Localidad</label>
                 <input
@@ -320,13 +330,16 @@ async function confirmOrder() {
               </div>
               <div>
                 <label for="customer-province" class="mb-1 block text-xs text-neutral-500">Provincia</label>
-                <input
+                <select
                   id="customer-province"
-                  v-model="customerProvince"
-                  type="text"
-                  placeholder="Buenos Aires"
-                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
-                />
+                  v-model="customerProvinceCode"
+                  class="w-full rounded border border-neutral-300 bg-white px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                >
+                  <option value="" disabled>Elegí tu provincia</option>
+                  <option v-for="province in PROVINCES" :key="province.code" :value="province.code">
+                    {{ province.name }}
+                  </option>
+                </select>
               </div>
               <div>
                 <label for="customer-postal-code" class="mb-1 block text-xs text-neutral-500">Código postal</label>
@@ -336,6 +349,14 @@ async function confirmOrder() {
                   type="text"
                   placeholder="1900"
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                />
+              </div>
+              <div v-if="isBranchDelivery" class="md:col-span-2">
+                <BranchPicker
+                  v-model="customerBranch"
+                  v-model:manual-name="customerBranchManual"
+                  :province-code="customerProvinceCode"
+                  :postal-code="customerPostalCode"
                 />
               </div>
             </div>

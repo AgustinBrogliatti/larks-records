@@ -107,6 +107,8 @@ create table if not exists orders (
   province text,
   postal_code text,
   branch_name text,
+  -- Código de la sucursal de Correo Argentino elegida (ej. B0200). Ver migration_014_correo_branches.sql.
+  branch_code text,
   -- Discos del pedido: texto legible para el Table Editor, y el detalle en jsonb
   -- (lo lee el trigger de stock). Ver migration_012_orders_inline_items.sql.
   discos text not null default '',
@@ -156,13 +158,14 @@ begin
   insert into orders (
     customer_name, customer_phone, customer_email,
     shipping_method, shipping_label, shipping_cost,
-    street, locality, province, postal_code, branch_name,
+    street, locality, province, postal_code, branch_name, branch_code,
     discos, items,
     subtotal, total
   ) values (
     p_customer->>'name', p_customer->>'phone', p_customer->>'email',
     p_shipping->>'method', p_shipping->>'label', v_shipping_cost,
-    p_customer->>'street', p_customer->>'locality', p_customer->>'province', p_customer->>'postalCode', p_customer->>'branchName',
+    p_customer->>'street', p_customer->>'locality', p_customer->>'province', p_customer->>'postalCode',
+    p_customer->>'branchName', nullif(p_customer->>'branchCode', ''),
     v_discos, v_items,
     v_subtotal, v_subtotal + v_shipping_cost
   )
@@ -173,6 +176,17 @@ end;
 $$;
 
 grant execute on function create_order(jsonb, jsonb, jsonb) to anon;
+
+-- Caché de sucursales de Correo Argentino por provincia. Solo la usa la Edge Function
+-- `correo-argentino` (service role); sin policies, la clave anon no la ve. Ver
+-- migration_014_correo_branches.sql.
+create table if not exists correo_agencies (
+  province_code text primary key,
+  agencies jsonb not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table correo_agencies enable row level security;
 
 -- Automatiza records al cambiar el estado de un pedido en el Table Editor:
 -- confirmado resta stock y limpia la reserva, cancelado solo libera la
