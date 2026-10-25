@@ -3,6 +3,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { HIDE_COMING_SOON, useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
+import { useSiteStore } from '@/stores/site'
 import { getFormatLabel, getStock, isLastUnit, isOnSale, isReserved, isSoldOut } from '@/types/record'
 import type { VinylRecord } from '@/types/record'
 import { STORE_CONFIG } from '@/config/store'
@@ -12,6 +13,7 @@ const props = defineProps<{ id: number }>()
 const router = useRouter()
 const recordsStore = useRecordsStore()
 const cartStore = useCartStore()
+const siteStore = useSiteStore()
 const record = ref<VinylRecord | null>(null)
 const notFound = ref(false)
 const activeImage = ref(0)
@@ -30,7 +32,7 @@ const isComingSoon = computed(() => record.value?.comingSoon === true)
 const maxAddable = computed(() => (record.value ? getStock(record.value) : 0))
 
 function addToCart() {
-  if (!record.value || soldOut.value || reserved.value) return
+  if (!record.value || soldOut.value || reserved.value || siteStore.isClosed) return
   cartStore.addItem(record.value, quantity.value)
   justAdded.value = true
   clearTimeout(hideToastTimeout)
@@ -279,10 +281,11 @@ const editionRows = computed(() => {
             </div>
             <button
               type="button"
-              class="flex-1 rounded bg-maroon px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark"
+              class="flex-1 rounded bg-maroon px-6 py-2 text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark disabled:cursor-not-allowed disabled:bg-neutral-300 disabled:hover:bg-neutral-300"
+              :disabled="siteStore.isClosed"
               @click="addToCart"
             >
-              Agregar al carrito
+              {{ siteStore.isClosed ? 'Compras pausadas' : 'Agregar al carrito' }}
             </button>
           </div>
           <p class="mt-3 text-sm text-neutral-500">

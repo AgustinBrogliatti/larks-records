@@ -3,11 +3,13 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { useCheckoutStore } from '@/stores/checkout'
+import { useSiteStore } from '@/stores/site'
 import type { ShippingMethod } from '@/stores/checkout'
 import { STORE_CONFIG } from '@/config/store'
 import { reserveRecords } from '@/services/recordsService'
 import { buildUnavailableMessage, findUnavailableRecordIds } from '@/services/availability'
 import { createOrder } from '@/services/ordersService'
+import { isStoreClosedError } from '@/services/siteService'
 import { getCartWeightGrams, getShippingWeightTier } from '@/services/shipping'
 import { quoteShipping } from '@/services/correoService'
 import type { CorreoBranch, ShippingQuote } from '@/services/correoService'
@@ -18,6 +20,7 @@ import CheckoutSummary from '@/components/CheckoutSummary.vue'
 const router = useRouter()
 const cartStore = useCartStore()
 const checkoutStore = useCheckoutStore()
+const siteStore = useSiteStore()
 
 onMounted(() => {
   if (cartStore.items.length === 0) {
@@ -170,6 +173,7 @@ const isEmailValid = computed(() => emailPattern.test(customerEmail.value.trim()
 
 const canConfirm = computed(
   () =>
+    !siteStore.isClosed &&
     !(requiresShippingDetails.value && isQuoting.value) &&
     customerName.value.trim().length > 0 &&
     customerPhone.value.trim().length > 0 &&
@@ -341,8 +345,11 @@ async function confirmOrder() {
     })
     cartStore.clear()
     router.push('/gracias')
-  } catch {
-    reservationError.value = 'No pudimos confirmar tu pedido. Volvé a intentar en un momento o comunicante con nosotros.'
+  } catch (error) {
+    // La tienda pudo cerrarse mientras completabas el pedido: la base rechaza la reserva.
+    reservationError.value = isStoreClosedError(error)
+      ? `Las compras se acaban de pausar. ${siteStore.detail}`
+      : 'No pudimos confirmar tu pedido. Volvé a intentar en un momento o comunicante con nosotros.'
   } finally {
     isReserving.value = false
   }
@@ -586,7 +593,10 @@ async function confirmOrder() {
           <p v-if="reservationError" class="mb-3 rounded border border-red-300 bg-red-50 p-3 text-sm text-red-700">
             {{ reservationError }}
           </p>
-          <p v-if="!canConfirm" class="mb-3 text-xs text-neutral-500">
+          <p v-if="siteStore.isClosed" class="mb-3 text-sm text-neutral-700">
+            {{ siteStore.headline }} {{ siteStore.detail }}
+          </p>
+          <p v-else-if="!canConfirm" class="mb-3 text-xs text-neutral-500">
             Completá tu nombre, teléfono, email y los datos de entrega{{ isBranchDelivery ? ' (con la sucursal)' : '' }} para continuar.
           </p>
 

@@ -51,6 +51,39 @@ create policy "Public can read records"
 -- pedidos ya no está disponible, no reserva ninguno. Ver
 -- supabase/migration_003_reservations.sql y migration_007_extend_reservation_24h.sql
 -- para el detalle de por qué está diseñada así.
+-- Pausa de compras durante un evento: una sola fila con el rango de cierre. Ver
+-- migration_016_store_closure.sql para cómo programarlo.
+create table if not exists site_settings (
+  id integer primary key default 1 check (id = 1),
+  closed_from timestamptz,
+  closed_until timestamptz,
+  message text
+);
+
+insert into site_settings (id) values (1) on conflict (id) do nothing;
+
+alter table site_settings enable row level security;
+
+drop policy if exists "Public can read site settings" on site_settings;
+create policy "Public can read site settings"
+  on site_settings for select
+  using (true);
+
+create or replace function store_is_closed()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(
+    (select now() >= closed_from and now() < closed_until from site_settings where id = 1),
+    false
+  );
+$$;
+
+grant execute on function store_is_closed() to anon;
+
 create or replace function reserve_records(p_record_ids bigint[])
 returns table(record_id bigint, reserved boolean)
 language plpgsql
@@ -60,6 +93,10 @@ as $$
 declare
   v_unavailable_count integer;
 begin
+  if store_is_closed() then
+    raise exception 'store_closed';
+  end if;
+
   perform 1 from records where id = any(p_record_ids) for update;
 
   select count(*) into v_unavailable_count
@@ -142,6 +179,10 @@ declare
   v_items jsonb;
   v_discos text;
 begin
+  if store_is_closed() then
+    raise exception 'store_closed';
+  end if;
+
   select coalesce(sum((item->>'unitPrice')::numeric * (item->>'quantity')::integer), 0)
   into v_subtotal
   from jsonb_array_elements(p_items) as item;

@@ -66,6 +66,7 @@ Migraciones aplicadas hasta ahora:
 - [`migration_013_drop_order_items_and_costs.sql`](./migration_013_drop_order_items_and_costs.sql) — **destructiva.** Borra `order_items`, `record_costs` y las vistas de ganancia. Correrla solo después de la 012 y de verificar `orders.discos`.
 - [`migration_014_correo_branches.sql`](./migration_014_correo_branches.sql) — crea la tabla `correo_agencies` (caché de sucursales de Correo Argentino, sin acceso público), agrega `orders.branch_code` y actualiza `create_order()` para guardarlo. Va junto con la Edge Function `correo-argentino` (ver [`functions/correo-argentino/README.md`](./functions/correo-argentino/README.md)). Segura de correr más de una vez.
 - [`migration_015_correo_import_fields.sql`](./migration_015_correo_import_fields.sql) — agrega a `orders` los datos para cargar el envío en MiCorreo (provincia con código, calle, número, piso, depto, peso) y las columnas `correo_status` / `correo_imported_at` / `correo_error` que completa la función al importar. Actualiza `create_order()`. Segura de correr más de una vez.
+- [`migration_016_store_closure.sql`](./migration_016_store_closure.sql) — crea `site_settings` (rango de fechas de cierre y mensaje) y `store_is_closed()`; `reserve_records()` y `create_order()` rechazan pedidos mientras la tienda esté cerrada. La web muestra un cartel y bloquea las compras. Instrucciones para programar un cierre en el encabezado del archivo. Segura de correr más de una vez.
 
 ## 6. Ver el registro de ventas
 

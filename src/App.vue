@@ -1,12 +1,19 @@
 <script setup lang="ts">
+import ClosureBanner from '@/components/ClosureBanner.vue'
 import Footer from '@/components/Footer.vue'
 import SearchBar from '@/components/SearchBar.vue'
 import WhatsAppFloatingButton from '@/components/WhatsAppFloatingButton.vue'
+import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
+import { useSiteStore } from '@/stores/site'
 
 const cartStore = useCartStore()
 const route = useRoute()
+const siteStore = useSiteStore()
+
+// Lee si hay un cierre de compras programado (feria, evento) y lo mantiene al día.
+onMounted(() => siteStore.start())
 </script>
 
 <template>
@@ -58,6 +65,8 @@ const route = useRoute()
         </div>
       </nav>
     </header>
+
+    <ClosureBanner />
 
     <main class="flex-1">
       <RouterView />

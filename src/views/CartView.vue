@@ -2,15 +2,17 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
+import { useSiteStore } from '@/stores/site'
 import { getStock } from '@/types/record'
 import { buildUnavailableMessage, findUnavailableRecordIds } from '@/services/availability'
 
 const router = useRouter()
 const cartStore = useCartStore()
+const siteStore = useSiteStore()
 const checkingAvailability = ref(false)
 
 async function goToCheckout() {
-  if (checkingAvailability.value) return
+  if (checkingAvailability.value || siteStore.isClosed) return
   checkingAvailability.value = true
   try {
     const unavailableIds = await findUnavailableRecordIds(cartStore.items)
@@ -114,11 +116,12 @@ async function goToCheckout() {
           <button
             type="button"
             class="mt-4 block w-full rounded bg-maroon px-6 py-3 text-center text-sm font-semibold uppercase tracking-wide text-white hover:bg-maroon-dark disabled:cursor-not-allowed disabled:bg-neutral-300"
-            :disabled="checkingAvailability"
+            :disabled="checkingAvailability || siteStore.isClosed"
             @click="goToCheckout"
           >
-            {{ checkingAvailability ? 'Verificando disponibilidad...' : 'Finalizar compra' }}
+            {{ siteStore.isClosed ? 'Compras pausadas' : checkingAvailability ? 'Verificando disponibilidad...' : 'Finalizar compra' }}
           </button>
+          <p v-if="siteStore.isClosed" class="mt-2 text-xs text-neutral-500">{{ siteStore.detail }}</p>
         </div>
       </div>
     </div>
