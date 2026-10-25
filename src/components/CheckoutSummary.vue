@@ -3,6 +3,10 @@ import { ref } from 'vue'
 import type { VinylRecord } from '@/types/record'
 import { toThumbnail } from '@/services/images'
 
+const emit = defineEmits<{
+  (e: 'remove', recordId: number): void
+}>()
+
 defineProps<{
   items: { record: VinylRecord; quantity: number }[]
   subtotal: number
@@ -44,6 +48,17 @@ function onThumbError(record: VinylRecord) {
           <p class="truncate text-neutral-600">{{ item.record.album }}</p>
         </div>
         <span class="shrink-0 font-medium">$ {{ (item.record.price * item.quantity).toLocaleString('es-AR') }}</span>
+        <button
+          type="button"
+          class="-mr-1 shrink-0 rounded p-1 text-neutral-400 hover:text-maroon"
+          :aria-label="`Quitar ${item.record.artist} - ${item.record.album} del pedido`"
+          title="Quitar del pedido"
+          @click="emit('remove', item.record.id)"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-4 w-4" aria-hidden="true">
+            <path d="M6 6l12 12M18 6 6 18" stroke-linecap="round" />
+          </svg>
+        </button>
       </li>
     </ul>
 

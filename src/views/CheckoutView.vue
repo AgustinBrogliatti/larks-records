@@ -28,6 +28,13 @@ onMounted(() => {
   }
 })
 
+// Quita un disco del pedido desde el resumen. Si era el último, no queda nada que comprar: volvemos al
+// carrito. (Solo acá: cuando el carrito se vacía por falta de stock o al confirmar, el checkout sigue su curso.)
+function removeFromOrder(recordId: number) {
+  cartStore.removeItem(recordId)
+  if (cartStore.items.length === 0) router.replace('/carrito')
+}
+
 interface ShippingOption {
   value: ShippingMethod
   label: string
@@ -380,6 +387,7 @@ async function confirmOrder() {
           :shipping-cost="shippingCost"
           :shipping-pending="!!selectedShipping.pending"
           :total="total"
+          @remove="removeFromOrder"
         />
       </div>
     </details>
@@ -631,6 +639,7 @@ async function confirmOrder() {
           :shipping-cost="shippingCost"
           :shipping-pending="!!selectedShipping.pending"
           :total="total"
+          @remove="removeFromOrder"
         />
       </aside>
     </div>
