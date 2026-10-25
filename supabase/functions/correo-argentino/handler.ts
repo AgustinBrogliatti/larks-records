@@ -2,6 +2,8 @@
 // recibe el entorno, fetch y el caché como dependencias, así se prueba con node.
 import { searchBranches, slimAgencies } from './agencies.ts'
 import type { Branch, RawAgency } from './agencies.ts'
+import { buildImportPayload, PACKAGE_CM } from './shipments.ts'
+import type { ImportPayload, OrderRow } from './shipments.ts'
 
 export interface CorreoEnv {
   baseUrl: string
@@ -9,6 +11,10 @@ export interface CorreoEnv {
   password: string
   micorreoEmail: string
   micorreoPassword: string
+  // Para pruebas en el ambiente de test: usa este customerId en vez de validar tu cuenta real.
+  customerId?: string
+  // Clave que debe mandar Supabase al avisar que un pedido cambió (webhook de la tabla orders).
+  webhookSecret?: string
 }
 
 export interface CachedAgencies {
@@ -21,9 +27,15 @@ export interface AgenciesCache {
   set(provinceCode: string, agencies: Branch[]): Promise<void>
 }
 
+// Anota en el pedido cómo salió la carga del envío en MiCorreo.
+export interface OrdersStore {
+  markCorreo(orderId: number, result: { status: 'importado' | 'error'; error?: string }): Promise<void>
+}
+
 export interface HandlerDeps {
   env: CorreoEnv
   cache: AgenciesCache
+  orders?: OrdersStore
   fetchFn?: typeof fetch
   now?: () => number
   sleep?: (ms: number) => Promise<void>
@@ -41,9 +53,8 @@ export interface HandlerResult {
 
 const PROVINCE_CODES = 'ABCDEFGHJKLMNPQRSTUVWXYZ'
 
-// Los envíos salen de La Plata, en una caja de vinilo estándar (cm).
+// Los envíos salen de La Plata (la caja estándar está en shipments.ts).
 const ORIGIN_POSTAL_CODE = '1900'
-const PACKAGE_CM = { height: 4, width: 35, length: 35 }
 const MAX_WEIGHT_GRAMS = 25000 // tope de MiCorreo
 const QUOTE_TTL_MS = 60 * 60 * 1000
 const PRICE_ROUNDING = 100
@@ -53,7 +64,14 @@ const RESULT_LIMIT = 20
 
 // MiCorreo falla de forma intermitente (respuestas vacías, redirecciones, 5xx), así que
 // cada llamada se reintenta con espera creciente.
-class UpstreamError extends Error {}
+class UpstreamError extends Error {
+  // Un 4xx de datos (por ejemplo "sucursal inválida") no mejora al repetirlo.
+  retryable: boolean
+  constructor(message: string, retryable = true) {
+    super(message)
+    this.retryable = retryable
+  }
+}
 
 export function createCorreoClient(deps: HandlerDeps) {
   const fetchFn = deps.fetchFn ?? fetch
@@ -72,7 +90,11 @@ export function createCorreoClient(deps: HandlerDeps) {
     } catch {
       throw new UpstreamError(`Respuesta no válida (${response.status})`)
     }
-    if (!response.ok) throw new UpstreamError(`MiCorreo respondió ${response.status}`)
+    if (!response.ok) {
+      const detail = (data as { message?: unknown } | null)?.message
+      const dataError = response.status >= 400 && response.status < 500 && ![401, 403, 406, 429].includes(response.status)
+      throw new UpstreamError(`MiCorreo respondió ${response.status}${typeof detail === 'string' ? `: ${detail}` : ''}`, !dataError)
+    }
     return data
   }
 
@@ -84,6 +106,7 @@ export function createCorreoClient(deps: HandlerDeps) {
       } catch (error) {
         lastError = error
         session = null
+        if (error instanceof UpstreamError && !error.retryable) break
         if (attempt < MAX_ATTEMPTS - 1) await sleep(400 * 2 ** attempt)
       }
     }
@@ -98,6 +121,12 @@ export function createCorreoClient(deps: HandlerDeps) {
       token?: string
     }
     if (!tokenData.token) throw new UpstreamError('MiCorreo no devolvió token')
+
+    // En test se fija el customerId a mano; en producción se obtiene de tu cuenta de MiCorreo.
+    if (env.customerId) {
+      session = { token: tokenData.token, customerId: env.customerId, expiresAt: now() + 2 * 60 * 60 * 1000 }
+      return session
+    }
 
     const validated = (await call('/users/validate', {
       method: 'POST',
@@ -137,6 +166,23 @@ export function createCorreoClient(deps: HandlerDeps) {
         if (quote.branch === null && quote.home === null) throw new UpstreamError('Sin precios para ese destino')
         return quote
       })
+    },
+
+    // Carga el envío en MiCorreo. Si ya estaba cargado cuenta como éxito (extOrderId es único).
+    async importShipment(buildPayload: (customerId: string) => ImportPayload): Promise<void> {
+      try {
+        await withRetry(async () => {
+          const { token, customerId } = await login()
+          await call('/shipping/import', {
+            method: 'POST',
+            headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+            body: JSON.stringify(buildPayload(customerId)),
+          })
+        })
+      } catch (error) {
+        if (error instanceof Error && /anterioridad/i.test(error.message)) return
+        throw error
+      }
     },
 
     async fetchAgencies(provinceCode: string): Promise<Branch[]> {
@@ -197,9 +243,49 @@ export function createHandler(deps: HandlerDeps) {
     }
   }
 
-  return async function handle(input: unknown): Promise<HandlerResult> {
+  // Supabase avisa (webhook de la tabla orders) cuando cambia un pedido. Solo se carga el envío
+  // cuando el pedido pasa a "confirmado" (ya verificaste el pago) y todavía no se cargó.
+  async function handleOrderWebhook(
+    body: { record?: OrderRow; old_record?: OrderRow | null },
+    secret: string | undefined,
+  ): Promise<HandlerResult> {
+    if (!deps.env.webhookSecret || secret !== deps.env.webhookSecret) {
+      return { status: 401, body: { error: 'No autorizado' } }
+    }
+
+    const order = body.record
+    if (!order || order.status !== 'confirmado' || body.old_record?.status === 'confirmado') {
+      return { status: 200, body: { imported: false, reason: 'El pedido no acaba de pasar a confirmado' } }
+    }
+    if (order.correo_status === 'importado') {
+      return { status: 200, body: { imported: false, reason: 'El envío ya estaba cargado' } }
+    }
+
+    const built = buildImportPayload(order, '')
+    if (built.kind === 'skip') return { status: 200, body: { imported: false, reason: built.reason } }
+    if (built.kind === 'invalid') {
+      await deps.orders?.markCorreo(order.id, { status: 'error', error: built.reason })
+      return { status: 200, body: { imported: false, reason: built.reason } }
+    }
+
+    try {
+      await client.importShipment((customerId) => ({ ...built.payload, customerId }))
+      await deps.orders?.markCorreo(order.id, { status: 'importado' })
+      return { status: 200, body: { imported: true } }
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : 'Error desconocido'
+      console.error(`correo-argentino: no se pudo cargar el envío del pedido ${order.id}`, error)
+      await deps.orders?.markCorreo(order.id, { status: 'error', error: reason.slice(0, 300) })
+      return { status: 200, body: { imported: false, reason } }
+    }
+  }
+
+  return async function handle(input: unknown, webhookSecret?: string): Promise<HandlerResult> {
     const body = (input ?? {}) as { action?: unknown; provinceCode?: unknown; query?: unknown }
 
+    if ((body as { table?: unknown }).table === 'orders' && (body as { type?: unknown }).type === 'UPDATE') {
+      return handleOrderWebhook(body as { record?: OrderRow; old_record?: OrderRow | null }, webhookSecret)
+    }
     if (body.action === 'quote') return handleQuote(body as { postalCode?: unknown; weightGrams?: unknown })
     if (body.action !== 'agencies') {
       return { status: 400, body: { error: 'Acción no válida' } }

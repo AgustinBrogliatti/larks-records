@@ -27,3 +27,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Archivos temporales de la CLI de Supabase (project ref, versiones)
+supabase/.temp/

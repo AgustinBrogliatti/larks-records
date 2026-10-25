@@ -109,6 +109,16 @@ create table if not exists orders (
   branch_name text,
   -- Código de la sucursal de Correo Argentino elegida (ej. B0200). Ver migration_014_correo_branches.sql.
   branch_code text,
+  -- Datos para cargar el envío en MiCorreo (ver migration_015_correo_import_fields.sql).
+  province_code text,
+  street_name text,
+  street_number text,
+  street_floor text,
+  street_apartment text,
+  weight_grams integer,
+  correo_status text check (correo_status in ('importado', 'error')),
+  correo_imported_at timestamptz,
+  correo_error text,
   -- Discos del pedido: texto legible para el Table Editor, y el detalle en jsonb
   -- (lo lee el trigger de stock). Ver migration_012_orders_inline_items.sql.
   discos text not null default '',
@@ -157,15 +167,18 @@ begin
 
   insert into orders (
     customer_name, customer_phone, customer_email,
-    shipping_method, shipping_label, shipping_cost,
+    shipping_method, shipping_label, shipping_cost, weight_grams,
     street, locality, province, postal_code, branch_name, branch_code,
+    province_code, street_name, street_number, street_floor, street_apartment,
     discos, items,
     subtotal, total
   ) values (
     p_customer->>'name', p_customer->>'phone', p_customer->>'email',
-    p_shipping->>'method', p_shipping->>'label', v_shipping_cost,
+    p_shipping->>'method', p_shipping->>'label', v_shipping_cost, nullif(p_shipping->>'weightGrams', '')::integer,
     p_customer->>'street', p_customer->>'locality', p_customer->>'province', p_customer->>'postalCode',
     p_customer->>'branchName', nullif(p_customer->>'branchCode', ''),
+    nullif(p_customer->>'provinceCode', ''), nullif(p_customer->>'streetName', ''), nullif(p_customer->>'streetNumber', ''),
+    nullif(p_customer->>'streetFloor', ''), nullif(p_customer->>'streetApartment', ''),
     v_discos, v_items,
     v_subtotal, v_subtotal + v_shipping_cost
   )

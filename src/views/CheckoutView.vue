@@ -95,11 +95,14 @@ const customerPhone = ref('')
 const customerEmail = ref('')
 const customerStreetName = ref('')
 const customerStreetNumber = ref('')
-const customerStreetExtra = ref('')
-// En el pedido la dirección se guarda en una sola línea: "Calle 14 1238, 2° C".
+const customerStreetFloor = ref('')
+const customerStreetApartment = ref('')
+// El pedido guarda la dirección también en una sola línea legible: "Calle 54 1030, Piso 2 Depto C".
 const customerStreet = computed(() => {
   const line = [customerStreetName.value.trim(), customerStreetNumber.value.trim()].filter(Boolean).join(' ')
-  const extra = customerStreetExtra.value.trim()
+  const floor = customerStreetFloor.value.trim()
+  const apartment = customerStreetApartment.value.trim()
+  const extra = [floor && `Piso ${floor}`, apartment && `Depto ${apartment}`].filter(Boolean).join(' ')
   return extra ? `${line}, ${extra}` : line
 })
 const customerLocality = ref('')
@@ -295,8 +298,20 @@ async function confirmOrder() {
           postalCode: customerPostalCode.value,
           branchName: customerBranchName.value,
           branchCode: customerBranchCode.value,
+          ...(requiresShippingDetails.value && {
+            provinceCode: customerProvinceCode.value,
+            streetName: isHomeDelivery.value ? customerStreetName.value.trim() : '',
+            streetNumber: isHomeDelivery.value ? customerStreetNumber.value.trim() : '',
+            streetFloor: isHomeDelivery.value ? customerStreetFloor.value.trim() : '',
+            streetApartment: isHomeDelivery.value ? customerStreetApartment.value.trim() : '',
+          }),
         },
-        { method: shippingMethod.value, label: selectedShipping.value.label, cost: shippingCost.value },
+        {
+          method: shippingMethod.value,
+          label: selectedShipping.value.label,
+          cost: shippingCost.value,
+          weightGrams: cartWeightGrams.value,
+        },
         cartStore.items.map((item) => ({
           recordId: item.record.id,
           artist: item.record.artist,
@@ -466,11 +481,29 @@ async function confirmOrder() {
                   class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
                 />
               </div>
-              <div class="md:col-span-6">
-                <label for="customer-street-extra" class="mb-1 block text-xs text-neutral-500">
-                  Piso / departamento (opcional)
+              <div class="md:col-span-3">
+                <label for="customer-street-floor" class="mb-1 block text-xs text-neutral-500">Piso (opcional)</label>
+                <input
+                  id="customer-street-floor"
+                  v-model="customerStreetFloor"
+                  type="text"
+                  maxlength="4"
+                  placeholder="2"
+                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                />
+              </div>
+              <div class="md:col-span-3">
+                <label for="customer-street-apartment" class="mb-1 block text-xs text-neutral-500">
+                  Departamento (opcional)
                 </label>
-                <input id="customer-street-extra" v-model="customerStreetExtra" type="text" placeholder="2° C" class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none" />
+                <input
+                  id="customer-street-apartment"
+                  v-model="customerStreetApartment"
+                  type="text"
+                  maxlength="4"
+                  placeholder="C"
+                  class="w-full rounded border border-neutral-300 px-3 py-2 text-sm focus:border-maroon focus:outline-none"
+                />
               </div>
             </template>
 

@@ -10,12 +10,19 @@ interface OrderCustomer {
   postalCode?: string
   branchName?: string
   branchCode?: string
+  // Datos separados para cargar el envío en MiCorreo (los pedidos con retiro no los llevan).
+  provinceCode?: string
+  streetName?: string
+  streetNumber?: string
+  streetFloor?: string
+  streetApartment?: string
 }
 
 interface OrderShipping {
   method: string
   label: string
   cost: number
+  weightGrams: number
 }
 
 interface OrderItemInput {

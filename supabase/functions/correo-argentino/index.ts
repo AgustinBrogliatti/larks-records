@@ -3,7 +3,7 @@
 // Ver supabase/functions/correo-argentino/README.md para desplegarla.
 import { createClient } from 'npm:@supabase/supabase-js@2'
 import { createHandler } from './handler.ts'
-import type { AgenciesCache } from './handler.ts'
+import type { AgenciesCache, OrdersStore } from './handler.ts'
 
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
@@ -32,11 +32,30 @@ const cache: AgenciesCache = {
   },
 }
 
-// CA_BASE_URL y CA_CUSTOMER_ID del .env.correo local apuntan al ambiente de test y no se usan acá:
-// producción es la URL por defecto y el customerId se obtiene de la cuenta de MiCorreo.
+// Resultado de la carga del envío en MiCorreo, a la vista en el Table Editor de orders.
+const orders: OrdersStore = {
+  async markCorreo(orderId, result) {
+    const { error } = await supabase
+      .from('orders')
+      .update({
+        correo_status: result.status,
+        correo_imported_at: result.status === 'importado' ? new Date().toISOString() : null,
+        correo_error: result.error ?? null,
+      })
+      .eq('id', orderId)
+    if (error) console.error('correo-argentino: no se pudo anotar el resultado en el pedido', error)
+  },
+}
+
+// Producción es la URL por defecto (CA_BASE_URL del .env.correo local no se usa). El customerId sale de
+// CORREO_CUSTOMER_ID o CA_CUSTOMER_ID (tu número de cliente de MiCorreo); si no hay ninguno, se obtiene
+// validando tu cuenta de MiCorreo. CORREO_CUSTOMER_ID tiene prioridad, para poder probar contra test.
 const handle = createHandler({
   cache,
+  orders,
   env: {
+    customerId: Deno.env.get('CORREO_CUSTOMER_ID') || Deno.env.get('CA_CUSTOMER_ID') || undefined,
+    webhookSecret: Deno.env.get('WEBHOOK_SECRET') || undefined,
     baseUrl: Deno.env.get('CORREO_API_BASE_URL') ?? 'https://api.correoargentino.com.ar/micorreo/v1',
     user: Deno.env.get('CA_USER') ?? '',
     password: Deno.env.get('CA_PASSWORD') ?? '',
@@ -55,6 +74,6 @@ Deno.serve(async (req) => {
     return Response.json({ error: 'Pedido inválido' }, { status: 400, headers: corsHeaders })
   }
 
-  const result = await handle(input)
+  const result = await handle(input, req.headers.get('x-webhook-secret') ?? undefined)
   return Response.json(result.body, { status: result.status, headers: corsHeaders })
 })
