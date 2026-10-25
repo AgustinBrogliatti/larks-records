@@ -1,7 +1,7 @@
 // Datos reales de Larks Records (se usan en el flujo de compra y en el footer).
 export const STORE_CONFIG = {
   storeName: 'Larks Records',
-  aboutBlurb: 'Disquería virtual de vinilos, nuevos y usados. Especializada en krautrock, post-rock, electronica, post-punk, indie, experimental, art-rock y más.',
+  aboutBlurb: 'Disquería virtual de vinilos especializada en krautrock, post-rock, electronica, post-punk, 90s, indie, experimental, art-rock y más.',
   bankAlias: 'larks.records',
   CBU: '0070722230004010936341',
   cuil: '20-42780108-0',
