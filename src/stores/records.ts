@@ -5,9 +5,9 @@ import { getAllRecords, getRecordById } from '@/services/recordsService'
 
 type ConditionFilter = RecordCondition | 'all' | 'oferta'
 type PriceSort = 'none' | 'price-asc' | 'price-desc'
-// Disponibilidad en el catálogo: por defecto solo lo que se puede comprar; los vendidos
-// quedan a un clic ("sold") y "all" los muestra todos juntos (vendidos al final).
-export type AvailabilityFilter = 'available' | 'sold' | 'all'
+// Disponibilidad en el catálogo: por defecto se ve todo ("all", con los vendidos al final);
+// "available" deja solo lo que se puede comprar.
+export type AvailabilityFilter = 'available' | 'all'
 // Ocultamos temporalmente los discos "próximo ingreso" del sitio (catálogo,
 // inicio y búsqueda) para guardar la exclusividad de cara a un evento.
 // Cuando termine el evento, volver a poner en false.
@@ -33,7 +33,7 @@ function normalize(value: string): string {
 
 function matchesAvailability(record: VinylRecord, availability: AvailabilityFilter): boolean {
   if (availability === 'all') return true
-  return availability === 'sold' ? isSoldOut(record) : !isSoldOut(record)
+  return !isSoldOut(record)
 }
 
 // Los vendidos siempre van al final, sin alterar el orden relativo dentro de cada grupo.
@@ -74,7 +74,7 @@ export const useRecordsStore = defineStore('records', {
     searchQuery: '',
     conditionFilter: 'all',
     priceSort: 'none',
-    availability: 'available',
+    availability: 'all',
   }),
 
   getters: {
@@ -97,8 +97,7 @@ export const useRecordsStore = defineStore('records', {
     hasActiveFilters: (state): boolean => state.conditionFilter !== 'all' || state.priceSort !== 'none',
     // Igual que hasActiveFilters pero incluyendo el filtro propio del catálogo (disponibilidad).
     hasActiveCatalogFilters: (state): boolean =>
-      state.conditionFilter !== 'all' || state.priceSort !== 'none' || state.availability !== 'available',
-    isSearching: (state): boolean => state.searchQuery.trim().length > 0,
+      state.conditionFilter !== 'all' || state.priceSort !== 'none' || state.availability !== 'all',
     // Catálogo con búsqueda y estado aplicados, todavía sin disponibilidad
     // (sirve de base para contar cuántos discos hay en cada botón de filtro).
     searchedRecords(): VinylRecord[] {
@@ -110,20 +109,14 @@ export const useRecordsStore = defineStore('records', {
         : this.catalogRecords
       return applyConditionAndSort(results, this.conditionFilter, this.priceSort)
     },
-    // Si la persona está buscando por texto se muestran también los vendidos: así puede
-    // encontrar un disco que ya salió. Sin búsqueda se respeta el filtro de disponibilidad.
-    effectiveAvailability(): AvailabilityFilter {
-      return this.isSearching ? 'all' : this.availability
-    },
     filteredRecords(): VinylRecord[] {
-      return this.searchedRecords.filter((r: VinylRecord) => matchesAvailability(r, this.effectiveAvailability))
+      return this.searchedRecords.filter((r: VinylRecord) => matchesAvailability(r, this.availability))
     },
     // Cantidades de cada botón de disponibilidad, con búsqueda y estado aplicados.
     availabilityCounts(): Record<AvailabilityFilter, number> {
       const base: VinylRecord[] = this.searchedRecords
       return {
         available: base.filter((r) => matchesAvailability(r, 'available')).length,
-        sold: base.filter((r) => matchesAvailability(r, 'sold')).length,
         all: base.length,
       }
     },
@@ -136,7 +129,7 @@ export const useRecordsStore = defineStore('records', {
     },
     resetCatalogFilters() {
       this.resetFilters()
-      this.availability = 'available'
+      this.availability = 'all'
     },
     async fetchRecords() {
       if (this.hasLoaded) return

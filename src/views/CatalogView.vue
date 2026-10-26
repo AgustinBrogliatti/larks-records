@@ -24,15 +24,14 @@ interface CatalogFilters {
   availability: AvailabilityFilter
 }
 
-// Los filtros y la página viven en la URL (/catalogo?disp=vendidos&pagina=2):
+// Los filtros y la página viven en la URL (/catalogo?disp=disponibles&pagina=2):
 // así el botón "atrás" vuelve al mismo lugar y se puede compartir un link filtrado.
 function buildQuery(filters: CatalogFilters, page: number): LocationQueryRaw {
   const query: LocationQueryRaw = {}
   if (filters.condition !== 'all') query.estado = filters.condition
   if (filters.sort === 'price-asc') query.orden = 'precio-asc'
   if (filters.sort === 'price-desc') query.orden = 'precio-desc'
-  if (filters.availability === 'sold') query.disp = 'vendidos'
-  if (filters.availability === 'all') query.disp = 'todos'
+  if (filters.availability === 'available') query.disp = 'disponibles'
   if (page > 1) query.pagina = String(page)
   return query
 }
@@ -48,7 +47,8 @@ function applyQuery(query: Record<string, unknown>) {
   const orden = queryValue(query.orden)
   recordsStore.priceSort = orden === 'precio-asc' ? 'price-asc' : orden === 'precio-desc' ? 'price-desc' : 'none'
   const disp = queryValue(query.disp)
-  recordsStore.availability = disp === 'vendidos' ? 'sold' : disp === 'todos' ? 'all' : 'available'
+  // Cualquier otro valor (por ejemplo links viejos con ?disp=vendidos o ?disp=todos) muestra todo.
+  recordsStore.availability = disp === 'disponibles' ? 'available' : 'all'
 }
 
 watch(() => route.query, applyQuery, { immediate: true })
@@ -72,9 +72,8 @@ function clearFilters() {
 
 const conditionOptions = ['all', 'Nuevo', 'Usado', 'oferta'] as const
 const availabilityOptions = computed(() => [
-  { value: 'available' as const, label: 'Disponibles', count: recordsStore.availabilityCounts.available },
-  { value: 'sold' as const, label: 'Vendidos', count: recordsStore.availabilityCounts.sold },
   { value: 'all' as const, label: 'Todos', count: recordsStore.availabilityCounts.all },
+  { value: 'available' as const, label: 'Disponibles', count: recordsStore.availabilityCounts.available },
 ])
 // Los discos en oferta con stock van arriba de todo, en su propia grilla. Si una
 // oferta está vendida vuelve al final del catálogo como cualquier otro vendido.
@@ -160,12 +159,11 @@ onMounted(() => {
                 v-for="option in availabilityOptions"
                 :key="option.value"
                 type="button"
-                :disabled="recordsStore.isSearching"
-                class="rounded-full border px-4 py-1.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-50"
+                class="rounded-full border px-4 py-1.5 text-sm transition"
                 :class="
-                  recordsStore.effectiveAvailability === option.value
+                  recordsStore.availability === option.value
                     ? 'border-maroon bg-maroon text-white'
-                    : 'border-neutral-300 text-neutral-600 hover:border-maroon disabled:hover:border-neutral-300'
+                    : 'border-neutral-300 text-neutral-600 hover:border-maroon'
                 "
                 @click="updateFilters({ availability: option.value })"
               >
@@ -203,9 +201,6 @@ onMounted(() => {
         </div>
       </div>
 
-      <p v-if="recordsStore.isSearching" class="mt-4 text-xs text-neutral-500">
-        Mientras buscás se muestran también los discos vendidos.
-      </p>
     </div>
 
     <div
