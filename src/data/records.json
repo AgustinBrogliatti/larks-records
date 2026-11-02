@@ -808,10 +808,12 @@
     "year": 1991,
     "description": "Disco debut de Massive Attack, uno de los cimientos del trip hop. Disponible a pedido.",
     "images": [
-      "/records/massive-attack-blue-lines/1.jpg"
+      "/records/massive-attack-blue-lines/1.jpg",
+      "/records/massive-attack-blue-lines/2.jpg",
+      "/records/massive-attack-blue-lines/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-05",
+    "createdAt": "2026-11-02",
     "preOrder": true,
     "subgenres": [
       "Trip Hop",
@@ -1139,18 +1141,19 @@
     "id": 37,
     "artist": "Polygon Window (Aphex Twin)",
     "album": "Surfing On Sine Waves",
-    "price": 96000,
+    "price": 110000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1993,
-    "description": "Alias de Aphex Twin para Warp Records, pieza clave del IDM de principios de los 90. Disponible a pedido.",
+    "description": "Alias de Aphex Twin para Warp Records, pieza clave del IDM de principios de los 90. Edición expandida de 2025 en triple LP con funda gatefold, que reúne el álbum original de 1993, el EP \"Quoth\" y la reedición de 2001. Sellado de fábrica.",
     "images": [
       "/records/polygon-window-surfing-sine-waves/1.jpg",
-      "/records/polygon-window-surfing-sine-waves/2.jpg"
+      "/records/polygon-window-surfing-sine-waves/2.jpg",
+      "/records/polygon-window-surfing-sine-waves/3.jpg",
+      "/records/polygon-window-surfing-sine-waves/4.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-05",
-    "preOrder": true,
+    "createdAt": "2026-11-02",
     "subgenres": [
       "IDM",
       "Ambient Techno"
@@ -1159,11 +1162,13 @@
     "editionDetails": {
       "editionYear": 2025,
       "label": "Warp Records",
-      "specialEdition": "Expanded Edition, edición limitada",
-      "discogsUrl": "https://www.discogs.com/release/35194831-Polygon-Window-Surfing-On-Sine-Waves",
-      "country": "EU",
-      "barcode": "5056818803017"
-    }
+      "barcode": "5056818803017",
+      "discogsUrl": "https://www.discogs.com/release/35151985-Polygon-Window-Surfing-On-Sine-Waves",
+      "country": "Mundial",
+      "isGatefold": true,
+      "specialEdition": "Expanded Edition, edición limitada"
+    },
+    "stock": 1
   },
   {
     "id": 38,
@@ -1294,27 +1299,29 @@
     "id": 42,
     "artist": "Wire",
     "album": "Chairs Missing",
-    "price": 76500,
+    "price": 78500,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1978,
-    "description": "Segundo álbum de Wire, puente entre el post-punk más filoso y el art rock experimental. Sellado de fábrica.",
+    "description": "Segundo álbum de Wire, de 1978, puente entre el post-punk más filoso y el art rock experimental. Reedición de 2018 de Pinkflag, con funda interior impresa con letras. Sellado de fábrica.",
     "images": [
-      "/records/wire-chairs-missing/1.jpg"
+      "/records/wire-chairs-missing/1.jpg",
+      "/records/wire-chairs-missing/2.jpg",
+      "/records/wire-chairs-missing/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-05",
-    "stock": 1,
+    "createdAt": "2026-11-02",
+    "stock": 3,
     "editionDetails": {
       "editionYear": 2018,
       "label": "Pinkflag",
-      "discogsUrl": "https://www.discogs.com/release/12193551-Wire-Chairs-Missing",
-      "country": "EU",
+      "barcode": "5024545812411",
+      "discogsUrl": "https://www.discogs.com/release/31405538-Wire-Chairs-Missing",
+      "country": "Europa",
       "extras": [
-        "Sobre interior impreso con letras"
+        "Funda interior impresa con letras"
       ]
     },
-    "preOrder": true,
     "subgenres": [
       "Post-Punk",
       "New Wave"
@@ -4267,6 +4274,286 @@
     "subgenres": [
       "Art Rock",
       "Prog Rock"
+    ]
+  },
+  {
+    "id": 251,
+    "artist": "David Bowie",
+    "album": "Station to Station",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1976,
+    "description": "Décimo álbum de David Bowie, de 1976, con \"Golden Years\", \"TVC 15\" y \"Wild Is the Wind\". Edición del 50 aniversario (2026) de Parlophone, remasterizada en half-speed desde las cintas originales y prensada en Alemania. Sellado de fábrica.",
+    "images": [
+      "/records/david-bowie-station-to-station/1.jpg",
+      "/records/david-bowie-station-to-station/2.jpg",
+      "/records/david-bowie-station-to-station/3.jpg",
+      "/records/david-bowie-station-to-station/4.jpg",
+      "/records/david-bowie-station-to-station/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-02",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Parlophone",
+      "country": "Alemania",
+      "barcode": "5021732811189",
+      "discogsUrl": "https://www.discogs.com/release/36270532-David-Bowie-Station-To-Station",
+      "editionYear": 2026,
+      "specialEdition": "50 aniversario, remasterizado en half-speed, prensado en Alemania"
+    },
+    "subgenres": [
+      "Art Rock",
+      "Funk"
+    ]
+  },
+  {
+    "id": 252,
+    "artist": "Mr. Bungle",
+    "album": "California",
+    "price": 90000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1999,
+    "discCount": 2,
+    "description": "Tercer álbum de Mr. Bungle, de 1999, un collage de surf, doo-wop, lounge y metal con \"Retrovertigo\" y \"Pink Cigarette\". Edición Rocktober 2025 de Rhino / Warner Records: doble LP remasterizado en vinilo Ruby Translucent con el bonus track \"Gnosterces\", prensado en EE.UU. Sellado de fábrica.",
+    "images": [
+      "/records/mr-bungle-california/1.jpg",
+      "/records/mr-bungle-california/2.jpg",
+      "/records/mr-bungle-california/3.jpg",
+      "/records/mr-bungle-california/4.jpg",
+      "/records/mr-bungle-california/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-02",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Rhino / Warner Records",
+      "country": "US",
+      "barcode": "081227809591",
+      "discogsUrl": "https://www.discogs.com/release/35370811-Mr-Bungle-California",
+      "vinylColor": "Ruby Translucent (rojo rubí translúcido)",
+      "editionYear": 2025,
+      "specialEdition": "Rocktober 2025, reedición remasterizada, primera reedición en vinilo norteamericana desde 2010",
+      "extras": [
+        "Bonus track \"Gnosterces\""
+      ]
+    },
+    "subgenres": [
+      "Experimental Rock",
+      "Alternative Metal"
+    ]
+  },
+  {
+    "id": 253,
+    "artist": "DIIV",
+    "album": "Frog In Boiling Water",
+    "price": 72000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2024,
+    "description": "Cuarto álbum de DIIV, de 2024, con \"Brown Paper Bag\", \"Raining On Your Pillow\" y el tema que da título al disco. Edición estándar de Fantasy Records en vinilo negro, con folleto de 6 páginas con arte, letras y créditos. Sellado de fábrica.",
+    "images": [
+      "/records/diiv-frog-in-boiling-water/1.jpg",
+      "/records/diiv-frog-in-boiling-water/2.jpg",
+      "/records/diiv-frog-in-boiling-water/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-02",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Fantasy Records",
+      "country": "US",
+      "barcode": "888072593312",
+      "discogsUrl": "https://www.discogs.com/release/30779685-DIIV-Frog-In-Boiling-Water",
+      "editionYear": 2024,
+      "extras": [
+        "Folleto de 6 páginas con arte, letras y créditos"
+      ]
+    },
+    "subgenres": [
+      "Shoegaze",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 254,
+    "artist": "Daft Punk",
+    "album": "Discovery",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2001,
+    "discCount": 2,
+    "description": "Segundo álbum de Daft Punk, de 2001, con \"One More Time\", \"Digital Love\" y \"Harder, Better, Faster, Stronger\". Reedición de 2023 en doble LP con funda gatefold y fundas interiores impresas de acabado brillante, prensada en Alemania. Sellado de fábrica.",
+    "images": [
+      "/records/daft-punk-discovery/1.jpg",
+      "/records/daft-punk-discovery/2.jpg",
+      "/records/daft-punk-discovery/3.jpg",
+      "/records/daft-punk-discovery/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-02",
+    "stock": 2,
+    "editionDetails": {
+      "label": "ADA",
+      "country": "Alemania",
+      "barcode": "0190296617164",
+      "discogsUrl": "https://www.discogs.com/release/29277010-Daft-Punk-Discovery",
+      "editionYear": 2023,
+      "isGatefold": true,
+      "specialEdition": "Reedición, doble LP, prensado en Alemania",
+      "extras": [
+        "Fundas interiores impresas"
+      ]
+    },
+    "subgenres": [
+      "French House",
+      "Electro"
+    ]
+  },
+  {
+    "id": 255,
+    "artist": "Rush",
+    "album": "Moving Pictures",
+    "price": 84000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1981,
+    "description": "Octavo álbum de Rush, de 1981, con \"Tom Sawyer\", \"Red Barchetta\", \"YYZ\" y \"Limelight\". Reedición de 2015 de Mercury / Anthem en vinilo de 180 gramos, con masterización DMM en Abbey Road, prensada en EE.UU. Sellado de fábrica.",
+    "images": [
+      "/records/rush-moving-pictures/1.jpg",
+      "/records/rush-moving-pictures/2.jpg",
+      "/records/rush-moving-pictures/3.jpg",
+      "/records/rush-moving-pictures/4.jpg",
+      "/records/rush-moving-pictures/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-02",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Mercury / Anthem / UMe",
+      "country": "US",
+      "barcode": "602547118080",
+      "discogsUrl": "https://www.discogs.com/release/32398197-Rush-Moving-Pictures",
+      "editionYear": 2015,
+      "specialEdition": "Reedición remasterizada, 180 gramos, masterización DMM en Abbey Road",
+      "extras": [
+        "Inserto con letras y créditos"
+      ]
+    },
+    "subgenres": [
+      "Prog Rock",
+      "Hard Rock"
+    ]
+  },
+  {
+    "id": 256,
+    "artist": "Godspeed You! Black Emperor",
+    "album": "Slow Riot for New Zero Kanada",
+    "price": 72000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1999,
+    "description": "EP de Godspeed You! Black Emperor de 1999, con \"Moya\" y \"BBF3\", y el diálogo grabado en una vereda de Providence. Reedición de Constellation en vinilo de 180 gramos, prensada en Canadá, con funda interior impresa y un inserto serigrafiado. Sellado de fábrica.",
+    "images": [
+      "/records/godspeed-slow-riot-for-new-zero-kanada/1.jpg",
+      "/records/godspeed-slow-riot-for-new-zero-kanada/2.jpg",
+      "/records/godspeed-slow-riot-for-new-zero-kanada/3.jpg",
+      "/records/godspeed-slow-riot-for-new-zero-kanada/4.jpg",
+      "/records/godspeed-slow-riot-for-new-zero-kanada/5.jpg",
+      "/records/godspeed-slow-riot-for-new-zero-kanada/6.jpg",
+      "/records/godspeed-slow-riot-for-new-zero-kanada/7.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-02",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Constellation",
+      "country": "Canadá",
+      "barcode": "666561000615",
+      "discogsUrl": "https://www.discogs.com/release/20492698-Godspeed-You-Black-Emperor-Slow-Riot-For-New-Zero-Kanada-EP",
+      "specialEdition": "Reedición, 180 gramos, 12\" EP a 45 y 33 RPM",
+      "extras": [
+        "Funda interior impresa",
+        "Inserto serigrafiado"
+      ]
+    },
+    "subgenres": [
+      "Post Rock"
+    ]
+  },
+  {
+    "id": 257,
+    "artist": "Godspeed You! Black Emperor",
+    "album": "G_d's Pee AT STATE'S END!",
+    "price": 75000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2021,
+    "discCount": 2,
+    "description": "Álbum de Godspeed You! Black Emperor de 2021, con \"A Military Alphabet\" y \"Fire at Static Valley\", grabado en vivo en el hotel2tango. Edición de Constellation en LP de 180 gramos más EP de 10\", con funda gatefold, fundas interiores impresas y código de descarga.",
+    "images": [
+      "/records/godspeed-gods-pee-at-states-end/1.jpg",
+      "/records/godspeed-gods-pee-at-states-end/2.jpg",
+      "/records/godspeed-gods-pee-at-states-end/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-02",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Constellation",
+      "country": "Canadá",
+      "barcode": "666561015619",
+      "discogsUrl": "https://www.discogs.com/release/18068767-Godspeed-You-Black-Emperor-G_ds-Pee-At-States-End",
+      "editionYear": 2021,
+      "isGatefold": true,
+      "specialEdition": "LP de 180 gramos + EP de 10\"",
+      "extras": [
+        "Fundas interiores impresas",
+        "Código de descarga"
+      ]
+    },
+    "subgenres": [
+      "Post Rock"
+    ]
+  },
+  {
+    "id": 258,
+    "artist": "Flipper",
+    "album": "Album - Generic Flipper",
+    "price": 92000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1982,
+    "description": "Debut de Flipper, de 1982, la banda punk de San Francisco de bajos densos y letras sarcásticas, con \"Sex Bomb\" y \"Ever\". Reedición limitada de 2026 de Superior Viaduct en vinilo Transparent Yellow, con notas de Simon Reynolds, hoja con fotos de la banda y letras. Sellado de fábrica.",
+    "images": [
+      "/records/flipper-generic-flipper/1.jpg",
+      "/records/flipper-generic-flipper/2.jpg",
+      "/records/flipper-generic-flipper/3.jpg",
+      "/records/flipper-generic-flipper/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-02",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Superior Viaduct",
+      "country": "US",
+      "barcode": "850051035069",
+      "discogsUrl": "https://www.discogs.com/release/37032210-Flipper-Album-Generic-Flipper",
+      "vinylColor": "Transparent Yellow (amarillo transparente)",
+      "editionYear": 2026,
+      "specialEdition": "Reedición, edición limitada",
+      "extras": [
+        "Notas de Simon Reynolds",
+        "Hoja con fotos de la banda",
+        "Inserto con letras y créditos"
+      ]
+    },
+    "subgenres": [
+      "Punk",
+      "Noise Rock"
     ]
   }
 ]
