@@ -438,17 +438,19 @@
     "id": 14,
     "artist": "Bauhaus",
     "album": "In The Flat Field",
-    "price": 78000,
+    "price": 80000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1980,
     "description": "Reedición remasterizada de 2013 (sello 4AD) del disco debut de Bauhaus, pieza fundacional del post-punk y el gótico. Sellado de fábrica.",
     "images": [
-      "/records/bauhaus-in-the-flat-field/1.jpg"
+      "/records/bauhaus-in-the-flat-field/1.jpg",
+      "/records/bauhaus-in-the-flat-field/2.jpg",
+      "/records/bauhaus-in-the-flat-field/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-04",
-    "stock": 0,
+    "createdAt": "2026-11-05",
+    "stock": 1,
     "editionDetails": {
       "editionYear": 2018,
       "label": "4AD",
@@ -2429,25 +2431,27 @@
     "id": 78,
     "artist": "Gorillaz",
     "album": "Gorillaz",
-    "price": 86000,
+    "price": 90000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 2001,
-    "description": "Álbum debut de Gorillaz, el proyecto animado de Damon Albarn y Jamie Hewlett, que mezcla hip hop, dub y pop electrónico con invitados como Del The Funky Homosapien e Ibrahim Ferrer.",
+    "description": "Álbum debut de Gorillaz, el proyecto animado de Damon Albarn y Jamie Hewlett, que mezcla hip hop, dub y pop electrónico con invitados como Del The Funky Homosapien e Ibrahim Ferrer. Repress de 2026 de Parlophone en doble LP con funda gatefold y un nuevo corte de lacquer. Sellado de fábrica.",
     "images": [
-      "/records/gorillaz-gorillaz/1.jpg"
+      "/records/gorillaz-gorillaz/1.jpg",
+      "/records/gorillaz-gorillaz/2.jpg",
+      "/records/gorillaz-gorillaz/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-09-14",
+    "createdAt": "2026-11-05",
     "discCount": 2,
-    "preOrder": true,
     "editionDetails": {
-      "editionYear": 2015,
+      "editionYear": 2026,
       "label": "Parlophone",
-      "discogsUrl": "https://www.discogs.com/release/6880569-Gorillaz-Gorillaz",
-      "country": "Europa",
+      "discogsUrl": "https://www.discogs.com/release/37747407-Gorillaz-Gorillaz",
+      "country": "Reino Unido y Europa",
       "barcode": "724353113810",
-      "isGatefold": true
+      "isGatefold": true,
+      "specialEdition": "Repress con nuevo corte de lacquer"
     },
     "subgenres": [
       "Trip Hop",
@@ -4740,6 +4744,234 @@
     "subgenres": [
       "IDM",
       "Ambient"
+    ]
+  },
+  {
+    "id": 264,
+    "artist": "MGMT",
+    "album": "Oracular Spectacular",
+    "price": 74000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2007,
+    "description": "Álbum debut de MGMT, de 2007, con \"Time to Pretend\", \"Electric Feel\" y \"Kids\", el disco que volvió himnos al synth-pop psicodélico del dúo de Brooklyn. Reedición de 2023 de Columbia, con funda interior impresa con foto de la banda y letras. Sellado de fábrica.",
+    "images": [
+      "/records/mgmt-oracular-spectacular/1.jpg",
+      "/records/mgmt-oracular-spectacular/2.jpg",
+      "/records/mgmt-oracular-spectacular/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Columbia",
+      "country": "US",
+      "barcode": "888430453210",
+      "editionYear": 2023,
+      "discogsUrl": "https://www.discogs.com/release/31093997-MGMT-Oracular-Spectacular",
+      "specialEdition": "Reedición",
+      "extras": [
+        "Funda interior impresa con foto de la banda y letras"
+      ]
+    },
+    "subgenres": [
+      "Indie Pop",
+      "Psychedelic Rock"
+    ]
+  },
+  {
+    "id": 265,
+    "artist": "A Tribe Called Quest",
+    "album": "The Low End Theory",
+    "price": 90000,
+    "condition": "Nuevo",
+    "genre": "Hip-Hop",
+    "year": 1991,
+    "discCount": 2,
+    "description": "Segundo álbum de A Tribe Called Quest, de 1991, con \"Check the Rhime\", \"Scenario\" y \"Jazz (We've Got)\", la fusión de jazz y hip hop que marcó al género. Reedición remasterizada de 2023 de Jive, en doble LP prensado por GZ Media. Sellado de fábrica.",
+    "images": [
+      "/records/a-tribe-called-quest-the-low-end-theory/1.jpg",
+      "/records/a-tribe-called-quest-the-low-end-theory/2.jpg",
+      "/records/a-tribe-called-quest-the-low-end-theory/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Jive",
+      "country": "Europa",
+      "barcode": "012414141811",
+      "editionYear": 2023,
+      "discogsUrl": "https://www.discogs.com/release/26241551-A-Tribe-Called-Quest-The-Low-End-Theory",
+      "specialEdition": "Reedición remasterizada, doble LP prensado por GZ Media (República Checa)"
+    },
+    "subgenres": [
+      "Jazz Rap",
+      "Conscious"
+    ]
+  },
+  {
+    "id": 266,
+    "artist": "The Jesus and Mary Chain",
+    "album": "Psychocandy",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1985,
+    "description": "Álbum debut de The Jesus and Mary Chain, de 1985, con \"Just Like Honey\" y \"The Living End\", la mezcla de melodías pop de los 60 con paredes de feedback que anticipó al shoegaze. Edición del 40 aniversario (2025) de Third Man Records, remasterizada: cortada en Detroit por Warren Defever desde transfers de alta definición (192 kHz) del mix original. Sellado de fábrica.",
+    "images": [
+      "/records/the-jesus-and-mary-chain-psychocandy/1.jpg",
+      "/records/the-jesus-and-mary-chain-psychocandy/2.jpg",
+      "/records/the-jesus-and-mary-chain-psychocandy/3.jpg",
+      "/records/the-jesus-and-mary-chain-psychocandy/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Third Man Records",
+      "country": "US",
+      "barcode": "810074425216",
+      "editionYear": 2025,
+      "discogsUrl": "https://www.discogs.com/release/35673769-The-Jesus-And-Mary-Chain-Psychocandy",
+      "vinylColor": "Negro",
+      "specialEdition": "40 aniversario, remasterizada, cortada en Third Man Mastering (Detroit) desde transfers de 192 kHz del mix original de 1985"
+    },
+    "subgenres": [
+      "Noise Pop",
+      "Shoegaze"
+    ]
+  },
+  {
+    "id": 267,
+    "artist": "Depeche Mode",
+    "album": "Violator",
+    "price": 82000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1990,
+    "description": "Séptimo álbum de Depeche Mode, de 1990, con \"Personal Jesus\", \"Enjoy the Silence\" y \"Policy of Truth\", el disco que los llevó a los estadios. Reedición remasterizada de 2025 de Mute / Columbia, con funda gatefold. Sellado de fábrica.",
+    "images": [
+      "/records/depeche-mode-violator/1.jpg",
+      "/records/depeche-mode-violator/2.jpg",
+      "/records/depeche-mode-violator/3.jpg",
+      "/records/depeche-mode-violator/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Mute / Columbia",
+      "country": "US",
+      "barcode": "198028410816",
+      "editionYear": 2025,
+      "discogsUrl": "https://www.discogs.com/release/33601236-Depeche-Mode-Violator",
+      "isGatefold": true,
+      "specialEdition": "Reedición remasterizada"
+    },
+    "subgenres": [
+      "Synth-pop",
+      "New Wave"
+    ]
+  },
+  {
+    "id": 268,
+    "artist": "Duster",
+    "album": "Stratosphere",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1998,
+    "description": "Álbum debut de Duster, de 1998, cuatro canciones de guitarras brumosas y arpegiadas que cerraron y reinventaron la primera ola del slowcore. Edición del 25 aniversario de Numero Group: numerada, en vinilo Constellations Splatter de 180 gramos, con hoja de letras y póster. Sellado de fábrica.",
+    "images": [
+      "/records/duster-stratosphere/1.jpg",
+      "/records/duster-stratosphere/2.jpg",
+      "/records/duster-stratosphere/3.jpg",
+      "/records/duster-stratosphere/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Numero Group",
+      "country": "US",
+      "barcode": "825764192538",
+      "editionYear": 2023,
+      "discogsUrl": "https://www.discogs.com/release/27866160-Duster-2-Stratosphere",
+      "vinylColor": "Constellations Splatter (transparente con salpicado amarillo y verde)",
+      "specialEdition": "25 aniversario, edición limitada numerada, 180 gramos",
+      "extras": [
+        "Hoja de letras",
+        "Póster"
+      ]
+    },
+    "subgenres": [
+      "Slowcore",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 269,
+    "artist": "Talking Heads",
+    "album": "Talking Heads: 77",
+    "price": 66500,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1977,
+    "description": "Álbum debut de Talking Heads, de 1977, con \"Psycho Killer\" y \"Uh-Oh, Love Comes to Town\", el nacimiento del art rock nervioso y minimalista de la escena de Nueva York. Reedición de 2020 de Sire, prensada en la Unión Europea, con funda interior impresa con letras, créditos y foto de la banda. Sellado de fábrica.",
+    "images": [
+      "/records/talking-heads-77/1.jpg",
+      "/records/talking-heads-77/2.jpg",
+      "/records/talking-heads-77/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Sire",
+      "country": "Europa",
+      "barcode": "081227988418",
+      "editionYear": 2020,
+      "discogsUrl": "https://www.discogs.com/release/16445172-Talking-Heads-Talking-Heads-77",
+      "specialEdition": "Reedición",
+      "extras": [
+        "Funda interior impresa con letras, créditos y foto de la banda"
+      ]
+    },
+    "subgenres": [
+      "New Wave",
+      "Art Rock"
+    ]
+  },
+  {
+    "id": 270,
+    "artist": "The Clash",
+    "album": "London Calling",
+    "price": 85000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1979,
+    "discCount": 2,
+    "description": "Tercer álbum de The Clash, de 1979, doble LP con \"London Calling\", \"Train in Vain\" y \"Rudie Can't Fail\", donde el punk se abre al reggae, el ska y el rockabilly. Reedición remasterizada de 2013 de Epic, en vinilo de 180 gramos. Sellado de fábrica.",
+    "images": [
+      "/records/the-clash-london-calling/1.jpg",
+      "/records/the-clash-london-calling/2.jpg",
+      "/records/the-clash-london-calling/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Epic",
+      "country": "Europa",
+      "barcode": "887254469919",
+      "editionYear": 2013,
+      "discogsUrl": "https://www.discogs.com/release/27888543-The-Clash-London-Calling",
+      "specialEdition": "Reedición remasterizada, 180 gramos"
+    },
+    "subgenres": [
+      "Punk",
+      "Post-Punk"
     ]
   }
 ]
