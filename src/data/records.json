@@ -1050,17 +1050,18 @@
     "id": 34,
     "artist": "Swans",
     "album": "To Be Kind",
-    "price": 96000,
+    "price": 98000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 2014,
-    "description": "Rock experimental extremo, uno de los discos más aclamados de Swans en su segunda era. Disponible a pedido.",
+    "description": "Álbum de Swans de 2014, uno de los más aclamados de su segunda era: rock experimental extremo en triple LP, con \"Screen Shot\", \"Bring the Sun / Toussaint L'Ouverture\" y \"Oxygen\". Edición original de Young God Records, con póster. Sellado de fábrica.",
     "images": [
-      "/records/swans-to-be-kind/1.jpg"
+      "/records/swans-to-be-kind/1.jpg",
+      "/records/swans-to-be-kind/2.jpg",
+      "/records/swans-to-be-kind/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-05",
-    "preOrder": true,
+    "createdAt": "2026-11-05",
     "subgenres": [
       "Post Rock",
       "Experimental",
@@ -1070,10 +1071,14 @@
     "editionDetails": {
       "editionYear": 2014,
       "label": "Young God Records",
-      "discogsUrl": "https://www.discogs.com/release/5690090-Swans-To-Be-Kind",
+      "discogsUrl": "https://www.discogs.com/release/11653985-Swans-To-Be-Kind",
       "country": "US",
-      "barcode": "658457004616"
-    }
+      "barcode": "658457004616",
+      "extras": [
+        "Póster"
+      ]
+    },
+    "stock": 0
   },
   {
     "id": 35,
@@ -1713,21 +1718,26 @@
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1999,
-    "description": "El disco que catapultó a Moby al mainstream, mezclando samples de blues y gospel de campo (Alan Lomax) con producción electrónica e himnos como \"Porcelain\", \"Natural Blues\" y \"Honey\". Esta es la edición limitada de 2016, prensada por Optimal Media en Alemania — la reedición en vinilo más buscada de Play por su calidad de corte y prensado. Sellado de fábrica.",
+    "description": "El disco que catapultó a Moby al mainstream, mezclando samples de blues y gospel de campo (Alan Lomax) con producción electrónica e himnos como \"Porcelain\", \"Natural Blues\" y \"Honey\". Reedición de 2022 de Mute / BMG en doble LP de 180 gramos, prensada en Francia, con dos fundas interiores impresas. Sellado de fábrica.",
     "images": [
-      "/records/moby-play/1.jpg"
+      "/records/moby-play/1.jpg",
+      "/records/moby-play/2.jpg",
+      "/records/moby-play/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-13",
+    "createdAt": "2026-11-05",
     "stock": 1,
     "discCount": 2,
     "editionDetails": {
-      "editionYear": 2016,
+      "editionYear": 2022,
       "label": "Mute / BMG",
-      "discogsUrl": "https://www.discogs.com/release/8465720-Moby-Play",
-      "country": "Europe",
+      "discogsUrl": "https://www.discogs.com/release/25028983-Moby-Play",
+      "country": "Europa",
       "barcode": "5016025311729",
-      "specialEdition": "180 gramos — Edición limitada, prensada por Optimal Media GmbH"
+      "specialEdition": "Reedición, 180 gramos, prensada en Francia",
+      "extras": [
+        "Dos fundas interiores impresas"
+      ]
     },
     "subgenres": [
       "Breakbeat",
@@ -4554,6 +4564,182 @@
     "subgenres": [
       "Punk",
       "Noise Rock"
+    ]
+  },
+  {
+    "id": 259,
+    "artist": "Sonic Youth",
+    "album": "Murray Street",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2002,
+    "description": "Álbum de Sonic Youth de 2002, grabado en su estudio de Murray Street, en Manhattan, con \"The Empty Page\", \"Disconnection Notice\" y \"Karen Revisited\". Un disco de guitarras entrelazadas y más luminoso que el del período anterior. Reedición europea de 2016 de DGC / Universal Music en vinilo de 180 gramos, con funda gatefold y código de descarga. Sellado de fábrica.",
+    "images": [
+      "/records/sonic-youth-murray-street/1.jpg",
+      "/records/sonic-youth-murray-street/2.jpg",
+      "/records/sonic-youth-murray-street/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 1,
+    "editionDetails": {
+      "label": "DGC / Universal Music",
+      "country": "Europa",
+      "barcode": "602547491824",
+      "editionYear": 2016,
+      "discogsUrl": "https://www.discogs.com/release/8784896-Sonic-Youth-Murray-Street",
+      "isGatefold": true,
+      "specialEdition": "Reedición, 180 gramos",
+      "extras": [
+        "Código de descarga MP3"
+      ]
+    },
+    "subgenres": [
+      "Noise Rock",
+      "Alternative Rock"
+    ]
+  },
+  {
+    "id": 260,
+    "artist": "Nine Inch Nails",
+    "album": "The Downward Spiral",
+    "price": 92000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1994,
+    "discCount": 2,
+    "description": "Segundo álbum de Nine Inch Nails, de 1994, con \"Closer\", \"Hurt\" y \"March of the Pigs\", uno de los discos más influyentes del rock industrial. Definitive Edition de 2017 de Nothing / Interscope: doble LP de 180 gramos con audio remasterizado, preparado por Trent Reznor y el director de arte John Crawford, con arte remasterizado. Sellado de fábrica.",
+    "images": [
+      "/records/nine-inch-nails-the-downward-spiral/1.jpg",
+      "/records/nine-inch-nails-the-downward-spiral/2.jpg",
+      "/records/nine-inch-nails-the-downward-spiral/3.jpg",
+      "/records/nine-inch-nails-the-downward-spiral/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Interscope Records / Nothing Records",
+      "country": "US",
+      "barcode": "602557142785",
+      "editionYear": 2017,
+      "discogsUrl": "https://www.discogs.com/release/10672744-Nine-Inch-Nails-The-Downward-Spiral",
+      "isGatefold": true,
+      "specialEdition": "Definitive Edition, remasterizada en 2017, 180 gramos",
+      "extras": [
+        "Dos fundas interiores impresas con letras y créditos",
+        "Libreto de 12 páginas",
+        "Código de descarga"
+      ]
+    },
+    "subgenres": [
+      "Industrial Rock",
+      "Alternative Rock"
+    ]
+  },
+  {
+    "id": 261,
+    "artist": "Godspeed You! Black Emperor",
+    "album": "Allelujah! Don't Bend! Ascend!",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2012,
+    "description": "Álbum de Godspeed You! Black Emperor de 2012, el primero tras su regreso, con \"Mladic\" y \"We Drift Like Worried Fire\". Repress de 2018 de Constellation en LP de 180 gramos con funda gatefold, single de 7\", póster plegado de 12\" x 48\" y código de descarga. Sellado de fábrica.",
+    "images": [
+      "/records/godspeed-allelujah-dont-bend-ascend/1.jpg",
+      "/records/godspeed-allelujah-dont-bend-ascend/2.jpg",
+      "/records/godspeed-allelujah-dont-bend-ascend/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Constellation",
+      "country": "US y Canadá",
+      "barcode": "666561008116",
+      "editionYear": 2018,
+      "discogsUrl": "https://www.discogs.com/release/21560812-Godspeed-You-Black-Emperor-Allelujah-Dont-Bend-Ascend",
+      "isGatefold": true,
+      "specialEdition": "Repress, LP de 180 gramos con 7\" y póster",
+      "extras": [
+        "Single de 7\" a 45 RPM",
+        "Póster plegado de 12\" x 48\"",
+        "Código de descarga"
+      ]
+    },
+    "subgenres": [
+      "Post Rock",
+      "Experimental"
+    ]
+  },
+  {
+    "id": 262,
+    "artist": "Deep Purple",
+    "album": "Machine Head",
+    "price": 74000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1972,
+    "description": "Sexto álbum de Deep Purple, de 1972, con \"Highway Star\", \"Smoke on the Water\" y \"Space Truckin'\", una de las piedras fundacionales del hard rock. Reedición remasterizada de 2019 de Warner Records en vinilo de 180 gramos, con funda gatefold y póster desplegable con letras. Sellado de fábrica.",
+    "images": [
+      "/records/deep-purple-machine-head/1.jpg",
+      "/records/deep-purple-machine-head/2.jpg",
+      "/records/deep-purple-machine-head/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Warner Records",
+      "country": "US",
+      "barcode": "081227562212",
+      "editionYear": 2019,
+      "discogsUrl": "https://www.discogs.com/release/19448326-Deep-Purple-Machine-Head",
+      "isGatefold": true,
+      "specialEdition": "Reedición remasterizada, 180 gramos",
+      "extras": [
+        "Póster desplegable de 12\" x 24\" con letras"
+      ]
+    },
+    "subgenres": [
+      "Hard Rock"
+    ]
+  },
+  {
+    "id": 263,
+    "artist": "Boards of Canada",
+    "album": "Inferno",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2026,
+    "discCount": 2,
+    "description": "Nuevo álbum de Boards of Canada, de 2026, grabado por Mike Sandison y Marcus Eoin en su estudio Hexagon Sun y masterizado por Matt Colton en Metropolis Studios, de Londres. Doble LP negro editado por Warp Records, con funda gatefold y fundas interiores impresas. Sellado de fábrica.",
+    "images": [
+      "/records/boards-of-canada-inferno/1.jpg",
+      "/records/boards-of-canada-inferno/2.jpg",
+      "/records/boards-of-canada-inferno/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-05",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Warp Records / Music70",
+      "country": "Canadá",
+      "barcode": "5056818807435",
+      "editionYear": 2026,
+      "discogsUrl": "https://www.discogs.com/release/37470963-Boards-Of-Canada-Inferno",
+      "vinylColor": "Negro",
+      "isGatefold": true,
+      "extras": [
+        "Fundas interiores impresas"
+      ]
+    },
+    "subgenres": [
+      "IDM",
+      "Ambient"
     ]
   }
 ]
