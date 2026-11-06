@@ -5,7 +5,6 @@ import { useRecordsStore, type AvailabilityFilter } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
 import RecordCard from '@/components/RecordCard.vue'
 import PaginationNav from '@/components/PaginationNav.vue'
-import { isOnSale, isSoldOut } from '@/types/record'
 
 // 24 = 6 filas de 4 en pantalla grande (y también cierra justo en 2 y 3 columnas).
 const PAGE_SIZE = 24
@@ -75,22 +74,14 @@ const availabilityOptions = computed(() => [
   { value: 'all' as const, label: 'Todos', count: recordsStore.availabilityCounts.all },
   { value: 'available' as const, label: 'Disponibles', count: recordsStore.availabilityCounts.available },
 ])
-// Los discos en oferta con stock van arriba de todo, en su propia grilla. Si una
-// oferta está vendida vuelve al final del catálogo como cualquier otro vendido.
-const offerRecords = computed(() => recordsStore.filteredRecords.filter((r) => isOnSale(r) && !isSoldOut(r)))
-const offerIds = computed(() => new Set(offerRecords.value.map((r) => r.id)))
+// Los discos en oferta no tienen sección propia: ocupan su lugar normal en el listado
+// (por fecha de ingreso, o por el orden elegido) y se distinguen por la etiqueta de oferta.
+// Los "próximo ingreso" van en su propia grilla arriba, separados del stock actual
+// (disponible o vendido), para que no se confundan con lo que ya se puede comprar hoy.
+const comingSoonRecords = computed(() => recordsStore.filteredRecords.filter((r) => r.comingSoon))
+const stockRecords = computed(() => recordsStore.filteredRecords.filter((r) => !r.comingSoon))
 
-// Los "próximo ingreso" van en su propia grilla debajo de las ofertas, separados
-// del stock actual (disponible o vendido), para que no se confundan con lo que ya
-// se puede comprar hoy.
-const comingSoonRecords = computed(() =>
-  recordsStore.filteredRecords.filter((r) => r.comingSoon && !offerIds.value.has(r.id)),
-)
-const stockRecords = computed(() =>
-  recordsStore.filteredRecords.filter((r) => !r.comingSoon && !offerIds.value.has(r.id)),
-)
-
-// Solo el listado principal se pagina; las ofertas y los próximos ingresos se ven en la página 1.
+// Solo el listado principal se pagina; los próximos ingresos se ven en la página 1.
 const totalPages = computed(() => Math.max(1, Math.ceil(stockRecords.value.length / PAGE_SIZE)))
 const currentPage = computed(() => {
   const requested = Number.parseInt(queryValue(route.query.pagina), 10)
@@ -226,14 +217,6 @@ onMounted(() => {
         {{ recordsStore.filteredRecords.length }}
         {{ recordsStore.filteredRecords.length === 1 ? 'disco encontrado' : 'discos encontrados' }}
       </p>
-
-      <div v-if="currentPage === 1 && offerRecords.length > 0" class="mb-10">
-        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Ofertas</h2>
-        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
-          <RecordCard v-for="record in offerRecords" :key="record.id" :record="record" />
-        </div>
-        <div v-if="comingSoonRecords.length > 0 || stockRecords.length > 0" class="mt-10 border-b border-neutral-200" />
-      </div>
 
       <div v-if="currentPage === 1 && comingSoonRecords.length > 0" class="mb-10">
         <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Próximos ingresos</h2>
