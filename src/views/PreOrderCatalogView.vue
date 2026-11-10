@@ -67,17 +67,18 @@ function consultOtherTitles() {
 
       <div class="flex items-end gap-4">
         <div>
-          <label for="preorder-price-sort" class="mb-2 block text-xs font-medium uppercase tracking-wide text-neutral-500">
-            Ordenar por precio
+          <label for="preorder-sort" class="mb-2 block text-xs font-medium uppercase tracking-wide text-neutral-500">
+            Ordenar por
           </label>
           <select
-            id="preorder-price-sort"
-            v-model="recordsStore.priceSort"
+            id="preorder-sort"
+            v-model="recordsStore.sort"
             class="rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm focus:border-maroon focus:outline-none"
           >
             <option value="none">Relevancia</option>
-            <option value="price-asc">Menor a mayor</option>
-            <option value="price-desc">Mayor a menor</option>
+            <option value="artist-asc">Artista (A-Z)</option>
+            <option value="price-asc">Precio: menor a mayor</option>
+            <option value="price-desc">Precio: mayor a menor</option>
           </select>
         </div>
 

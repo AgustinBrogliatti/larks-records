@@ -4,7 +4,8 @@ import { isSoldOut, isOnSale } from '@/types/record'
 import { getAllRecords, getRecordById } from '@/services/recordsService'
 
 type ConditionFilter = RecordCondition | 'all' | 'oferta'
-type PriceSort = 'none' | 'price-asc' | 'price-desc'
+// "none" = relevancia (lo más nuevo primero); "artist-asc" agrupa los discos de cada artista.
+export type CatalogSort = 'none' | 'artist-asc' | 'price-asc' | 'price-desc'
 // Disponibilidad en el catálogo: por defecto se ve todo ("all", con los vendidos al final);
 // "available" deja solo lo que se puede comprar.
 export type AvailabilityFilter = 'available' | 'all'
@@ -20,7 +21,7 @@ interface RecordsState {
   hasLoaded: boolean
   searchQuery: string
   conditionFilter: ConditionFilter
-  priceSort: PriceSort
+  sort: CatalogSort
   availability: AvailabilityFilter
 }
 
@@ -46,12 +47,28 @@ function sortNewestFirst(records: VinylRecord[]): VinylRecord[] {
   return [...records].sort((a, b) => (b.createdAt ?? '').localeCompare(a.createdAt ?? ''))
 }
 
-// Aplica el filtro de Estado y el orden por precio (o "Relevancia" = más nuevo primero)
+// Clave para ordenar por artista: sin tildes ni mayúsculas, y sin el "The" inicial
+// (así "The Chemical Brothers" queda en la C, junto a los demás discos del artista).
+function artistSortKey(artist: string): string {
+  return normalize(artist.trim()).replace(/^the\s+/, '')
+}
+
+// Por artista (A-Z); dentro de cada artista, primero lo disponible y después por título.
+function sortByArtist(records: VinylRecord[]): VinylRecord[] {
+  return [...records].sort(
+    (a, b) =>
+      artistSortKey(a.artist).localeCompare(artistSortKey(b.artist)) ||
+      Number(isSoldOut(a)) - Number(isSoldOut(b)) ||
+      normalize(a.album).localeCompare(normalize(b.album)),
+  )
+}
+
+// Aplica el filtro de Estado y el orden elegido (o "Relevancia" = más nuevo primero)
 // compartidos entre el Catálogo y el Catálogo a Pedido.
 function applyConditionAndSort(
   records: VinylRecord[],
   conditionFilter: ConditionFilter,
-  priceSort: PriceSort,
+  sort: CatalogSort,
 ): VinylRecord[] {
   let results =
     conditionFilter === 'all'
@@ -59,8 +76,10 @@ function applyConditionAndSort(
       : conditionFilter === 'oferta'
         ? records.filter(isOnSale)
         : records.filter((r) => r.condition === conditionFilter)
-  if (priceSort === 'price-asc') results = [...results].sort((a, b) => a.price - b.price)
-  else if (priceSort === 'price-desc') results = [...results].sort((a, b) => b.price - a.price)
+  // Por artista no se mandan los vendidos al final del listado: cortarían los discos de cada artista.
+  if (sort === 'artist-asc') return sortByArtist(results)
+  if (sort === 'price-asc') results = [...results].sort((a, b) => a.price - b.price)
+  else if (sort === 'price-desc') results = [...results].sort((a, b) => b.price - a.price)
   else results = sortNewestFirst(results)
   return sortSoldLast(results)
 }
@@ -73,7 +92,7 @@ export const useRecordsStore = defineStore('records', {
     hasLoaded: false,
     searchQuery: '',
     conditionFilter: 'all',
-    priceSort: 'none',
+    sort: 'none',
     availability: 'all',
   }),
 
@@ -85,7 +104,7 @@ export const useRecordsStore = defineStore('records', {
       return applyConditionAndSort(
         this.records.filter((r: VinylRecord) => r.preOrder),
         this.conditionFilter,
-        this.priceSort,
+        this.sort,
       )
     },
     featuredRecords(): VinylRecord[] {
@@ -94,10 +113,10 @@ export const useRecordsStore = defineStore('records', {
     latestRecords() {
       return (limit = 6): VinylRecord[] => sortSoldLast(sortNewestFirst(this.catalogRecords)).slice(0, limit)
     },
-    hasActiveFilters: (state): boolean => state.conditionFilter !== 'all' || state.priceSort !== 'none',
+    hasActiveFilters: (state): boolean => state.conditionFilter !== 'all' || state.sort !== 'none',
     // Igual que hasActiveFilters pero incluyendo el filtro propio del catálogo (disponibilidad).
     hasActiveCatalogFilters: (state): boolean =>
-      state.conditionFilter !== 'all' || state.priceSort !== 'none' || state.availability !== 'all',
+      state.conditionFilter !== 'all' || state.sort !== 'none' || state.availability !== 'all',
     // Catálogo con búsqueda y estado aplicados, todavía sin disponibilidad
     // (sirve de base para contar cuántos discos hay en cada botón de filtro).
     searchedRecords(): VinylRecord[] {
@@ -107,7 +126,7 @@ export const useRecordsStore = defineStore('records', {
             [record.artist, record.album, record.genre].some((field) => normalize(field).includes(query)),
           )
         : this.catalogRecords
-      return applyConditionAndSort(results, this.conditionFilter, this.priceSort)
+      return applyConditionAndSort(results, this.conditionFilter, this.sort)
     },
     filteredRecords(): VinylRecord[] {
       return this.searchedRecords.filter((r: VinylRecord) => matchesAvailability(r, this.availability))
@@ -125,7 +144,7 @@ export const useRecordsStore = defineStore('records', {
   actions: {
     resetFilters() {
       this.conditionFilter = 'all'
-      this.priceSort = 'none'
+      this.sort = 'none'
     },
     resetCatalogFilters() {
       this.resetFilters()

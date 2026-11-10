@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, watch } from 'vue'
 import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
-import { useRecordsStore, type AvailabilityFilter } from '@/stores/records'
+import { useRecordsStore, type AvailabilityFilter, type CatalogSort } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
 import RecordCard from '@/components/RecordCard.vue'
 import PaginationNav from '@/components/PaginationNav.vue'
@@ -15,7 +15,7 @@ const route = useRoute()
 const router = useRouter()
 
 type ConditionOption = 'all' | 'Nuevo' | 'Usado' | 'oferta'
-type SortOption = 'none' | 'price-asc' | 'price-desc'
+type SortOption = CatalogSort
 
 interface CatalogFilters {
   condition: ConditionOption
@@ -28,6 +28,7 @@ interface CatalogFilters {
 function buildQuery(filters: CatalogFilters, page: number): LocationQueryRaw {
   const query: LocationQueryRaw = {}
   if (filters.condition !== 'all') query.estado = filters.condition
+  if (filters.sort === 'artist-asc') query.orden = 'artista'
   if (filters.sort === 'price-asc') query.orden = 'precio-asc'
   if (filters.sort === 'price-desc') query.orden = 'precio-desc'
   if (filters.availability === 'available') query.disp = 'disponibles'
@@ -44,7 +45,14 @@ function applyQuery(query: Record<string, unknown>) {
   const estado = queryValue(query.estado)
   recordsStore.conditionFilter = estado === 'Nuevo' || estado === 'Usado' || estado === 'oferta' ? estado : 'all'
   const orden = queryValue(query.orden)
-  recordsStore.priceSort = orden === 'precio-asc' ? 'price-asc' : orden === 'precio-desc' ? 'price-desc' : 'none'
+  recordsStore.sort =
+    orden === 'artista'
+      ? 'artist-asc'
+      : orden === 'precio-asc'
+        ? 'price-asc'
+        : orden === 'precio-desc'
+          ? 'price-desc'
+          : 'none'
   const disp = queryValue(query.disp)
   // Cualquier otro valor (por ejemplo links viejos con ?disp=vendidos o ?disp=todos) muestra todo.
   recordsStore.availability = disp === 'disponibles' ? 'available' : 'all'
@@ -55,7 +63,7 @@ watch(() => route.query, applyQuery, { immediate: true })
 function currentFilters(): CatalogFilters {
   return {
     condition: recordsStore.conditionFilter as ConditionOption,
-    sort: recordsStore.priceSort,
+    sort: recordsStore.sort,
     availability: recordsStore.availability,
   }
 }
@@ -166,18 +174,19 @@ onMounted(() => {
 
         <div class="flex items-end gap-4">
           <div>
-            <label for="price-sort" class="mb-2 block text-xs font-medium uppercase tracking-wide text-neutral-500">
-              Ordenar por precio
+            <label for="catalog-sort" class="mb-2 block text-xs font-medium uppercase tracking-wide text-neutral-500">
+              Ordenar por
             </label>
             <select
-              id="price-sort"
-              :value="recordsStore.priceSort"
+              id="catalog-sort"
+              :value="recordsStore.sort"
               class="rounded border border-neutral-300 bg-white px-3 py-1.5 text-sm focus:border-maroon focus:outline-none"
               @change="updateFilters({ sort: ($event.target as HTMLSelectElement).value as SortOption })"
             >
               <option value="none">Relevancia</option>
-              <option value="price-asc">Menor a mayor</option>
-              <option value="price-desc">Mayor a menor</option>
+              <option value="artist-asc">Artista (A-Z)</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
             </select>
           </div>
 
