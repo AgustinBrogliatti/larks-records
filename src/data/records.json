@@ -5275,5 +5275,34 @@
       "Indie Rock",
       "Dream Pop"
     ]
+  },
+  {
+    "id": 280,
+    "artist": "David Bowie",
+    "album": "Heroes",
+    "price": 75000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1977,
+    "description": "Álbum de David Bowie de 1977, el segundo de su trilogía berlinesa junto a Brian Eno y Tony Visconti, grabado en los estudios Hansa junto al Muro. Con \"Heroes\", \"Beauty and the Beast\", \"V-2 Schneider\" y \"Sense of Doubt\", y Robert Fripp en la guitarra. Reedición de Parlophone prensada en Alemania. Sellado de fábrica.",
+    "images": [
+      "/records/david-bowie-heroes/1.jpg",
+      "/records/david-bowie-heroes/2.jpg",
+      "/records/david-bowie-heroes/3.jpg",
+      "/records/david-bowie-heroes/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-10",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Parlophone",
+      "country": "Alemania",
+      "barcode": "190295842840",
+      "specialEdition": "Reedición"
+    },
+    "subgenres": [
+      "Art Rock",
+      "Experimental"
+    ]
   }
 ]
