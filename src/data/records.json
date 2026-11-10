@@ -5284,7 +5284,7 @@
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1977,
-    "description": "Álbum de David Bowie de 1977, el segundo de su trilogía berlinesa junto a Brian Eno y Tony Visconti, grabado en los estudios Hansa junto al Muro. Con \"Heroes\", \"Beauty and the Beast\", \"V-2 Schneider\" y \"Sense of Doubt\", y Robert Fripp en la guitarra. Reedición de Parlophone prensada en Alemania. Sellado de fábrica.",
+    "description": "Álbum de David Bowie de 1977, el segundo de su trilogía berlinesa junto a Brian Eno y Tony Visconti, grabado en los estudios Hansa junto al Muro. Con \"Heroes\", \"Beauty and the Beast\", \"V-2 Schneider\" y \"Sense of Doubt\", y Robert Fripp en la guitarra. Reedición de 2025 de Parlophone en LP, prensada en Alemania, con inserto con letras y créditos y funda interior blanca con esquinas cortadas. Sellado de fábrica.",
     "images": [
       "/records/david-bowie-heroes/1.jpg",
       "/records/david-bowie-heroes/2.jpg",
@@ -5297,8 +5297,14 @@
     "editionDetails": {
       "label": "Parlophone",
       "country": "Alemania",
-      "barcode": "190295842840",
-      "specialEdition": "Reedición"
+      "barcode": "0190295842840",
+      "editionYear": 2025,
+      "discogsUrl": "https://www.discogs.com/release/36626881-David-Bowie-Heroes",
+      "specialEdition": "Reedición",
+      "extras": [
+        "Inserto con letras y créditos",
+        "Funda interior blanca con esquinas cortadas"
+      ]
     },
     "subgenres": [
       "Art Rock",
