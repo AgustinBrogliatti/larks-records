@@ -7,13 +7,18 @@ import { onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import { useCartStore } from '@/stores/cart'
 import { useSiteStore } from '@/stores/site'
+import { useStickerStockStore } from '@/stores/stickerStock'
 
 const cartStore = useCartStore()
 const route = useRoute()
 const siteStore = useSiteStore()
+const stickerStock = useStickerStockStore()
 
 // Lee si hay un cierre de compras programado (feria, evento) y lo mantiene al día.
-onMounted(() => siteStore.start())
+onMounted(() => {
+  siteStore.start()
+  stickerStock.fetch()
+})
 </script>
 
 <template>
@@ -42,6 +47,12 @@ onMounted(() => siteStore.start())
             class="hover:text-maroon [&.router-link-exact-active]:font-semibold [&.router-link-exact-active]:text-maroon"
           >
             Catálogo a Pedido
+          </RouterLink>
+          <RouterLink
+            to="/stickers"
+            class="hover:text-maroon [&.router-link-exact-active]:font-semibold [&.router-link-exact-active]:text-maroon"
+          >
+            Stickers
           </RouterLink>
           <RouterLink
             to="/carrito"

@@ -25,6 +25,14 @@ const checkoutStore = useCheckoutStore()
           <span>{{ item.quantity }}x {{ item.record.artist }} — {{ item.record.album }}</span>
           <span class="font-medium">$ {{ (item.record.price * item.quantity).toLocaleString('es-AR') }}</span>
         </li>
+        <li
+          v-for="line in checkoutStore.lastOrder.stickers"
+          :key="`${line.slug}-${line.gift}`"
+          class="flex items-center justify-between gap-4 py-3 text-sm"
+        >
+          <span>{{ line.quantity }}x Sticker {{ line.name }}{{ line.gift ? ' (regalo)' : '' }}</span>
+          <span class="font-medium">{{ line.gift ? 'Gratis' : `$ ${(line.unitPrice * line.quantity).toLocaleString('es-AR')}` }}</span>
+        </li>
       </ul>
       <div class="mt-3 flex justify-between text-sm text-neutral-500">
         <span>Subtotal</span>

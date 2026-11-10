@@ -44,6 +44,11 @@ const router = createRouter({
       component: () => import('@/views/PreOrderCatalogView.vue'),
     },
     {
+      path: '/stickers',
+      name: 'stickers',
+      component: () => import('@/views/StickersView.vue'),
+    },
+    {
       path: '/carrito',
       name: 'cart',
       component: () => import('@/views/CartView.vue'),

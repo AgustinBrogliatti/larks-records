@@ -26,7 +26,10 @@ interface OrderShipping {
 }
 
 interface OrderItemInput {
-  recordId: number
+  // null para los stickers: no son un disco del catálogo, no se reservan.
+  recordId: number | null
+  // Solo stickers: la base descuenta su stock al crear el pedido (tabla stickers).
+  stickerSlug?: string
   artist: string
   album: string
   unitPrice: number

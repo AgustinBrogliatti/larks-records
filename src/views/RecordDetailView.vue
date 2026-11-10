@@ -289,6 +289,9 @@ const editionRows = computed(() => {
             </button>
           </div>
           <p class="mt-3 text-sm text-neutral-500">
+            Con tu compra te llevás 1 <RouterLink to="/stickers" class="text-maroon underline hover:text-maroon-dark">sticker</RouterLink> gratis a elección.
+          </p>
+          <p class="mt-1 text-sm text-neutral-500">
             ¿Dudas antes de comprar?
             <button type="button" class="text-maroon underline hover:text-maroon-dark" @click="consultBeforeBuying">
               Consultanos por WhatsApp

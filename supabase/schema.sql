@@ -178,10 +178,27 @@ declare
   v_shipping_cost numeric := coalesce((p_shipping->>'cost')::numeric, 0);
   v_items jsonb;
   v_discos text;
+  v_sticker record;
 begin
   if store_is_closed() then
     raise exception 'store_closed';
   end if;
+
+  -- Stickers: se descuentan acá, al crear el pedido, así dos compradores no se llevan la misma
+  -- unidad. Si falta stock de alguno, se cancela todo el pedido (la función es una sola transacción).
+  for v_sticker in
+    select t.item->>'stickerSlug' as slug, sum((t.item->>'quantity')::integer) as qty
+    from jsonb_array_elements(p_items) as t(item)
+    where t.item->>'stickerSlug' is not null
+    group by 1
+    order by 1
+  loop
+    update stickers set stock = stock - v_sticker.qty
+    where slug = v_sticker.slug and stock >= v_sticker.qty;
+    if not found then
+      raise exception 'sticker_unavailable:%', v_sticker.slug;
+    end if;
+  end loop;
 
   select coalesce(sum((item->>'unitPrice')::numeric * (item->>'quantity')::integer), 0)
   into v_subtotal
@@ -191,6 +208,7 @@ begin
     coalesce(jsonb_agg(
       jsonb_build_object(
         'record_id', (t.item->>'recordId')::bigint,
+        'sticker_slug', t.item->>'stickerSlug',
         'artist', t.item->>'artist',
         'album', t.item->>'album',
         'unit_price', (t.item->>'unitPrice')::numeric,
@@ -264,6 +282,30 @@ begin
     where i.record_id = r.id;
   end if;
 
+  -- Stickers: ya se descontaron al crear el pedido. Al cancelarlo se devuelven al stock, y si un
+  -- pedido cancelado vuelve a pendiente/confirmado se vuelven a descontar.
+  if new.status = 'cancelado' then
+    update stickers s
+    set stock = s.stock + t.qty
+    from (
+      select i.sticker_slug, sum(i.quantity) as qty
+      from jsonb_to_recordset(new.items) as i(sticker_slug text, quantity integer)
+      where i.sticker_slug is not null
+      group by i.sticker_slug
+    ) t
+    where s.slug = t.sticker_slug;
+  elsif old.status = 'cancelado' then
+    update stickers s
+    set stock = greatest(s.stock - t.qty, 0)
+    from (
+      select i.sticker_slug, sum(i.quantity) as qty
+      from jsonb_to_recordset(new.items) as i(sticker_slug text, quantity integer)
+      where i.sticker_slug is not null
+      group by i.sticker_slug
+    ) t
+    where s.slug = t.sticker_slug;
+  end if;
+
   return new;
 end;
 $$;
@@ -273,3 +315,51 @@ after update of status on orders
 for each row
 when (new.status is distinct from old.status)
 execute function sync_records_on_order_status_change();
+
+-- Stock de stickers (ver migration_017_stickers.sql).
+create table if not exists stickers (
+  slug text primary key,
+  name text not null,
+  stock integer not null default 0 check (stock >= 0)
+);
+
+alter table stickers enable row level security;
+
+drop policy if exists "Public can read stickers" on stickers;
+create policy "Public can read stickers"
+  on stickers for select
+  using (true);
+
+-- Los 30 diseños con el stock de cada uno al 10/11/2026. No pisa el stock si la tabla ya tenía filas.
+insert into stickers (slug, name, stock) values
+  ('a-tribe-called-quest', 'A Tribe Called Quest', 5),
+  ('aphex-twin', 'Aphex Twin', 2),
+  ('boards-of-canada', 'Boards of Canada — Trans Canada Highway', 4),
+  ('can-ege-bamyasi', 'Can — Ege Bamyasi', 2),
+  ('chemical-brothers', 'The Chemical Brothers', 4),
+  ('cocteau-twins', 'Cocteau Twins', 3),
+  ('daft-punk', 'Daft Punk — Homework', 2),
+  ('godspeed-you-black-emperor', 'Godspeed You! Black Emperor — Lift Your Skinny Fists', 2),
+  ('gorillaz', 'Gorillaz', 4),
+  ('kraftwerk', 'Kraftwerk — Tour de France', 3),
+  ('loveless', 'My Bloody Valentine — Loveless', 4),
+  ('massive-attack', 'Massive Attack — Blue Lines', 3),
+  ('melvins-houdini', 'Melvins — Houdini', 4),
+  ('miles-davis-bitches-brew', 'Miles Davis — Bitches Brew', 3),
+  ('neu', 'Neu!', 3),
+  ('new-order-bizarre-love-triangle', 'New Order — Bizarre Love Triangle', 4),
+  ('primal-scream-screamadelica', 'Primal Scream — Screamadelica', 4),
+  ('radiohead', 'Radiohead', 3),
+  ('slowdive', 'Slowdive', 4),
+  ('smashing-pumpkins', 'The Smashing Pumpkins — Mellon Collie', 3),
+  ('sonic-youth', 'Sonic Youth', 3),
+  ('spiritualized', 'Spiritualized — Ladies and Gentlemen We Are Floating in Space', 4),
+  ('stereolab', 'Stereolab', 4),
+  ('stereolab-super-45', 'Stereolab — Super 45', 4),
+  ('stop-making-sense', 'Talking Heads — Stop Making Sense', 3),
+  ('tortoise-tnt', 'Tortoise — TNT', 5),
+  ('velvet-underground', 'The Velvet Underground', 3),
+  ('velvet-underground-banana', 'The Velvet Underground — Banana', 2),
+  ('warp', 'Warp Records', 2),
+  ('zappa', 'Frank Zappa', 4)
+on conflict (slug) do nothing;

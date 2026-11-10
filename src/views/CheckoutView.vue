@@ -10,6 +10,8 @@ import { reserveRecords } from '@/services/recordsService'
 import { buildUnavailableMessage, findUnavailableRecordIds } from '@/services/availability'
 import { createOrder } from '@/services/ordersService'
 import { isStoreClosedError } from '@/services/siteService'
+import { isStickerUnavailableError } from '@/services/stickersService'
+import { useStickerStockStore } from '@/stores/stickerStock'
 import { getCartWeightGrams, getShippingWeightTier } from '@/services/shipping'
 import { quoteShipping } from '@/services/correoService'
 import type { CorreoBranch, ShippingQuote } from '@/services/correoService'
@@ -21,9 +23,10 @@ const router = useRouter()
 const cartStore = useCartStore()
 const checkoutStore = useCheckoutStore()
 const siteStore = useSiteStore()
+const stickerStock = useStickerStockStore()
 
 onMounted(() => {
-  if (cartStore.items.length === 0) {
+  if (cartStore.isEmpty) {
     router.replace('/carrito')
   }
 })
@@ -32,7 +35,12 @@ onMounted(() => {
 // carrito. (Solo acá: cuando el carrito se vacía por falta de stock o al confirmar, el checkout sigue su curso.)
 function removeFromOrder(recordId: number) {
   cartStore.removeItem(recordId)
-  if (cartStore.items.length === 0) router.replace('/carrito')
+  if (cartStore.isEmpty) router.replace('/carrito')
+}
+
+function removeStickerFromOrder(slug: string) {
+  cartStore.removeSticker(slug)
+  if (cartStore.isEmpty) router.replace('/carrito')
 }
 
 interface ShippingOption {
@@ -245,10 +253,18 @@ async function copy(text: string, field: string) {
 }
 
 function buildWhatsAppMessage(): string {
-  const lines = cartStore.items.map(
-    (item) =>
-      `- ${item.quantity}x ${item.record.artist} - ${item.record.album} ($${item.record.price.toLocaleString('es-AR')} c/u)`,
-  )
+  const lines = [
+    ...cartStore.items.map(
+      (item) =>
+        `- ${item.quantity}x ${item.record.artist} - ${item.record.album} ($${item.record.price.toLocaleString('es-AR')} c/u)`,
+    ),
+    ...cartStore.stickerOrderLines.map((line) =>
+      line.gift
+        ? `- 1x Sticker ${line.name} (regalo)`
+        : `- ${line.quantity}x Sticker ${line.name} ($${line.unitPrice.toLocaleString('es-AR')} c/u)`,
+    ),
+    ...(cartStore.giftEligible && !cartStore.activeGiftSticker ? ['- 1x Sticker de regalo (a elección de Larks)'] : []),
+  ]
   return [
     'Hola! Quiero enviar el comprobante de mi compra en Larks Records.',
     '',
@@ -295,13 +311,27 @@ function handleUnavailable(unavailableIds: Set<number>) {
   reservationError.value = buildUnavailableMessage(names, cartStore.items.length > 0)
 }
 
+function stickerUnavailableMessage(names: string[]): string {
+  const list = names.length > 0 ? `: ${names.join(', ')}` : ''
+  return `Se agotaron stickers mientras completabas el pedido${list}. Ajustamos tu pedido — revisalo antes de continuar.`
+}
+
 async function confirmOrder() {
-  if (!canConfirm.value || isReserving.value || cartStore.items.length === 0) return
+  if (!canConfirm.value || isReserving.value || cartStore.isEmpty) return
 
   reservationError.value = null
   isReserving.value = true
 
   try {
+    // Stickers primero: si se agotó alguno se ajusta el carrito antes de reservar los discos.
+    await stickerStock.fetch()
+    const adjustedStickers = cartStore.clampStickersToStock()
+    if (adjustedStickers.length > 0) {
+      reservationError.value = stickerUnavailableMessage(adjustedStickers)
+      if (cartStore.isEmpty) router.replace('/carrito')
+      return
+    }
+
     const unavailableIds = await findUnavailableRecordIds(cartStore.items)
     if (unavailableIds.size > 0) {
       handleUnavailable(unavailableIds)
@@ -342,15 +372,32 @@ async function confirmOrder() {
           cost: shippingCost.value,
           weightGrams: cartWeightGrams.value,
         },
-        cartStore.items.map((item) => ({
-          recordId: item.record.id,
-          artist: item.record.artist,
-          album: item.record.album,
-          unitPrice: item.record.price,
-          quantity: item.quantity,
-        })),
+        [
+          ...cartStore.items.map((item) => ({
+            recordId: item.record.id,
+            artist: item.record.artist,
+            album: item.record.album,
+            unitPrice: item.record.price,
+            quantity: item.quantity,
+          })),
+          // Los stickers van sin recordId: no son discos del catálogo, no hay stock que descontar.
+          ...cartStore.stickerOrderLines.map((line) => ({
+            recordId: null,
+            artist: 'Sticker',
+            album: line.gift ? `${line.name} (regalo)` : line.name,
+            stickerSlug: line.slug,
+            unitPrice: line.unitPrice,
+            quantity: line.quantity,
+          })),
+          ...(cartStore.giftEligible && !cartStore.activeGiftSticker
+            ? [{ recordId: null, artist: 'Sticker', album: 'Regalo a elección de Larks', unitPrice: 0, quantity: 1 }]
+            : []),
+        ],
       )
     } catch (error) {
+      // Un pedido de solo stickers no reserva nada antes de llegar acá, así que acá es donde la base
+      // rechaza el pedido si la tienda se pausó mientras completabas los datos.
+      if (isStickerUnavailableError(error) || (cartStore.items.length === 0 && isStoreClosedError(error))) throw error
       // No bloquea la compra: el disco ya está reservado y el comprobante por
       // WhatsApp sigue siendo la confirmación real. Esto es solo el registro.
       console.error('No se pudo guardar el pedido en el registro de ventas', error)
@@ -359,7 +406,7 @@ async function confirmOrder() {
     const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(buildWhatsAppMessage())}`
     window.open(waUrl, '_blank', 'noopener,noreferrer')
 
-    checkoutStore.placeOrder(cartStore.items, cartStore.subtotal, shippingMethod.value, selectedShipping.value.label, shippingCost.value, {
+    checkoutStore.placeOrder(cartStore.items, cartStore.stickerOrderLines, cartStore.subtotal, shippingMethod.value, selectedShipping.value.label, shippingCost.value, {
       name: customerName.value,
       phone: customerPhone.value,
       email: customerEmail.value,
@@ -372,10 +419,16 @@ async function confirmOrder() {
     cartStore.clear()
     router.push('/gracias')
   } catch (error) {
-    // La tienda pudo cerrarse mientras completabas el pedido: la base rechaza la reserva.
-    reservationError.value = isStoreClosedError(error)
-      ? `Las compras se acaban de pausar. ${siteStore.detail}`
-      : 'No pudimos confirmar tu pedido. Volvé a intentar en un momento o comunicante con nosotros.'
+    if (isStickerUnavailableError(error)) {
+      // Se agotó entre el chequeo y la compra: se relee el stock y se ajusta el carrito.
+      await stickerStock.fetch()
+      reservationError.value = stickerUnavailableMessage(cartStore.clampStickersToStock())
+    } else {
+      // La tienda pudo cerrarse mientras completabas el pedido: la base rechaza la reserva.
+      reservationError.value = isStoreClosedError(error)
+        ? `Las compras se acaban de pausar. ${siteStore.detail}`
+        : 'No pudimos confirmar tu pedido. Volvé a intentar en un momento o comunicante con nosotros.'
+    }
   } finally {
     isReserving.value = false
   }
@@ -401,12 +454,15 @@ async function confirmOrder() {
       <div class="mt-3">
         <CheckoutSummary
           :items="cartStore.items"
+          :stickers="cartStore.stickerOrderLines"
+          :unchosen-gift="cartStore.giftEligible && !cartStore.activeGiftSticker"
           :subtotal="cartStore.subtotal"
           :shipping-label="selectedShipping.label"
           :shipping-cost="shippingCost"
           :shipping-pending="!!selectedShipping.pending"
           :total="total"
           @remove="removeFromOrder"
+          @remove-sticker="removeStickerFromOrder"
         />
       </div>
     </details>
@@ -673,12 +729,15 @@ async function confirmOrder() {
       <aside class="hidden lg:sticky lg:top-6 lg:block">
         <CheckoutSummary
           :items="cartStore.items"
+          :stickers="cartStore.stickerOrderLines"
+          :unchosen-gift="cartStore.giftEligible && !cartStore.activeGiftSticker"
           :subtotal="cartStore.subtotal"
           :shipping-label="selectedShipping.label"
           :shipping-cost="shippingCost"
           :shipping-pending="!!selectedShipping.pending"
           :total="total"
           @remove="removeFromOrder"
+          @remove-sticker="removeStickerFromOrder"
         />
       </aside>
     </div>

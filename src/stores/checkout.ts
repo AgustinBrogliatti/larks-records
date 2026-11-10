@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import type { VinylRecord } from '@/types/record'
+import type { StickerOrderLine } from '@/stores/cart'
 
 export type ShippingMethod = 'pickup-la-plata' | 'pickup-caba' | 'branch' | 'home'
 
@@ -21,6 +22,7 @@ interface CustomerInfo {
 
 interface Order {
   items: OrderItem[]
+  stickers: StickerOrderLine[]
   subtotal: number
   shippingMethod: ShippingMethod
   shippingLabel: string
@@ -42,6 +44,7 @@ export const useCheckoutStore = defineStore('checkout', {
   actions: {
     placeOrder(
       items: OrderItem[],
+      stickers: StickerOrderLine[],
       subtotal: number,
       shippingMethod: ShippingMethod,
       shippingLabel: string,
@@ -50,6 +53,7 @@ export const useCheckoutStore = defineStore('checkout', {
     ) {
       this.lastOrder = {
         items,
+        stickers,
         subtotal,
         shippingMethod,
         shippingLabel,
