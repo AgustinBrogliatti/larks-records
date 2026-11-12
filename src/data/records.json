@@ -5504,5 +5504,68 @@
       "Post Rock",
       "Ambient"
     ]
+  },
+  {
+    "id": 287,
+    "artist": "Thievery Corporation",
+    "album": "The Mirror Conspiracy",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2000,
+    "discCount": 2,
+    "description": "Segundo álbum de Thievery Corporation, de 2000, con \"Lebanese Blonde\", \"Air Batucada\", \"So Com Voce\" junto a Bebel Gilberto y \"The Hong Kong Triad\", un viaje entre downtempo, bossa nova y jazz. Reedición de 2022 de Primary Wave Music en doble LP con tapa gatefold. Sellado de fábrica.",
+    "images": [
+      "/records/thievery-corporation-the-mirror-conspiracy/1.jpg",
+      "/records/thievery-corporation-the-mirror-conspiracy/2.jpg",
+      "/records/thievery-corporation-the-mirror-conspiracy/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-12",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Primary Wave Music",
+      "country": "Europa",
+      "barcode": "792755850039",
+      "editionYear": 2022,
+      "discogsUrl": "https://www.discogs.com/release/25337914-Thievery-Corporation-The-Mirror-Conspiracy",
+      "specialEdition": "Reedición, tapa gatefold"
+    },
+    "subgenres": [
+      "Downtempo",
+      "Bossa Nova",
+      "Future Jazz"
+    ]
+  },
+  {
+    "id": 288,
+    "artist": "Thievery Corporation",
+    "album": "Saudade",
+    "price": 74000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2014,
+    "description": "Álbum de Thievery Corporation de 2014, un disco de bossa nova y sonidos de bandas sonoras, con voces de Lou Lou Ghelichkhani, Karina Zeviani y Elin Melgarejo, y temas como \"Décollage\", \"Firelight\" y \"Le Coeur\". Reedición de 2024 por los 10 años, en vinilo azul translúcido. Sellado de fábrica.",
+    "images": [
+      "/records/thievery-corporation-saudade/1.jpg",
+      "/records/thievery-corporation-saudade/2.jpg",
+      "/records/thievery-corporation-saudade/3.jpg",
+      "/records/thievery-corporation-saudade/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-12",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Eighteenth Street Lounge Music / Primary Wave Music",
+      "country": "Mundial",
+      "barcode": "792755858967",
+      "editionYear": 2024,
+      "discogsUrl": "https://www.discogs.com/release/30161165-Thievery-Corporation-Saudade",
+      "specialEdition": "Reedición 10° aniversario, vinilo azul translúcido"
+    },
+    "subgenres": [
+      "Bossa Nova",
+      "Downtempo"
+    ]
   }
 ]
