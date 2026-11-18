@@ -2687,32 +2687,29 @@
     "id": 86,
     "artist": "DJ Shadow",
     "album": "Endtroducing.....",
-    "price": 94000,
+    "price": 96000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1996,
-    "description": "Álbum debut de DJ Shadow, considerado el primer disco construido casi enteramente a partir de samples. Pieza fundacional del instrumental hip hop y el trip hop. Edición 25 aniversario masterizada a media velocidad en Abbey Road.",
+    "description": "Álbum debut de DJ Shadow, de 1996, considerado el primer disco construido casi enteramente a partir de samples y pieza fundacional del instrumental hip hop y el trip hop, con \"Building Steam with a Grain of Salt\", \"Midnight in a Perfect World\" y \"What Does Your Soul Look Like\". Edición de 2026 por el 30° aniversario, en doble LP remasterizado y masterizado a media velocidad en Abbey Road. Sellado de fábrica.",
     "images": [
       "/records/dj-shadow-endtroducing/1.jpg",
       "/records/dj-shadow-endtroducing/2.jpg",
-      "/records/dj-shadow-endtroducing/3.jpg"
+      "/records/dj-shadow-endtroducing/3.jpg",
+      "/records/dj-shadow-endtroducing/4.jpg",
+      "/records/dj-shadow-endtroducing/5.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-09-15",
-    "discCount": 2,
+    "createdAt": "2026-11-23",
     "stock": 1,
-    "preOrder": true,
+    "discCount": 2,
     "editionDetails": {
-      "editionYear": 2024,
-      "label": "Mo Wax / Island Records / [PIAS]",
-      "discogsUrl": "https://www.discogs.com/release/33496853-DJ-Shadow-Endtroducing",
-      "extras": [
-        "Obi strip"
-      ],
+      "label": "[PIAS] / Mo Wax",
       "country": "Europa",
-      "barcode": "5400863157159",
-      "isGatefold": true,
-      "specialEdition": "25th Anniversary Edition, masterizado a media velocidad en Abbey Road"
+      "barcode": "5400863210021",
+      "editionYear": 2026,
+      "discogsUrl": "https://www.discogs.com/release/38426100-DJ-Shadow-Endtroducing",
+      "specialEdition": "30° aniversario, masterizado a media velocidad en Abbey Road"
     },
     "subgenres": [
       "Instrumental Hip Hop",
@@ -5694,7 +5691,7 @@
     ],
     "featured": false,
     "createdAt": "2026-11-17",
-    "stock": 2,
+    "stock": 1,
     "editionDetails": {
       "label": "Island Records / UMe",
       "country": "US",
@@ -5707,6 +5704,144 @@
       "Trip Hop",
       "Downtempo",
       "Leftfield"
+    ]
+  },
+  {
+    "id": 293,
+    "artist": "Cocteau Twins",
+    "album": "Four Calendar Café",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Séptimo álbum de Cocteau Twins, de 1993, con \"Evangeline\", \"Bluebeard\", \"Oil of Angels\" y \"Know Who You Are at Every Age\". Reedición de 2024 de 4AD por el 30° aniversario, remasterizada por Robin Guthrie y con la primera edición prensada en Estados Unidos. Sellado de fábrica.",
+    "images": [
+      "/records/cocteau-twins-four-calendar-cafe/1.jpg",
+      "/records/cocteau-twins-four-calendar-cafe/2.jpg",
+      "/records/cocteau-twins-four-calendar-cafe/3.jpg",
+      "/records/cocteau-twins-four-calendar-cafe/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-23",
+    "stock": 0,
+    "editionDetails": {
+      "label": "4AD",
+      "country": "US",
+      "barcode": "191400061712",
+      "editionYear": 2024,
+      "discogsUrl": "https://www.discogs.com/release/29459938-Cocteau-Twins-Four-Calendar-Café",
+      "specialEdition": "Reedición, 30° aniversario, remasterizado por Robin Guthrie"
+    },
+    "subgenres": [
+      "Dream Pop",
+      "Alternative Rock",
+      "Ethereal"
+    ]
+  },
+  {
+    "id": 294,
+    "artist": "Bauhaus",
+    "album": "Mask",
+    "price": 79000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1981,
+    "description": "Segundo álbum de Bauhaus, de 1981, con \"Hair of the Dog\", \"Passion of Lovers\", \"Kick in the Eye\" y \"Mask\". Reedición de 2013 de Beggars Banquet en LP con tapa doble (gatefold). Sellado de fábrica.",
+    "images": [
+      "/records/bauhaus-mask/1.jpg",
+      "/records/bauhaus-mask/2.jpg",
+      "/records/bauhaus-mask/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-23",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Beggars Banquet",
+      "country": "Europa",
+      "barcode": "607618206116",
+      "editionYear": 2013,
+      "discogsUrl": "https://www.discogs.com/release/36463827-Bauhaus-Mask",
+      "specialEdition": "Reedición",
+      "isGatefold": true
+    },
+    "subgenres": [
+      "Goth Rock",
+      "Post-Punk",
+      "New Wave"
+    ]
+  },
+  {
+    "id": 295,
+    "artist": "David Sylvian",
+    "album": "Manafon",
+    "price": 90000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2009,
+    "description": "Álbum de David Sylvian, de 2009, de canciones abstractas e improvisadas, con \"The Rabbit Skinner\", \"Small Metal Gods\", \"The Greatest Living English Man\" y \"Manafon\". Reedición de 2022 de Samadhisound / UMC en doble LP de 180 gramos, por primera vez en este formato, con tapa doble (gatefold) y fundas interiores impresas con créditos y lista de temas. Sellado de fábrica.",
+    "images": [
+      "/records/david-sylvian-manafon/1.jpg",
+      "/records/david-sylvian-manafon/2.jpg",
+      "/records/david-sylvian-manafon/3.jpg",
+      "/records/david-sylvian-manafon/4.jpg",
+      "/records/david-sylvian-manafon/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-23",
+    "stock": 0,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Samadhisound / UMC",
+      "country": "Europa",
+      "barcode": "602438768769",
+      "editionYear": 2022,
+      "discogsUrl": "https://www.discogs.com/release/24380228-David-Sylvian-Manafon",
+      "specialEdition": "Reedición, 180 gramos",
+      "isGatefold": true,
+      "extras": [
+        "Fundas interiores impresas con créditos y lista de temas"
+      ]
+    },
+    "subgenres": [
+      "Ambient",
+      "Experimental",
+      "Abstract"
+    ]
+  },
+  {
+    "id": 296,
+    "artist": "The Gun Club",
+    "album": "Fire of Love",
+    "price": 67000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1981,
+    "description": "Álbum debut de The Gun Club, de 1981, mezcla de punk, blues y rockabilly, con \"Sex Beat\", \"She's Like Heroin to Me\", \"Preaching the Blues\" y \"For the Love of Ivy\". Reedición de 2025 de Blixa Sounds en LP, con funda interior a color. Sellado de fábrica.",
+    "images": [
+      "/records/the-gun-club-fire-of-love/1.jpg",
+      "/records/the-gun-club-fire-of-love/2.jpg",
+      "/records/the-gun-club-fire-of-love/3.jpg",
+      "/records/the-gun-club-fire-of-love/4.jpg",
+      "/records/the-gun-club-fire-of-love/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-11-23",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Blixa Sounds",
+      "country": "Mundial",
+      "barcode": "850947008979",
+      "editionYear": 2025,
+      "discogsUrl": "https://www.discogs.com/release/35944507-The-Gun-Club-Fire-Of-Love",
+      "specialEdition": "Reedición",
+      "extras": [
+        "Funda interior a color"
+      ]
+    },
+    "subgenres": [
+      "Punk",
+      "Psychobilly",
+      "Blues Rock"
     ]
   }
 ]
