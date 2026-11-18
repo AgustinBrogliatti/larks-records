@@ -1989,7 +1989,7 @@
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1967,
-    "description": "Disco debut de la Velvet Underground junto a Nico, producido por Andy Warhol, pieza fundacional del rock experimental y el art rock. Esta edición reproduce la icónica tapa de la banana despegable, 180 gramos con funda gatefold, e incluye el bonus track \"Chelsea Girls\".",
+    "description": "Disco debut de la Velvet Underground junto a Nico, producido por Andy Warhol, pieza fundacional del rock experimental y el art rock. Esta edición reproduce la icónica tapa de la banana despegable, 180 gramos con funda gatefold.",
     "images": [
       "/records/velvet-underground-nico/1.jpg",
       "/records/velvet-underground-nico/2.jpg",
@@ -2003,12 +2003,12 @@
     "comingSoon": true,
     "editionDetails": {
       "editionYear": 2008,
-      "label": "Vinyl Lovers",
-      "discogsUrl": "https://www.discogs.com/release/1839185",
-      "country": "Europa",
-      "barcode": "8013252900051",
+      "label": "Verve Records",
+      "discogsUrl": "https://www.discogs.com/release/1999562-The-Velvet-Underground-Nico-3-The-Velvet-Underground-Nico",
+      "country": "US",
+      "barcode": "042282329011",
       "isGatefold": true,
-      "specialEdition": "180 gramos, tapa con banana despegable de Andy Warhol, incluye el bonus track \"Chelsea Girls\""
+      "specialEdition": "Reedición, remasterizado, 180 gramos, tapa con banana despegable de Andy Warhol"
     },
     "subgenres": [
       "Art Rock",
