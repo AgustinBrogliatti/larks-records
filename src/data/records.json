@@ -371,7 +371,7 @@
     "id": 12,
     "artist": "Stereolab",
     "album": "Dots And Loops",
-    "price": 96000,
+    "price": 98000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1997,
@@ -468,7 +468,7 @@
     "id": 15,
     "artist": "Tortoise",
     "album": "Tortoise",
-    "price": 81400,
+    "price": 82000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1994,
@@ -689,7 +689,7 @@
     "id": 22,
     "artist": "Can",
     "album": "Future Days",
-    "price": 76500,
+    "price": 84000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1973,
@@ -754,29 +754,32 @@
     "id": 24,
     "artist": "Sonic Youth",
     "album": "Goo",
-    "price": 73000,
+    "price": 75000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1990,
-    "description": "Uno de los discos más accesibles de Sonic Youth, con \"Kool Thing\". Disponible a pedido.",
+    "description": "Sexto álbum de Sonic Youth, de 1990, con tapa ilustrada por Raymond Pettibon, con \"Kool Thing\" (con Chuck D en los coros), \"Dirty Boots\", \"Mary-Christ\" y \"Tunic (Song for Karen)\". Reedición de 2015 de DGC en LP. Sellado de fábrica.",
     "images": [
-      "/records/sonic-youth-goo/1.jpg"
+      "/records/sonic-youth-goo/1.jpg",
+      "/records/sonic-youth-goo/2.jpg",
+      "/records/sonic-youth-goo/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-08-05",
-    "preOrder": true,
     "subgenres": [
       "Noise Rock",
       "Indie Rock",
       "Experimental"
     ],
     "editionDetails": {
-      "editionYear": 2015,
       "label": "DGC",
-      "barcode": "B0023318-01",
-      "discogsUrl": "https://www.discogs.com/release/8169558-Sonic-Youth-Goo",
-      "country": "EU"
-    }
+      "country": "Europa",
+      "barcode": "602547349415",
+      "editionYear": 2015,
+      "discogsUrl": "https://www.discogs.com/release/15481542-Sonic-Youth-Goo",
+      "specialEdition": "Reedición"
+    },
+    "stock": 0
   },
   {
     "id": 25,
@@ -813,7 +816,7 @@
     "id": 26,
     "artist": "Massive Attack",
     "album": "Blue Lines",
-    "price": 74800,
+    "price": 80000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1991,
@@ -935,7 +938,7 @@
     "id": 30,
     "artist": "Radiohead",
     "album": "The Bends",
-    "price": 86000,
+    "price": 85000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1995,
@@ -1095,7 +1098,7 @@
     "id": 35,
     "artist": "Yo La Tengo",
     "album": "I Can Hear the Heart Beating as One",
-    "price": 90000,
+    "price": 92000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1997,
@@ -1315,7 +1318,7 @@
     "id": 42,
     "artist": "Wire",
     "album": "Chairs Missing",
-    "price": 78500,
+    "price": 80000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1978,
@@ -1347,7 +1350,7 @@
     "id": 43,
     "artist": "King Crimson",
     "album": "Red",
-    "price": 90000,
+    "price": 92000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1974,
@@ -1380,16 +1383,18 @@
     "id": 44,
     "artist": "Frank Zappa",
     "album": "Over-Nite Sensation",
-    "price": 78000,
+    "price": 82000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1973,
     "description": "Uno de los discos más populares de Frank Zappa, con \"Dinah-Moe Humm\" y \"Montana\". Sellado de fábrica.",
     "images": [
-      "/records/zappa-over-nite/1.jpg"
+      "/records/zappa-over-nite/1.jpg",
+      "/records/zappa-over-nite/2.jpg",
+      "/records/zappa-over-nite/3.jpg"
     ],
     "featured": false,
-    "createdAt": "2026-08-05",
+    "createdAt": "2026-12-06",
     "stock": 1,
     "editionDetails": {
       "editionYear": 2013,
@@ -1403,7 +1408,6 @@
         "Póster desplegable de 24x12\""
       ]
     },
-    "preOrder": true,
     "subgenres": [
       "Fusion",
       "Hard Rock"
@@ -1448,7 +1452,7 @@
     "id": 46,
     "artist": "Boris",
     "album": "Pink",
-    "price": 102000,
+    "price": 94000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 2005,
@@ -1570,7 +1574,7 @@
     "id": 50,
     "artist": "Miles Davis",
     "album": "Kind Of Blue",
-    "price": 80000,
+    "price": 75000,
     "condition": "Nuevo",
     "genre": "Jazz",
     "year": 1959,
@@ -1694,7 +1698,7 @@
     "id": 54,
     "artist": "Portishead",
     "album": "Dummy",
-    "price": 80000,
+    "price": 88000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1994,
@@ -1993,7 +1997,7 @@
     "id": 63,
     "artist": "The Velvet Underground",
     "album": "The Velvet Underground & Nico",
-    "price": 79000,
+    "price": 80000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1967,
@@ -2379,7 +2383,7 @@
     "id": 75,
     "artist": "Gang Of Four",
     "album": "Solid Gold",
-    "price": 78000,
+    "price": 75000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1981,
@@ -2441,7 +2445,7 @@
     "id": 78,
     "artist": "Gorillaz",
     "album": "Gorillaz",
-    "price": 90000,
+    "price": 92000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 2001,
@@ -2688,7 +2692,7 @@
     "id": 86,
     "artist": "DJ Shadow",
     "album": "Endtroducing.....",
-    "price": 96000,
+    "price": 99000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1996,
@@ -3608,7 +3612,7 @@
     "id": 229,
     "artist": "New Order",
     "album": "Substance",
-    "price": 92000,
+    "price": 90000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1987,
@@ -3708,7 +3712,7 @@
     "id": 232,
     "artist": "Tame Impala",
     "album": "Currents",
-    "price": 85000,
+    "price": 86000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 2015,
@@ -3813,7 +3817,7 @@
     "id": 235,
     "artist": "Slowdive",
     "album": "Souvlaki",
-    "price": 76000,
+    "price": 80000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1993,
@@ -4110,7 +4114,7 @@
     "id": 245,
     "artist": "Neutral Milk Hotel",
     "album": "In the Aeroplane Over the Sea",
-    "price": 70000,
+    "price": 73000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1998,
@@ -4309,7 +4313,7 @@
     "id": 251,
     "artist": "David Bowie",
     "album": "Station to Station",
-    "price": 84000,
+    "price": 80000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1976,
@@ -4410,7 +4414,7 @@
     "id": 254,
     "artist": "Daft Punk",
     "album": "Discovery",
-    "price": 96000,
+    "price": 92000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 2001,
@@ -4589,7 +4593,7 @@
     "id": 259,
     "artist": "Sonic Youth",
     "album": "Murray Street",
-    "price": 70000,
+    "price": 72000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 2002,
@@ -4929,7 +4933,7 @@
     "id": 269,
     "artist": "Talking Heads",
     "album": "Talking Heads: 77",
-    "price": 66500,
+    "price": 65000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1977,
@@ -4993,7 +4997,7 @@
     "id": 271,
     "artist": "Fela Kuti",
     "album": "Zombie",
-    "price": 80000,
+    "price": 85000,
     "condition": "Nuevo",
     "genre": "Funk",
     "year": 1976,
@@ -5094,7 +5098,7 @@
     "id": 274,
     "artist": "Nick Cave & The Bad Seeds",
     "album": "The Boatman's Call",
-    "price": 80000,
+    "price": 82000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1997,
@@ -5258,7 +5262,7 @@
     "id": 279,
     "artist": "Yo La Tengo",
     "album": "And Then Nothing Turned Itself Inside-Out",
-    "price": 88000,
+    "price": 96000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 2000,
@@ -5395,7 +5399,7 @@
     "id": 283,
     "artist": "Elliott Smith",
     "album": "XO",
-    "price": 80000,
+    "price": 82000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1998,
@@ -5652,7 +5656,7 @@
     "id": 291,
     "artist": "The Prodigy",
     "album": "The Fat of the Land",
-    "price": 98000,
+    "price": 95000,
     "condition": "Nuevo",
     "genre": "Electrónica",
     "year": 1997,
@@ -5750,7 +5754,7 @@
     "id": 294,
     "artist": "Bauhaus",
     "album": "Mask",
-    "price": 79000,
+    "price": 82000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1981,
@@ -5820,7 +5824,7 @@
     "id": 296,
     "artist": "The Gun Club",
     "album": "Fire of Love",
-    "price": 67000,
+    "price": 65000,
     "condition": "Nuevo",
     "genre": "Rock",
     "year": 1981,
@@ -5850,6 +5854,380 @@
       "Punk",
       "Psychobilly",
       "Blues Rock"
+    ]
+  },
+  {
+    "id": 297,
+    "artist": "Alice In Chains",
+    "album": "Jar of Flies",
+    "price": 72000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1994,
+    "description": "EP de Alice In Chains, de 1994, el primer EP en debutar en el primer puesto del Billboard 200, con \"No Excuses\", \"I Stay Away\", \"Nutshell\" y \"Rotten Apple\". Reedición de 2024 de Columbia / Legacy, remasterizada y prensada en United Record Pressing. Sellado de fábrica.",
+    "images": [
+      "/records/alice-in-chains-jar-of-flies/1.jpg",
+      "/records/alice-in-chains-jar-of-flies/2.jpg",
+      "/records/alice-in-chains-jar-of-flies/3.jpg",
+      "/records/alice-in-chains-jar-of-flies/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 2,
+    "editionDetails": {
+      "label": "Columbia / Legacy",
+      "country": "US",
+      "barcode": "196588003714",
+      "editionYear": 2024,
+      "discogsUrl": "https://www.discogs.com/release/30106898-Alice-In-Chains-Jar-Of-Flies",
+      "specialEdition": "Reedición, remasterizado, prensado en United Record Pressing"
+    },
+    "subgenres": [
+      "Grunge",
+      "Alternative Rock"
+    ]
+  },
+  {
+    "id": 298,
+    "artist": "Aphex Twin",
+    "album": "Drukqs",
+    "price": 154000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2001,
+    "description": "Álbum doble de Aphex Twin, de 2001, que alterna piezas de piano preparado con IDM y drum n bass, con \"Avril 14th\", \"Jynweythek Ylow\" y \"Taking Control\". Reedición de 2026 de Warp en cuatro LP (dos a 45 RPM y dos a 33 ⅓ RPM), con tapa doble (gatefold) y fundas interiores de papel negro. Sellado de fábrica.",
+    "images": [
+      "/records/aphex-twin-drukqs/1.jpg",
+      "/records/aphex-twin-drukqs/2.jpg",
+      "/records/aphex-twin-drukqs/3.jpg",
+      "/records/aphex-twin-drukqs/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 1,
+    "discCount": 4,
+    "editionDetails": {
+      "label": "Warp Records",
+      "country": "Mundial",
+      "barcode": "5056818810046",
+      "editionYear": 2026,
+      "discogsUrl": "https://www.discogs.com/release/38946505-Aphex-Twin-Drukqs",
+      "specialEdition": "Reedición, 4 LP (2 a 45 RPM y 2 a 33 ⅓ RPM)",
+      "isGatefold": true,
+      "extras": [
+        "Fundas interiores de papel negro"
+      ]
+    },
+    "subgenres": [
+      "IDM",
+      "Experimental",
+      "Drum n Bass"
+    ]
+  },
+  {
+    "id": 299,
+    "artist": "Björk",
+    "album": "Homogenic",
+    "price": 88000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1997,
+    "description": "Tercer álbum de Björk, de 1997, producido junto a Mark Bell, con \"Jóga\", \"Bachelorette\", \"Hunter\" y \"All Is Full of Love\". Reedición de 2015 de One Little Indian en LP de 180 gramos, con funda interior impresa. Sellado de fábrica.",
+    "images": [
+      "/records/bjork-homogenic/1.jpg",
+      "/records/bjork-homogenic/2.jpg",
+      "/records/bjork-homogenic/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 1,
+    "editionDetails": {
+      "label": "One Little Indian",
+      "country": "UK",
+      "barcode": "5016958032913",
+      "editionYear": 2015,
+      "discogsUrl": "https://www.discogs.com/release/19212076-Björk-Homogenic",
+      "specialEdition": "Reedición, 180 gramos",
+      "extras": [
+        "Funda interior impresa"
+      ]
+    },
+    "subgenres": [
+      "IDM",
+      "Synth-pop"
+    ]
+  },
+  {
+    "id": 300,
+    "artist": "Björk",
+    "album": "Post",
+    "price": 86000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1995,
+    "description": "Segundo álbum de Björk, de 1995, con \"Army of Me\", \"Hyper-Ballad\", \"Isobel\" y \"It's Oh So Quiet\". Reedición de 2022 de One Little Independent en LP de 180 gramos, negro estándar. Sellado de fábrica.",
+    "images": [
+      "/records/bjork-post/1.jpg",
+      "/records/bjork-post/2.jpg",
+      "/records/bjork-post/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 3,
+    "editionDetails": {
+      "label": "One Little Independent",
+      "country": "UK",
+      "barcode": "5016958041618",
+      "editionYear": 2022,
+      "discogsUrl": "https://www.discogs.com/release/26232848-Björk-Post",
+      "specialEdition": "Reedición, 180 gramos"
+    },
+    "subgenres": [
+      "Trip Hop",
+      "Downtempo",
+      "Synth-pop"
+    ]
+  },
+  {
+    "id": 301,
+    "artist": "Black Country, New Road",
+    "album": "Ants From Up There",
+    "price": 92000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2022,
+    "description": "Segundo álbum de Black Country, New Road, de 2022, el último con Isaac Wood en la voz, con \"Concorde\", \"Bread Song\", \"Chaos Space Marine\" y \"Basketball Shoes\". Doble LP de 140 gramos en tapa doble (gatefold), con fundas interiores de papel negro y libreto de 20 páginas con letras. Sellado de fábrica.",
+    "images": [
+      "/records/black-country-new-road-ants-from-up-there/1.jpg",
+      "/records/black-country-new-road-ants-from-up-there/2.jpg",
+      "/records/black-country-new-road-ants-from-up-there/3.jpg",
+      "/records/black-country-new-road-ants-from-up-there/4.jpg",
+      "/records/black-country-new-road-ants-from-up-there/5.jpg",
+      "/records/black-country-new-road-ants-from-up-there/6.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Ninja Tune",
+      "country": "UK",
+      "barcode": "5054429151428",
+      "editionYear": 2022,
+      "discogsUrl": "https://www.discogs.com/release/21933142-Black-Country-New-Road-Ants-From-Up-There",
+      "specialEdition": "Doble LP, 140 gramos",
+      "isGatefold": true,
+      "extras": [
+        "Libreto de 20 páginas con letras",
+        "Fundas interiores de papel negro"
+      ]
+    },
+    "subgenres": [
+      "Art Rock",
+      "Post-Rock",
+      "Alternative Rock"
+    ]
+  },
+  {
+    "id": 302,
+    "artist": "Boris",
+    "album": "Dronevil -Example-",
+    "price": 94000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2005,
+    "description": "Álbum de Boris, de 2005, de drone y ambient pesado, con \"Loose x Red\" y \"Giddiness Throne x Evil Wave Form\". Reedición de 2025 de Relapse Records por el 20° aniversario, en doble LP de vinilo gris metálico jaspeado (Gun Metal Gray Marble). Sellado de fábrica.",
+    "images": [
+      "/records/boris-dronevil/1.jpg",
+      "/records/boris-dronevil/2.jpg",
+      "/records/boris-dronevil/3.jpg",
+      "/records/boris-dronevil/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Relapse Records",
+      "country": "US",
+      "barcode": "781676761913",
+      "editionYear": 2025,
+      "discogsUrl": "https://www.discogs.com/release/35412835-Boris-Dronevil-Example-",
+      "specialEdition": "Reedición, 20° aniversario, doble LP, Gun Metal Gray Marble"
+    },
+    "subgenres": [
+      "Drone",
+      "Doom Metal",
+      "Dark Ambient"
+    ]
+  },
+  {
+    "id": 303,
+    "artist": "The Gun Club",
+    "album": "Miami",
+    "price": 65000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1982,
+    "description": "Segundo álbum de The Gun Club, de 1982, producido por Chris Stein de Blondie, con \"Carry Home\", \"Like Calling Up Thunder\", \"Run Through the Jungle\" y \"Sleeping in Blood City\". Reedición remasterizada de 2026 de Blixa Sounds en LP, con sticker amarillo en la tapa y letras impresas. Sellado de fábrica.",
+    "images": [
+      "/records/the-gun-club-miami/1.jpg",
+      "/records/the-gun-club-miami/2.jpg",
+      "/records/the-gun-club-miami/3.jpg",
+      "/records/the-gun-club-miami/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 2,
+    "editionDetails": {
+      "label": "Blixa Sounds",
+      "country": "US",
+      "barcode": "850947008986",
+      "editionYear": 2026,
+      "discogsUrl": "https://www.discogs.com/release/37788825-The-Gun-Club-Miami",
+      "specialEdition": "Reedición, remasterizado",
+      "extras": [
+        "Letras impresas"
+      ]
+    },
+    "subgenres": [
+      "Punk",
+      "Psychobilly",
+      "Blues Rock"
+    ]
+  },
+  {
+    "id": 304,
+    "artist": "PJ Harvey",
+    "album": "Is This Desire?",
+    "price": 78000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1998,
+    "description": "Cuarto álbum de estudio de PJ Harvey, de 1998, producido por Flood, Head y la propia Harvey, con \"A Perfect Day Elise\", \"The Wind\", \"Angelene\" y \"Electric Light\". Reedición de 2021 de Island Records en LP de 180 gramos, con funda interior impresa con letras y créditos. Sellado de fábrica.",
+    "images": [
+      "/records/pj-harvey-is-this-desire/1.jpg",
+      "/records/pj-harvey-is-this-desire/2.jpg",
+      "/records/pj-harvey-is-this-desire/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Island Records",
+      "country": "Mundial",
+      "barcode": "602508985287",
+      "editionYear": 2021,
+      "discogsUrl": "https://www.discogs.com/release/17061660-P-J-Harvey-Is-This-Desire",
+      "specialEdition": "Reedición, 180 gramos",
+      "extras": [
+        "Funda interior impresa con letras y créditos"
+      ]
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Art Rock"
+    ]
+  },
+  {
+    "id": 305,
+    "artist": "Polvo",
+    "album": "Today's Active Lifestyles",
+    "price": 74000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1993,
+    "description": "Álbum debut de Polvo, de 1993, pieza clave del math rock y el indie rock de Chapel Hill, con \"Thermal Treasure\", \"Lazy Comet\", \"My Kimono\" y \"Tilebreaker\". Reedición de 2020 de Merge Records en LP, con arte renovado y fotos inéditas del archivo de la banda, y código de descarga. Sellado de fábrica.",
+    "images": [
+      "/records/polvo-todays-active-lifestyles/1.jpg",
+      "/records/polvo-todays-active-lifestyles/2.jpg",
+      "/records/polvo-todays-active-lifestyles/3.jpg",
+      "/records/polvo-todays-active-lifestyles/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Merge Records",
+      "country": "US",
+      "barcode": "673855004006",
+      "editionYear": 2020,
+      "discogsUrl": "https://www.discogs.com/release/14994021-Polvo-Todays-Active-Lifestyles",
+      "specialEdition": "Reedición, arte renovado",
+      "extras": [
+        "Código de descarga"
+      ]
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Math Rock"
+    ]
+  },
+  {
+    "id": 306,
+    "artist": "Television",
+    "album": "Marquee Moon",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1977,
+    "description": "Álbum debut de Television, de 1977, con las guitarras entrelazadas de Tom Verlaine y Richard Lloyd, con \"See No Evil\", \"Venus\", \"Marquee Moon\" y \"Prove It\". Reedición de 2022 de Elektra / Rhino en LP de 180 gramos, con funda interior impresa con letras y foto de la banda. Sellado de fábrica.",
+    "images": [
+      "/records/television-marquee-moon/1.jpg",
+      "/records/television-marquee-moon/2.jpg",
+      "/records/television-marquee-moon/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 3,
+    "editionDetails": {
+      "label": "Elektra / Rhino",
+      "country": "Europa",
+      "barcode": "081227971588",
+      "editionYear": 2022,
+      "discogsUrl": "https://www.discogs.com/release/26144759-Television-Marquee-Moon",
+      "specialEdition": "Reedición, 180 gramos",
+      "extras": [
+        "Funda interior impresa con letras y foto de la banda"
+      ]
+    },
+    "subgenres": [
+      "New Wave",
+      "Alternative Rock",
+      "Post-Punk"
+    ]
+  },
+  {
+    "id": 307,
+    "artist": "This Heat",
+    "album": "Health & Efficiency",
+    "price": 65000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1980,
+    "description": "EP de This Heat, de 1980, con \"Health and Efficiency\" y \"Graphic / Varispeed\". Reedición de 2026 de Superior Viaduct en 12\" a 45 RPM. Sellado de fábrica.",
+    "images": [
+      "/records/this-heat-health-and-efficiency/1.jpg",
+      "/records/this-heat-health-and-efficiency/2.jpg",
+      "/records/this-heat-health-and-efficiency/3.jpg",
+      "/records/this-heat-health-and-efficiency/4.jpg",
+      "/records/this-heat-health-and-efficiency/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-06",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Superior Viaduct",
+      "country": "US",
+      "barcode": "850051035151",
+      "editionYear": 2026,
+      "discogsUrl": "https://www.discogs.com/release/38714799-This-Heat-Health-And-Efficiency",
+      "specialEdition": "Reedición, EP de 12\" a 45 RPM"
+    },
+    "subgenres": [
+      "Art Rock",
+      "Experimental",
+      "Post-Punk"
     ]
   }
 ]
