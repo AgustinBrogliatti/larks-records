@@ -5936,8 +5936,7 @@
     "images": [
       "/records/bjork-homogenic/1.jpg",
       "/records/bjork-homogenic/2.jpg",
-      "/records/bjork-homogenic/3.jpg",
-      "/records/bjork-homogenic/4.jpg"
+      "/records/bjork-homogenic/3.jpg"
     ],
     "featured": false,
     "createdAt": "2026-12-06",
@@ -5970,7 +5969,8 @@
     "images": [
       "/records/bjork-post/1.jpg",
       "/records/bjork-post/2.jpg",
-      "/records/bjork-post/3.jpg"
+      "/records/bjork-post/3.jpg",
+      "/records/bjork-post/4.jpg"
     ],
     "featured": false,
     "createdAt": "2026-12-06",
