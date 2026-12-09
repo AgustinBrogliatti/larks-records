@@ -6229,5 +6229,204 @@
       "Experimental",
       "Post-Punk"
     ]
+  },
+  {
+    "id": 308,
+    "artist": "Aphex Twin",
+    "album": "Classics",
+    "price": 99000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1995,
+    "description": "Compilado de Aphex Twin, de 1995, que reúne sus primeros singles para R&S, con \"Digeridoo\", \"Flaphead\", \"Polynomial-C\" y \"Analogue Bubblebath\". Reedición remasterizada de 2025 de R&S Records en doble LP, con hoja de stickers con las portadas de los singles \"Digeridoo\" y \"Xylem Tube\". Sellado de fábrica.",
+    "images": [
+      "/records/aphex-twin-classics/1.jpg",
+      "/records/aphex-twin-classics/2.jpg",
+      "/records/aphex-twin-classics/3.jpg",
+      "/records/aphex-twin-classics/4.jpg",
+      "/records/aphex-twin-classics/5.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-09",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "R&S Records",
+      "country": "Bélgica",
+      "barcode": "5055274710976",
+      "editionYear": 2025,
+      "discogsUrl": "https://www.discogs.com/release/35303365-The-Aphex-Twin-Classics",
+      "specialEdition": "Reedición, remasterizado, doble LP",
+      "extras": [
+        "Hoja de stickers con las portadas de los singles Digeridoo y Xylem Tube"
+      ]
+    },
+    "subgenres": [
+      "IDM",
+      "Techno",
+      "Experimental"
+    ]
+  },
+  {
+    "id": 309,
+    "artist": "Autechre",
+    "album": "Quaristice",
+    "price": 104000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2008,
+    "description": "Álbum de Autechre, de 2008, formado por 20 piezas cortas entre el glitch, el IDM y el ambient, con \"Altibzz\", \"Plyphon\", \"Rale\" y \"Steels\". Reedición de 2025 de Warp Records en doble LP, con diseño de The Designers Republic. Sellado de fábrica.",
+    "images": [
+      "/records/autechre-quaristice/1.jpg",
+      "/records/autechre-quaristice/2.jpg",
+      "/records/autechre-quaristice/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-09",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Warp Records",
+      "country": "Europa",
+      "barcode": "5056818803093",
+      "editionYear": 2025,
+      "discogsUrl": "https://www.discogs.com/release/35012846-Autechre-Quaristice",
+      "specialEdition": "Reedición, doble LP"
+    },
+    "subgenres": [
+      "IDM",
+      "Experimental",
+      "Ambient"
+    ]
+  },
+  {
+    "id": 310,
+    "artist": "Beach House",
+    "album": "Depression Cherry",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2015,
+    "description": "Álbum de Beach House, de 2015, de dream pop, con \"Levitation\", \"Sparks\", \"Space Song\" y \"Wildflower\". Reedición de 2024 de Sub Pop en LP negro, con tapa de papel metalizado (metallic foil jacket). Sellado de fábrica.",
+    "images": [
+      "/records/beach-house-depression-cherry/1.jpg",
+      "/records/beach-house-depression-cherry/2.jpg",
+      "/records/beach-house-depression-cherry/3.jpg",
+      "/records/beach-house-depression-cherry/4.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-09",
+    "stock": 3,
+    "editionDetails": {
+      "label": "Sub Pop",
+      "country": "EE.UU.",
+      "barcode": "098787112214",
+      "editionYear": 2024,
+      "discogsUrl": "https://www.discogs.com/release/34229752-Beach-House-Depression-Cherry",
+      "specialEdition": "Reedición, vinilo negro, tapa metalizada"
+    },
+    "subgenres": [
+      "Dream Pop",
+      "Indie Pop",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 311,
+    "artist": "David Bowie",
+    "album": "Blackstar",
+    "price": 72000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2016,
+    "description": "Último álbum de David Bowie, de 2016, publicado dos días antes de su muerte, con \"★ (Blackstar)\", \"Lazarus\", \"Dollar Days\" y \"I Can't Give Everything Away\". Reedición de 2026 de Parlophone en LP negro de 180 gramos, con tapa negra mate y libreto. Sellado de fábrica.",
+    "images": [
+      "/records/david-bowie-blackstar/1.jpg",
+      "/records/david-bowie-blackstar/2.jpg",
+      "/records/david-bowie-blackstar/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-09",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Parlophone / ISO Records",
+      "country": "Mundial",
+      "barcode": "5021732397669",
+      "editionYear": 2026,
+      "discogsUrl": "https://www.discogs.com/release/37956252-David-Bowie--Blackstar",
+      "specialEdition": "Reedición, 180 gramos, tapa negra mate",
+      "extras": [
+        "Libreto"
+      ]
+    },
+    "subgenres": [
+      "Art Rock",
+      "Experimental",
+      "Jazz-Rock"
+    ]
+  },
+  {
+    "id": 312,
+    "artist": "Burial",
+    "album": "Antidawn",
+    "price": 65000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2022,
+    "description": "EP de Burial, de 2022, de 43 minutos en cinco piezas de ambient y collage sonoro, con \"Strange Neighbourhood\", \"Antidawn\", \"Shadow Paradise\" y \"New Love\". Edición de Hyperdub en LP, con código de descarga. Sellado de fábrica.",
+    "images": [
+      "/records/burial-antidawn/1.jpg",
+      "/records/burial-antidawn/2.jpg",
+      "/records/burial-antidawn/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-09",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Hyperdub",
+      "country": "Reino Unido",
+      "barcode": "5056321637680",
+      "editionYear": 2022,
+      "discogsUrl": "https://www.discogs.com/release/21746524-Burial-Antidawn",
+      "specialEdition": "LP / EP",
+      "extras": [
+        "Código de descarga"
+      ]
+    },
+    "subgenres": [
+      "Ambient",
+      "Abstract",
+      "Experimental"
+    ]
+  },
+  {
+    "id": 313,
+    "artist": "Talk Talk",
+    "album": "The Colour of Spring",
+    "price": 75000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1986,
+    "description": "Tercer álbum de Talk Talk, de 1986, el del giro hacia el art rock, con \"Happiness Is Easy\", \"I Don't Believe in You\", \"Life's What You Make It\" y \"April 5th\". Reedición de 2026 de Parlophone en LP, 40° aniversario, cortada en half-speed por Matt Colton en Metropolis Studios. Sellado de fábrica.",
+    "images": [
+      "/records/talk-talk-the-colour-of-spring/1.jpg",
+      "/records/talk-talk-the-colour-of-spring/2.jpg",
+      "/records/talk-talk-the-colour-of-spring/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-09",
+    "stock": 2,
+    "editionDetails": {
+      "label": "Parlophone",
+      "country": "Mundial",
+      "barcode": "5026854610610",
+      "editionYear": 2026,
+      "discogsUrl": "https://www.discogs.com/release/38094051-Talk-Talk-The-Colour-Of-Spring-",
+      "specialEdition": "Reedición, remasterizado, 40° aniversario, half-speed master"
+    },
+    "subgenres": [
+      "Art Rock",
+      "Art Pop"
+    ]
   }
 ]
