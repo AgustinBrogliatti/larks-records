@@ -49,6 +49,11 @@ const router = createRouter({
       component: () => import('@/views/StickersView.vue'),
     },
     {
+      path: '/cotizar-envio',
+      name: 'shipping-quote',
+      component: () => import('@/views/ShippingQuoteView.vue'),
+    },
+    {
       path: '/carrito',
       name: 'cart',
       component: () => import('@/views/CartView.vue'),

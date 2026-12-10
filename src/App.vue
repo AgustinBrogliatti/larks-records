@@ -29,7 +29,7 @@ onMounted(() => {
           <img src="/logo.png" alt="Larks Records" class="h-16 w-auto" />
         </RouterLink>
         <SearchBar class="order-3 w-full sm:order-2 sm:w-auto sm:flex-1" />
-        <div class="order-2 flex gap-6 text-sm sm:order-3">
+        <div class="order-2 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm sm:order-3">
           <RouterLink
             to="/"
             class="hover:text-maroon [&.router-link-exact-active]:font-semibold [&.router-link-exact-active]:text-maroon"
@@ -53,6 +53,12 @@ onMounted(() => {
             class="hover:text-maroon [&.router-link-exact-active]:font-semibold [&.router-link-exact-active]:text-maroon"
           >
             Stickers
+          </RouterLink>
+          <RouterLink
+            to="/cotizar-envio"
+            class="hover:text-maroon [&.router-link-exact-active]:font-semibold [&.router-link-exact-active]:text-maroon"
+          >
+            Cotizar envío
           </RouterLink>
           <RouterLink
             to="/carrito"

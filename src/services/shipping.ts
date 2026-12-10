@@ -39,8 +39,17 @@ export function getShippingWeightTier(items: { record: VinylRecord; quantity: nu
  * ver arriba) y desde 4 discos +200g por cada uno (4 = 1200g, 5 = 1400g...).
  */
 export function getCartWeightGrams(items: { record: VinylRecord; quantity: number }[]): number {
-  const discs = getCartTotalDiscs(items)
+  return getWeightGramsForDiscs(getCartTotalDiscs(items))
+}
+
+/** Peso del paquete para una cantidad de discos físicos (ver getCartWeightGrams). */
+export function getWeightGramsForDiscs(discs: number): number {
   if (discs <= 1) return 800
   if (discs <= 3) return 1000
   return 400 + 200 * discs
+}
+
+/** Tarifa fija de respaldo (src/config/store.ts) cuando Correo no cotiza: tramo liviano hasta 1 kg. */
+export function isHeavyWeight(weightGrams: number): boolean {
+  return weightGrams > 1000
 }

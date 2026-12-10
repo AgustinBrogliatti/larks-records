@@ -7,6 +7,9 @@ import { useSiteStore } from '@/stores/site'
 import { getFormatLabel, getStock, isLastUnit, isOnSale, isReserved, isSoldOut } from '@/types/record'
 import type { VinylRecord } from '@/types/record'
 import { STORE_CONFIG } from '@/config/store'
+import { getCartWeightGrams } from '@/services/shipping'
+import ShippingQuoter from '@/components/ShippingQuoter.vue'
+import ZoomImage from '@/components/ZoomImage.vue'
 
 const props = defineProps<{ id: number }>()
 
@@ -30,6 +33,11 @@ const isComingSoon = computed(() => record.value?.comingSoon === true)
 // El tope es el stock total del disco, no lo que ya tengas en el carrito:
 // tener el disco en tu carrito no lo deja "sin stock" para vos.
 const maxAddable = computed(() => (record.value ? getStock(record.value) : 0))
+// Peso para cotizar el envío de este disco (por la cantidad elegida); el envío del pedido completo se
+// cotiza en el checkout.
+const quoteWeightGrams = computed(() =>
+  record.value ? getCartWeightGrams([{ record: record.value, quantity: Math.max(1, quantity.value) }]) : 800,
+)
 
 function addToCart() {
   if (!record.value || soldOut.value || reserved.value || siteStore.isClosed) return
@@ -149,11 +157,7 @@ const editionRows = computed(() => {
 
     <div v-else-if="record" class="grid gap-10 md:grid-cols-2">
       <div class="min-w-0">
-        <img
-          :src="record.images[activeImage]"
-          :alt="`${record.artist} - ${record.album}`"
-          class="aspect-square w-full rounded object-cover"
-        />
+        <ZoomImage :src="record.images[activeImage]" :alt="`${record.artist} - ${record.album}`" />
         <div v-if="record.images.length > 1" class="mt-3 flex flex-wrap gap-3">
           <button
             v-for="(image, index) in record.images"
@@ -298,6 +302,8 @@ const editionRows = computed(() => {
             </button>
           </p>
         </div>
+
+        <ShippingQuoter v-if="!isPreOrder && !isComingSoon && !soldOut" class="mt-6" :weight-grams="quoteWeightGrams" compact />
 
         <p class="mt-6 leading-relaxed text-neutral-700">{{ record.description }}</p>
 
