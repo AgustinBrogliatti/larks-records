@@ -7,8 +7,8 @@ export const STORE_CONFIG = {
   cuil: '20-42780108-0',
   bankAccountName: 'Agustin Brogliatti',
   bankName: 'Banco Galicia',
-  whatsappNumber: '5493364379499', // formato internacional sin '+' ni espacios
-  whatsappDisplay: '+54 9 336 437-9499',
+  whatsappNumber: '5492212040118', // formato internacional sin '+' ni espacios
+  whatsappDisplay: '+54 9 221 204-0118',
   contactEmail: 'larks.records@gmail.com',
   // Dirección aproximada a propósito (cruce de calles, no la puerta exacta) —
   // esto se muestra públicamente en el footer y en el checkout.
