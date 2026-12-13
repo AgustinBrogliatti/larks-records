@@ -6663,5 +6663,71 @@
       "New Wave",
       "Art Rock"
     ]
+  },
+  {
+    "id": 321,
+    "artist": "Moby",
+    "album": "18",
+    "price": 95000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2002,
+    "description": "Álbum de Moby, de 2002, sucesor de \"Play\", con \"We Are All Made of Stars\", \"In This World\", \"Extreme Ways\" y \"Sunday (The Day Before My Birthday)\". Reedición de 2022 de Little Idiot en doble LP de 140 gramos con tapa gatefold, prensada en Optimal Media (Alemania). Sellado de fábrica.",
+    "images": [
+      "/records/moby-18/1.jpg",
+      "/records/moby-18/2.jpg",
+      "/records/moby-18/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-12",
+    "stock": 2,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Little Idiot",
+      "country": "Mundial",
+      "barcode": "5060236631541",
+      "editionYear": 2022,
+      "discogsUrl": "https://www.discogs.com/release/24472658-Moby-18",
+      "specialEdition": "Reedición, 140 gramos, tapa gatefold, prensada en Optimal Media (Alemania)"
+    },
+    "subgenres": [
+      "Downtempo",
+      "Ambient",
+      "Electrónica"
+    ]
+  },
+  {
+    "id": 322,
+    "artist": "Fishmans",
+    "album": "Long Season (CD)",
+    "price": 65000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1996,
+    "description": "Álbum de Fishmans, de 1996, una única pieza continua de 35 minutos y uno de los discos más queridos de la banda, entre el dub, el dream pop y la experimentación. Edición en CD remasterizado (SHM-CD) de 2016, con obi, de la serie Fishmans 25 - Silver Anniversary. Sellado.",
+    "images": [
+      "/records/fishmans-long-season/1.jpg",
+      "/records/fishmans-long-season/2.jpg",
+      "/records/fishmans-long-season/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-12",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Universal Music (Polydor)",
+      "country": "Japón",
+      "barcode": "4988031173527",
+      "editionYear": 2016,
+      "discogsUrl": "https://www.discogs.com/release/9071180-Fishmans-Long-Season",
+      "specialEdition": "CD remasterizado SHM-CD, serie Fishmans 25 - Silver Anniversary",
+      "extras": [
+        "Obi"
+      ]
+    },
+    "subgenres": [
+      "Dub",
+      "Dream Pop",
+      "Experimental"
+    ]
   }
 ]
