@@ -1,0 +1,51 @@
+# Redeploy nocturno: el HTML que ven Google y WhatsApp (precio, stock, discos nuevos, sitemap) se genera
+# en cada build. Todas las noches (3:00 hs Argentina) se compara el catálogo de Supabase con el de la
+# última publicación; si cambió algo, se hace un commit chico y Cloudflare vuelve a publicar solo.
+# Si no cambió nada, no pasa nada (no ensucia el historial ni gasta builds).
+#
+# Necesita dos "secrets" en GitHub (Settings > Secrets and variables > Actions):
+#   VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY (los mismos valores de tu .env).
+name: Redeploy nocturno
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # 06:00 UTC = 03:00 Argentina
+  workflow_dispatch: # también se puede correr a mano desde la pestaña Actions
+
+permissions:
+  contents: write
+
+jobs:
+  redeploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Huella del catálogo actual
+        env:
+          SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "Faltan los secrets VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY" >&2
+            exit 1
+          fi
+          curl -fsS "$SUPABASE_URL/rest/v1/records?select=id,artist,album,price,original_price,condition,condition_grade,genre,year,description,images,disc_count,stock,pre_order,coming_soon,edition_details&order=id" \
+            -H "apikey: $SUPABASE_KEY" -H "Authorization: Bearer $SUPABASE_KEY" \
+            | sha256sum | cut -d' ' -f1 > new-hash.txt
+          echo "Huella nueva: $(cat new-hash.txt)"
+
+      - name: Commitear solo si el catálogo cambió
+        run: |
+          set -euo pipefail
+          if [ -f .github/catalog-hash.txt ] && cmp -s new-hash.txt .github/catalog-hash.txt; then
+            echo "El catálogo no cambió: no hace falta redeployar."
+            exit 0
+          fi
+          cp new-hash.txt .github/catalog-hash.txt
+          git config user.name "redeploy-nocturno"
+          git config user.email "actions@users.noreply.github.com"
+          git add .github/catalog-hash.txt
+          git commit -m "Redeploy nocturno: el catálogo cambió"
+          git push
