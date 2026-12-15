@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { applySeo } from '@/lib/seo'
+import { PAGE_SEO } from '@/config/seoPages'
 
 // El navegador tiene su propio sistema de restauración de scroll (history.scrollRestoration
 // = 'auto' por default) que compite con el nuestro: al navegar, "clampea" el scroll viejo
@@ -25,14 +26,14 @@ const router = createRouter({
   routes: [
     {
       path: '/',
+      meta: PAGE_SEO['/'],
       name: 'home',
-      meta: { title: 'Larks Records | Disquería virtual de vinilos en La Plata', description: 'Disquería virtual de La Plata especializada en krautrock, post-rock, electrónica, post-punk, indie y experimental. Vinilos nuevos y usados, envíos a todo el país y entregas en CABA.' },
       component: () => import('@/views/HomeView.vue'),
     },
     {
       path: '/catalogo',
+      meta: PAGE_SEO['/catalogo'],
       name: 'catalog',
-      meta: { title: 'Catálogo de vinilos nuevos y usados | Larks Records', description: 'Todo el stock de Larks Records: vinilos de krautrock, post-rock, electrónica, post-punk, indie, ambient y más. Nuevos y usados, con envíos a todo el país.' },
       component: () => import('@/views/CatalogView.vue'),
     },
     {
@@ -47,38 +48,38 @@ const router = createRouter({
     },
     {
       path: '/a-pedido',
+      meta: PAGE_SEO['/a-pedido'],
       name: 'pre-order-catalog',
-      meta: { title: 'Vinilos a pedido: encargá el disco que buscás | Larks Records', description: 'Catálogo de discos importados a pedido. Elegí el vinilo, consultá disponibilidad y reservalo con una seña. Larks Records, La Plata.' },
       component: () => import('@/views/PreOrderCatalogView.vue'),
     },
     {
       path: '/stickers',
+      meta: PAGE_SEO['/stickers'],
       name: 'stickers',
-      meta: { title: 'Stickers de bandas y discos | Larks Records', description: 'Stickers de bandas y discos de Larks Records. Llevate uno gratis con la compra de vinilos.' },
       component: () => import('@/views/StickersView.vue'),
     },
     {
       path: '/cotizar-envio',
+      meta: PAGE_SEO['/cotizar-envio'],
       name: 'shipping-quote',
-      meta: { title: 'Cotizar envío por Correo Argentino | Larks Records', description: 'Cotizá el costo de envío de tus vinilos a todo el país por Correo Argentino, a sucursal o a domicilio.' },
       component: () => import('@/views/ShippingQuoteView.vue'),
     },
     {
       path: '/carrito',
+      meta: PAGE_SEO['/carrito'],
       name: 'cart',
-      meta: { title: 'Carrito | Larks Records', noindex: true },
       component: () => import('@/views/CartView.vue'),
     },
     {
       path: '/checkout',
+      meta: PAGE_SEO['/checkout'],
       name: 'checkout',
-      meta: { title: 'Finalizar compra | Larks Records', noindex: true },
       component: () => import('@/views/CheckoutView.vue'),
     },
     {
       path: '/gracias',
+      meta: PAGE_SEO['/gracias'],
       name: 'thank-you',
-      meta: { title: 'Gracias por tu compra | Larks Records', noindex: true },
       component: () => import('@/views/ThankYouView.vue'),
     },
   ],

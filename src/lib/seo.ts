@@ -12,22 +12,62 @@ export interface SeoOptions {
   jsonLd?: Record<string, unknown>
 }
 
+export interface SeoMeta {
+  attr: 'name' | 'property'
+  key: string
+  content: string
+}
+
+export interface SeoTags {
+  title: string
+  metas: SeoMeta[]
+  canonical: string
+  jsonLd?: Record<string, unknown>
+}
+
+export const JSON_LD_ID = 'seo-jsonld'
+
 export function absoluteUrl(path: string): string {
   return `${STORE_CONFIG.siteUrl}${path.startsWith('/') ? path : `/${path}`}`
 }
 
-function setMeta(attr: 'name' | 'property', key: string, content: string | null) {
-  let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`)
-  if (content === null) {
-    el?.remove()
-    return
+// Todo lo que va en el <head> de una página, como datos. Lo usan dos lados:
+// el navegador (applySeo, al navegar) y el script de prerender (scripts/prerender.mjs,
+// que lo escribe en el HTML estático para Google y para WhatsApp/Instagram).
+export function buildSeoTags(options: SeoOptions): SeoTags {
+  const url = absoluteUrl(options.path)
+  const image = absoluteUrl(options.image ?? '/icon-512.png')
+  const robots = options.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'
+  return {
+    title: options.title,
+    canonical: url,
+    jsonLd: options.jsonLd,
+    metas: [
+      { attr: 'name', key: 'description', content: options.description },
+      { attr: 'name', key: 'robots', content: robots },
+      { attr: 'property', key: 'og:site_name', content: STORE_CONFIG.storeName },
+      { attr: 'property', key: 'og:locale', content: 'es_AR' },
+      { attr: 'property', key: 'og:type', content: options.type === 'product' ? 'product' : 'website' },
+      { attr: 'property', key: 'og:title', content: options.title },
+      { attr: 'property', key: 'og:description', content: options.description },
+      { attr: 'property', key: 'og:url', content: url },
+      { attr: 'property', key: 'og:image', content: image },
+      { attr: 'name', key: 'twitter:card', content: 'summary_large_image' },
+      { attr: 'name', key: 'twitter:title', content: options.title },
+      { attr: 'name', key: 'twitter:description', content: options.description },
+      { attr: 'name', key: 'twitter:image', content: image },
+    ],
   }
+}
+
+function setMeta(meta: SeoMeta) {
+  let el = document.head.querySelector<HTMLMetaElement>(`meta[${meta.attr}="${meta.key}"]`)
   if (!el) {
     el = document.createElement('meta')
-    el.setAttribute(attr, key)
+    el.setAttribute(meta.attr, meta.key)
     document.head.appendChild(el)
   }
-  el.setAttribute('content', content)
+  el.setAttribute('content', meta.content)
 }
 
 function setCanonical(href: string) {
@@ -41,35 +81,20 @@ function setCanonical(href: string) {
 }
 
 function setJsonLd(data: Record<string, unknown> | undefined) {
-  const id = 'seo-jsonld'
-  document.getElementById(id)?.remove()
+  document.getElementById(JSON_LD_ID)?.remove()
   if (!data) return
   const el = document.createElement('script')
-  el.id = id
+  el.id = JSON_LD_ID
   el.type = 'application/ld+json'
   el.textContent = JSON.stringify(data)
   document.head.appendChild(el)
 }
 
-// Título, descripción, URL canónica, Open Graph (cómo se ve el link al compartirlo) y datos
-// estructurados de la página actual.
+// Aplica los datos del <head> en el navegador cuando se navega dentro del sitio.
 export function applySeo(options: SeoOptions) {
-  const url = absoluteUrl(options.path)
-  const image = absoluteUrl(options.image ?? '/icon-512.png')
-  document.title = options.title
-  setMeta('name', 'description', options.description)
-  setMeta('name', 'robots', options.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large')
-  setCanonical(url)
-  setMeta('property', 'og:site_name', STORE_CONFIG.storeName)
-  setMeta('property', 'og:locale', 'es_AR')
-  setMeta('property', 'og:type', options.type === 'product' ? 'product' : 'website')
-  setMeta('property', 'og:title', options.title)
-  setMeta('property', 'og:description', options.description)
-  setMeta('property', 'og:url', url)
-  setMeta('property', 'og:image', image)
-  setMeta('name', 'twitter:card', 'summary_large_image')
-  setMeta('name', 'twitter:title', options.title)
-  setMeta('name', 'twitter:description', options.description)
-  setMeta('name', 'twitter:image', image)
-  setJsonLd(options.jsonLd)
+  const tags = buildSeoTags(options)
+  document.title = tags.title
+  tags.metas.forEach(setMeta)
+  setCanonical(tags.canonical)
+  setJsonLd(tags.jsonLd)
 }
