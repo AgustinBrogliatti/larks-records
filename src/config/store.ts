@@ -1,6 +1,8 @@
 // Datos reales de Larks Records (se usan en el flujo de compra y en el footer).
 export const STORE_CONFIG = {
   storeName: 'Larks Records',
+  // Dominio público canónico (con www): es el que figura en Google y en las URLs canónicas.
+  siteUrl: 'https://www.larksrecords.com.ar',
   aboutBlurb: 'Disquería virtual de vinilos especializada en krautrock, post-rock, electronica, post-punk, 90s, indie, experimental, art-rock y más.',
   bankAlias: 'larks.records',
   CBU: '0070722230004010936341',

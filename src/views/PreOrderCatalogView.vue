@@ -22,7 +22,7 @@ function consultOtherTitles() {
 
     <div class="relative mb-10 overflow-hidden rounded-lg bg-maroon px-6 py-8 text-white sm:px-10">
       <img
-        src="/favicon.png"
+        src="/sun.png"
         alt=""
         aria-hidden="true"
         class="pointer-events-none absolute -right-10 -top-12 h-48 w-48 opacity-15 sm:h-64 sm:w-64"

@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import type { RecordCondition, VinylRecord } from '@/types/record'
 import { isSoldOut, isOnSale } from '@/types/record'
 import { getAllRecords, getRecordById } from '@/services/recordsService'
+import { getRecordSlug } from '@/lib/slug'
 
 type ConditionFilter = RecordCondition | 'all' | 'oferta'
 // "none" = relevancia (lo más nuevo primero); "artist-asc" agrupa los discos de cada artista.
@@ -162,6 +163,14 @@ export const useRecordsStore = defineStore('records', {
       } finally {
         this.loading = false
       }
+    },
+
+    // Busca por el slug de la URL (/discos/boards-of-canada-hi-scores). Si llega un id numérico
+    // (links viejos como /discos/412) lo resuelve igual, y la vista redirige al slug.
+    async getRecordBySlug(slug: string): Promise<VinylRecord | undefined> {
+      const bySlug = this.records.find((r) => getRecordSlug(r) === slug)
+      if (bySlug) return bySlug
+      return /^\d+$/.test(slug) ? this.getRecord(Number(slug)) : undefined
     },
 
     async getRecord(id: number): Promise<VinylRecord | undefined> {

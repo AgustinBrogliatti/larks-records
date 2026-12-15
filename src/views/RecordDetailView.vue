@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch, watchEffect } from 'vue'
 import { useRouter } from 'vue-router'
 import { HIDE_COMING_SOON, useRecordsStore } from '@/stores/records'
 import { useCartStore } from '@/stores/cart'
@@ -10,8 +10,11 @@ import { STORE_CONFIG } from '@/config/store'
 import { getCartWeightGrams } from '@/services/shipping'
 import ShippingQuoter from '@/components/ShippingQuoter.vue'
 import ZoomImage from '@/components/ZoomImage.vue'
+import { applySeo } from '@/lib/seo'
+import { getRecordPath } from '@/lib/slug'
+import { getRecordJsonLd, getRecordSeoDescription, getRecordSeoTitle } from '@/lib/recordSeo'
 
-const props = defineProps<{ id: number }>()
+const props = defineProps<{ slug: string }>()
 
 const router = useRouter()
 const recordsStore = useRecordsStore()
@@ -101,7 +104,7 @@ async function loadRecord() {
   if (!recordsStore.hasLoaded) {
     await recordsStore.fetchRecords()
   }
-  const found = await recordsStore.getRecord(props.id)
+  const found = await recordsStore.getRecordBySlug(props.slug)
   // Mientras dure el ocultamiento, ni siquiera el link directo debe mostrar
   // la ficha de un "próximo ingreso" (ver HIDE_COMING_SOON en stores/records.ts).
   const hidden = HIDE_COMING_SOON && found?.comingSoon === true
@@ -111,13 +114,38 @@ async function loadRecord() {
   // Se muestra enseguida con lo que ya trae el listado y se completa con la descripción
   // y los datos de edición apenas llegan.
   if (found && !hidden && !found.detailLoaded) {
-    const full = await recordsStore.loadRecordDetail(props.id)
+    const full = await recordsStore.loadRecordDetail(found.id)
     if (full && record.value?.id === full.id) record.value = full
+  }
+  // Link viejo con id (/discos/412): se pasa a la URL con nombre, que es la que debe indexar Google.
+  if (record.value && props.slug !== getRecordPath(record.value).replace('/discos/', '')) {
+    router.replace(getRecordPath(record.value))
   }
 }
 
 onMounted(loadRecord)
-watch(() => props.id, loadRecord)
+watch(() => props.slug, loadRecord)
+
+// Título, descripción, canonical, Open Graph y datos de producto de cada disco.
+watchEffect(() => {
+  if (record.value) {
+    applySeo({
+      title: getRecordSeoTitle(record.value),
+      description: getRecordSeoDescription(record.value),
+      path: getRecordPath(record.value),
+      image: record.value.images[0],
+      type: 'product',
+      jsonLd: getRecordJsonLd(record.value),
+    })
+  } else if (notFound.value) {
+    applySeo({
+      title: 'Disco no encontrado | Larks Records',
+      description: 'No encontramos este disco en el catálogo de Larks Records.',
+      path: '/catalogo',
+      noindex: true,
+    })
+  }
+})
 
 const formatLabel = computed(() => (record.value ? getFormatLabel(record.value) : undefined))
 

@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import type { VinylRecord } from '@/types/record'
 import { toThumbnail } from '@/services/images'
+import { getRecordPath } from '@/lib/slug'
 import { getDisplayGenre, getFormatLabel, isLastUnit, isOnSale, isReserved, isSoldOut } from '@/types/record'
 
 const props = defineProps<{ record: VinylRecord }>()
@@ -29,7 +30,7 @@ const coverSrc = computed(() => {
     class="flex flex-col rounded-lg border border-neutral-200 bg-neutral-50/70 p-3 shadow-[0_1px_2px_rgba(0,0,0,0.04)] transition duration-300 hover:-translate-y-1 hover:scale-[1.02] hover:border-maroon/40 hover:shadow-md"
     :class="soldOut || reserved ? 'opacity-60' : ''"
   >
-    <RouterLink :to="{ name: 'record-detail', params: { id: record.id } }" class="relative overflow-hidden rounded-lg">
+    <RouterLink :to="getRecordPath(record)" class="relative overflow-hidden rounded-lg">
       <img
         :src="coverSrc"
         :alt="`${record.artist} - ${record.album}`"

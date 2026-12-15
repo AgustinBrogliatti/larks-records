@@ -5,6 +5,7 @@ import { useCartStore } from '@/stores/cart'
 import { useSiteStore } from '@/stores/site'
 import { useStickerStockStore } from '@/stores/stickerStock'
 import { getStock } from '@/types/record'
+import { getRecordPath } from '@/lib/slug'
 import { STICKERS, STICKER_PRICE } from '@/data/stickers'
 import { buildUnavailableMessage, findUnavailableRecordIds } from '@/services/availability'
 
@@ -71,7 +72,7 @@ async function goToCheckout() {
       <ul class="divide-y divide-neutral-200 border-y border-neutral-200">
         <li v-for="item in cartStore.items" :key="item.record.id" class="flex flex-col gap-3 py-4 sm:flex-row sm:items-center sm:gap-4">
           <div class="flex items-center gap-4 sm:contents">
-            <RouterLink :to="{ name: 'record-detail', params: { id: item.record.id } }" class="shrink-0">
+            <RouterLink :to="getRecordPath(item.record)" class="shrink-0">
               <img
                 :src="item.record.images[0]"
                 :alt="`${item.record.artist} - ${item.record.album}`"
