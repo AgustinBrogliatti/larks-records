@@ -3,7 +3,8 @@
 //     Open Graph y JSON-LD ya escritos, más el contenido básico del disco;
 //   - HTML estático para el catálogo, a pedido, stickers y cotizar envío, con links a todos los discos
 //     (así Google y los demás robots descubren cada ficha sin ejecutar JavaScript);
-//   - sitemap.xml.
+//   - sitemap.xml;
+//   - meta-feed.csv: feed de productos para el catálogo de Meta (anuncios de colección de Instagram/Facebook).
 // Se escriben como "<ruta>.html" y no como carpeta/index.html para que Cloudflare las sirva en
 // /discos/<slug> sin redirigir a la barra final (el canonical no lleva barra).
 // Si algo falla (por ejemplo Supabase no responde) el build NO se corta: queda el sitio SPA de siempre.
@@ -123,6 +124,44 @@ ${items ? `<ul>\n${items}\n</ul>` : ''}
 </main>`
 }
 
+// Feed de productos para Meta (Administrador de ventas → Catálogo → feed de datos programado).
+// Solo discos con stock para comprar ya: los agotados, a pedido y próximos ingresos no se anuncian.
+const csvCell = (value) => {
+  const text = String(value ?? '')
+  return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text
+}
+
+function buildMetaFeed(records, { absoluteUrl, getRecordPath, getRecordSeoTitle, getRecordSeoDescription, isSoldOut }) {
+  const header = [
+    'id', 'title', 'description', 'availability', 'condition', 'price', 'sale_price', 'link',
+    'image_link', 'additional_image_link', 'brand', 'product_type', 'gtin',
+  ]
+  const money = (n) => `${Number(n).toFixed(2)} ARS`
+  const rows = records
+    .filter((r) => !isSoldOut(r) && !r.preOrder && !r.comingSoon && r.images.length > 0)
+    .map((r) => {
+      const onSale = r.originalPrice && r.originalPrice > r.price
+      const barcode = r.editionDetails?.barcode?.replace(/\D/g, '') ?? ''
+      return [
+        r.id,
+        getRecordSeoTitle(r).replace(/ \| .*$/, ''),
+        getRecordSeoDescription(r),
+        'in stock',
+        r.condition === 'Usado' ? 'used' : 'new',
+        money(onSale ? r.originalPrice : r.price),
+        onSale ? money(r.price) : '',
+        absoluteUrl(getRecordPath(r)),
+        absoluteUrl(r.images[0]),
+        r.images.slice(1, 10).map((src) => absoluteUrl(src)).join(','),
+        r.artist,
+        r.genre,
+        [8, 12, 13, 14].includes(barcode.length) ? barcode : '',
+      ]
+    })
+  const csv = [header, ...rows].map((row) => row.map(csvCell).join(',')).join('\n') + '\n'
+  return { csv, count: rows.length }
+}
+
 async function writeHtml(path, html) {
   const file = join(dist, path)
   await mkdir(dirname(file), { recursive: true })
@@ -207,8 +246,12 @@ async function main() {
     .join('\n')}\n</urlset>\n`
   await writeFile(join(dist, 'sitemap.xml'), sitemap)
 
+  // Feed de productos para el catálogo de Meta.
+  const feed = buildMetaFeed(records, { absoluteUrl, getRecordPath, getRecordSeoTitle, getRecordSeoDescription, isSoldOut })
+  await writeFile(join(dist, 'meta-feed.csv'), feed.csv)
+
   const slugs = new Set(records.map((r) => getRecordSlug(r)))
-  console.log(`prerender: ${records.length} discos (${slugs.size} slugs únicos), ${statics.length + 1} páginas fijas, sitemap con ${urls.length} URLs`)
+  console.log(`prerender: ${records.length} discos (${slugs.size} slugs únicos), ${statics.length + 1} páginas fijas, sitemap con ${urls.length} URLs, meta-feed.csv con ${feed.count} discos`)
 }
 
 main().catch((err) => {
