@@ -87,7 +87,18 @@ const availabilityOptions = computed(() => [
 // Los "próximo ingreso" van en su propia grilla arriba, separados del stock actual
 // (disponible o vendido), para que no se confundan con lo que ya se puede comprar hoy.
 const comingSoonRecords = computed(() => recordsStore.filteredRecords.filter((r) => r.comingSoon))
-const stockRecords = computed(() => recordsStore.filteredRecords.filter((r) => !r.comingSoon))
+
+// Los destacados se fijan arriba solo en la vista "limpia" del catálogo (sin búsqueda ni filtros):
+// ahí salen de la grilla principal para no repetirse. Con cualquier filtro o búsqueda se ocultan
+// y la grilla muestra todo lo que coincide.
+const pinnedRecords = computed(() => {
+  const searching = recordsStore.searchQuery.trim() !== ''
+  return searching || recordsStore.hasActiveCatalogFilters ? [] : recordsStore.pinnedFeaturedRecords
+})
+const pinnedIds = computed(() => new Set(pinnedRecords.value.map((r) => r.id)))
+const stockRecords = computed(() =>
+  recordsStore.filteredRecords.filter((r) => !r.comingSoon && !pinnedIds.value.has(r.id)),
+)
 
 // Solo el listado principal se pagina; los próximos ingresos se ven en la página 1.
 const totalPages = computed(() => Math.max(1, Math.ceil(stockRecords.value.length / PAGE_SIZE)))
@@ -226,6 +237,14 @@ onMounted(() => {
         {{ recordsStore.filteredRecords.length }}
         {{ recordsStore.filteredRecords.length === 1 ? 'disco encontrado' : 'discos encontrados' }}
       </p>
+
+      <div v-if="currentPage === 1 && pinnedRecords.length > 0" class="mb-10">
+        <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Discos destacados</h2>
+        <div class="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
+          <RecordCard v-for="record in pinnedRecords" :key="record.id" :record="record" />
+        </div>
+        <div class="mt-10 border-b border-neutral-200" />
+      </div>
 
       <div v-if="currentPage === 1 && comingSoonRecords.length > 0" class="mb-10">
         <h2 class="mb-4 text-sm font-semibold uppercase tracking-wide text-maroon">Próximos ingresos</h2>

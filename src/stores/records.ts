@@ -14,6 +14,8 @@ export type AvailabilityFilter = 'available' | 'all'
 // inicio y búsqueda) para guardar la exclusividad de cara a un evento.
 // Cuando termine el evento, volver a poner en false.
 export const HIDE_COMING_SOON = false
+// Cantidad de discos destacados que se fijan arriba del catálogo.
+const PINNED_FEATURED_COUNT = 4
 
 interface RecordsState {
   records: VinylRecord[]
@@ -110,6 +112,14 @@ export const useRecordsStore = defineStore('records', {
     },
     featuredRecords(): VinylRecord[] {
       return sortSoldLast(this.catalogRecords.filter((r: VinylRecord) => r.featured))
+    },
+    // Los que van fijados arriba del catálogo: los marcados como destacados (columna `featured`),
+    // como máximo 4 y con los vendidos al final, así que un disco agotado cede su lugar a otro.
+    pinnedFeaturedRecords(): VinylRecord[] {
+      return sortSoldLast(this.catalogRecords.filter((r: VinylRecord) => r.featured && !r.comingSoon)).slice(
+        0,
+        PINNED_FEATURED_COUNT,
+      )
     },
     latestRecords() {
       return (limit = 6): VinylRecord[] => sortSoldLast(sortNewestFirst(this.catalogRecords)).slice(0, limit)
