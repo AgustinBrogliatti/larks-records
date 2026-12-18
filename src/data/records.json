@@ -6729,5 +6729,353 @@
       "Dream Pop",
       "Experimental"
     ]
+  },
+  {
+    "id": 323,
+    "artist": "Geese",
+    "album": "Getting Killed",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2025,
+    "description": "Tercer álbum de Geese, de 2025, con \"Trinidad\", \"Cobra\", \"Husbands\" y \"Getting Killed\". Edición de Partisan / Play It Again Sam en LP, en vinilo transparente, prensada en GZ Media (República Checa), con inserto de letras. Sellado de fábrica.",
+    "images": [
+      "/records/geese-getting-killed/1.jpg",
+      "/records/geese-getting-killed/2.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Partisan / Play It Again Sam",
+      "country": "Europa",
+      "editionYear": 2025,
+      "vinylColor": "Transparente",
+      "discogsUrl": "https://www.discogs.com/release/35976535-Geese-Getting-Killed",
+      "specialEdition": "LP en vinilo transparente, prensado en GZ Media (República Checa)",
+      "extras": [
+        "Inserto con letras"
+      ]
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Folk Rock",
+      "Experimental"
+    ]
+  },
+  {
+    "id": 324,
+    "artist": "Sublime",
+    "album": "40oz. to Freedom",
+    "price": 86500,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1992,
+    "description": "Álbum debut de Sublime, de 1992, con \"Waiting for My Ruca\", \"Smoke Two Joints\", \"Badfish\" y \"Date Rape\". Reedición remasterizada de 2021 en doble LP (Skunk Records / Gasoline Alley / Geffen). Sellado de fábrica.",
+    "images": [
+      "/records/sublime-40oz-to-freedom/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Gasoline Alley / Geffen",
+      "country": "EE.UU.",
+      "editionYear": 2021,
+      "barcode": "602547811554",
+      "discogsUrl": "https://www.discogs.com/release/17842102-Sublime-40oz-To-Freedom",
+      "specialEdition": "Reedición remasterizada, doble LP"
+    },
+    "subgenres": [
+      "Ska Punk",
+      "Reggae"
+    ]
+  },
+  {
+    "id": 325,
+    "artist": "David Bowie",
+    "album": "Low",
+    "price": 75000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1977,
+    "description": "Álbum de David Bowie de 1977, el primero de su trilogía berlinesa junto a Brian Eno y Tony Visconti, con \"Sound and Vision\", \"Be My Wife\", \"Always Crashing in the Same Car\" y \"Warszawa\". Reedición remasterizada de Parlophone (2018) en LP de 180 gramos, con inserto. Sellado de fábrica.",
+    "images": [
+      "/records/david-bowie-low/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 2,
+    "editionDetails": {
+      "label": "Parlophone",
+      "country": "Mundial",
+      "editionYear": 2018,
+      "barcode": "0190295842918",
+      "discogsUrl": "https://www.discogs.com/release/11704921-David-Bowie-Low",
+      "specialEdition": "Reedición remasterizada, 180 gramos",
+      "extras": [
+        "Inserto con perfil del disco"
+      ]
+    },
+    "subgenres": [
+      "Art Rock",
+      "Experimental",
+      "Ambient"
+    ]
+  },
+  {
+    "id": 326,
+    "artist": "Róisín Murphy",
+    "album": "Hit Parade",
+    "price": 89000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 2023,
+    "description": "Sexto álbum de Róisín Murphy, de 2023, producido por DJ Koze, con \"What Not to Do\", \"CooCool\", \"The Universe\" y \"Hurtz So Bad\". Edición de Ninja Tune en doble LP de 140 gramos con tapa gatefold, folleto de letras y código de descarga. Sellado de fábrica.",
+    "images": [
+      "/records/roisin-murphy-hit-parade/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Ninja Tune",
+      "country": "Europa",
+      "editionYear": 2023,
+      "vinylColor": "Negro",
+      "isGatefold": true,
+      "barcode": "5054429172973",
+      "discogsUrl": "https://www.discogs.com/release/28154968-R%C3%B3is%C3%ADn-Murphy-Hit-Parade",
+      "specialEdition": "Doble LP de 140 gramos",
+      "extras": [
+        "Folleto de letras",
+        "Código de descarga"
+      ]
+    },
+    "subgenres": [
+      "Nu-Disco",
+      "Balearic",
+      "Future Jazz"
+    ]
+  },
+  {
+    "id": 327,
+    "artist": "Elliott Smith",
+    "album": "Elliott Smith",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1995,
+    "description": "Segundo álbum de Elliott Smith, de 1995, con \"Needle in the Hay\", \"Christian Brothers\", \"Southern Belle\" y \"Alphabet Town\". Edición del 25.º aniversario de Kill Rock Stars (2021), remasterizada, en LP de vinilo violeta, exclusiva de tiendas independientes. Sellado de fábrica.",
+    "images": [
+      "/records/elliott-smith-elliott-smith/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Kill Rock Stars",
+      "country": "EE.UU.",
+      "editionYear": 2021,
+      "vinylColor": "Violeta (Deep Purple)",
+      "barcode": "759656024655",
+      "discogsUrl": "https://www.discogs.com/release/20283688-Elliott-Smith-Elliott-Smith",
+      "specialEdition": "Edición 25.º aniversario, remasterizada, exclusiva de tiendas independientes"
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Lo-Fi",
+      "Acoustic"
+    ]
+  },
+  {
+    "id": 328,
+    "artist": "Portishead",
+    "album": "Roseland NYC Live",
+    "price": 118000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1998,
+    "description": "Álbum en vivo de Portishead, grabado con orquesta en el Roseland Ballroom de Nueva York el 24 de julio de 1997 y editado en 1998, con \"Humming\", \"Mysterons\", \"Glory Box\" y \"Sour Times\". Edición limitada del 25.º aniversario (2024), remasterizada y ampliada a 14 temas, en doble LP de vinilo rojo con tapa gatefold, póster doble faz y pase VIP. Incluye por primera vez en vinilo \"Undenied\", \"Numb\" y \"Western Eyes\", y las versiones originales de \"Sour Times\" y \"Roads\". Sellado de fábrica.",
+    "images": [
+      "/records/portishead-roseland-nyc-live/1.jpg",
+      "/records/portishead-roseland-nyc-live/2.jpg",
+      "/records/portishead-roseland-nyc-live/3.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 2,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Universal Music Recordings",
+      "country": "Europa",
+      "editionYear": 2024,
+      "vinylColor": "Rojo",
+      "isGatefold": true,
+      "barcode": "602455689313",
+      "discogsUrl": "https://www.discogs.com/release/30502642-Portishead-Roseland-NYC-Live",
+      "specialEdition": "Edición limitada 25.º aniversario, remasterizada y ampliada a 14 temas, prensada en Optimal Media (Alemania)",
+      "extras": [
+        "Póster doble faz",
+        "Pase VIP de la sala"
+      ]
+    },
+    "subgenres": [
+      "Trip Hop"
+    ]
+  },
+  {
+    "id": 329,
+    "artist": "Pavement",
+    "album": "Terror Twilight",
+    "price": 70000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1999,
+    "description": "Quinto y último álbum de Pavement antes de su separación, de 1999, producido por Nigel Godrich, con \"Spit on a Stranger\", \"Major Leagues\" y \"...And Carrot Rope\". Repress de 2010 de Matador en LP, de su serie Low Price Vinyl, prensado en United Record Pressing. Sellado de fábrica.",
+    "images": [
+      "/records/pavement-terror-twilight/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Matador",
+      "country": "EE.UU.",
+      "editionYear": 2010,
+      "barcode": "744861026006",
+      "discogsUrl": "https://www.discogs.com/release/2193826-Pavement-Terror-Twilight",
+      "specialEdition": "Repress de la edición de 1999, serie Low Price Vinyl"
+    },
+    "subgenres": [
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 330,
+    "artist": "My Bloody Valentine",
+    "album": "m b v",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2013,
+    "description": "Tercer álbum de My Bloody Valentine, de 2013, llegado 22 años después de \"Loveless\", con \"She Found Now\", \"Only Tomorrow\", \"Who Sees You\" y \"Wonder 2\". Reedición de 2021 de Domino / MBV Records en LP de corte totalmente analógico, con tapa gatefold, cinco láminas de arte y código de descarga. Sellado de fábrica.",
+    "images": [
+      "/records/my-bloody-valentine-m-b-v/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Domino / MBV Records",
+      "country": "Europa",
+      "editionYear": 2021,
+      "isGatefold": true,
+      "barcode": "887830016018",
+      "discogsUrl": "https://www.discogs.com/release/18803545-My-Bloody-Valentine-m-b-v",
+      "specialEdition": "Reedición, corte totalmente analógico, prensada en Optimal Media",
+      "extras": [
+        "Cinco láminas de arte (26,4 cm) en funda de PVC",
+        "Funda interior con polietileno",
+        "Código de descarga"
+      ]
+    },
+    "subgenres": [
+      "Shoegaze",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 331,
+    "artist": "Michael Jackson",
+    "album": "Thriller (Red & Black Marble)",
+    "price": 72000,
+    "condition": "Nuevo",
+    "genre": "Pop",
+    "year": 1982,
+    "description": "Sexto álbum de estudio de Michael Jackson, de 1982, producido por Quincy Jones, con \"Wanna Be Startin' Somethin'\", \"Billie Jean\", \"Beat It\" y \"Thriller\". Reedición limitada de 2026 de Epic en LP, en vinilo marmolado rojo y negro. Sellado de fábrica.",
+    "images": [
+      "/records/michael-jackson-thriller-red-black-marble/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Epic / MJJ Productions",
+      "country": "EE.UU.",
+      "editionYear": 2026,
+      "vinylColor": "Rojo y negro marmolado",
+      "barcode": "199584611211",
+      "discogsUrl": "https://www.discogs.com/release/38876025-Michael-Jackson-Thriller",
+      "specialEdition": "Reedición limitada"
+    },
+    "subgenres": [
+      "Pop",
+      "Funk",
+      "R&B"
+    ]
+  },
+  {
+    "id": 332,
+    "artist": "Talking Heads",
+    "album": "Stop Making Sense",
+    "price": 90000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1984,
+    "description": "Banda sonora de la película de Jonathan Demme, grabada en el Pantages Theatre de Hollywood en diciembre de 1983, con \"Psycho Killer\", \"Once in a Lifetime\", \"Burning Down the House\" y \"This Must Be the Place (Naive Melody)\". Reedición remasterizada de 2024 de Sire / Rhino en doble LP con el show completo, prensada en GZ Media, con folleto. Sellado de fábrica.",
+    "images": [
+      "/records/talking-heads-stop-making-sense/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 2,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Sire / Rhino",
+      "country": "EE.UU.",
+      "editionYear": 2024,
+      "barcode": "0603497824007",
+      "discogsUrl": "https://www.discogs.com/release/31314258-Talking-Heads-Stop-Making-Sense-Music-From-A-Film-By-Jonathan-Demme-And-Talking-Heads",
+      "specialEdition": "Reedición remasterizada, doble LP con el show completo, prensada en GZ Media",
+      "extras": [
+        "Folleto con notas de la banda"
+      ]
+    },
+    "subgenres": [
+      "New Wave",
+      "Art Rock"
+    ]
+  },
+  {
+    "id": 333,
+    "artist": "Massive Attack v Mad Professor",
+    "album": "Part II (Mezzanine Remix Tapes '98)",
+    "price": 87000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1998,
+    "description": "Versiones dub de \"Mezzanine\" de Massive Attack hechas por Mad Professor en 1998 y editadas en 2019, con \"Angel (Angel Dust)\", \"Teardrop (Mazaruni Dub One)\", \"Inertia Creeps (Floating on Dubwise)\" y \"Risingson (Setting Sun Dub Two)\". Edición limitada de UMC / Virgin EMI en LP de vinilo rosa transparente. Sellado de fábrica.",
+    "images": [
+      "/records/massive-attack-mad-professor-part-ii/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-18",
+    "stock": 1,
+    "editionDetails": {
+      "label": "UMC / Virgin EMI",
+      "country": "Europa",
+      "editionYear": 2019,
+      "vinylColor": "Rosa transparente",
+      "barcode": "602508137853",
+      "discogsUrl": "https://www.discogs.com/release/14153302-Massive-Attack-V-Mad-Professor-Massive-Attack-V-Mad-Professor-Part-II-Mezzanine-Remix-Tapes-98",
+      "specialEdition": "Edición limitada"
+    },
+    "subgenres": [
+      "Dub",
+      "Trip Hop"
+    ]
   }
 ]
