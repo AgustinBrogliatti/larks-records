@@ -7077,5 +7077,459 @@
       "Dub",
       "Trip Hop"
     ]
+  },
+  {
+    "id": 334,
+    "artist": "A Tribe Called Quest",
+    "album": "Midnight Marauders",
+    "price": 73000,
+    "condition": "Nuevo",
+    "genre": "Hip-Hop",
+    "year": 1993,
+    "description": "Tercer álbum de A Tribe Called Quest, de 1993, con \"Award Tour\", \"Electric Relaxation\", \"Oh My God\" y \"Lyrics to Go\". Reedición europea de 2019 de Jive / Sony Music en LP. Sellado de fábrica.",
+    "images": [
+      "/records/a-tribe-called-quest-midnight-marauders/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 2,
+    "editionDetails": {
+      "label": "Jive / Sony Music",
+      "country": "Europa",
+      "editionYear": 2019,
+      "barcode": "012414149015",
+      "discogsUrl": "https://www.discogs.com/release/14270021-A-Tribe-Called-Quest-Midnight-Marauders",
+      "specialEdition": "Reedición"
+    },
+    "subgenres": [
+      "Boom Bap",
+      "Conscious",
+      "Jazzy Hip-Hop"
+    ]
+  },
+  {
+    "id": 335,
+    "artist": "Nick Drake",
+    "album": "Bryter Layter",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Folk",
+    "year": 1970,
+    "description": "Segundo álbum de Nick Drake, de 1970, producido por Joe Boyd, con arreglos de Robert Kirby y la participación de John Cale y Richard Thompson, con \"Hazey Jane I\", \"At the Chime of a City Clock\", \"One of These Things First\" y \"Northern Sky\". Reedición de 2013 de Island (serie Back To Black) en LP de 180 gramos, con tapa texturada que reproduce la original y cortado de una copia en cinta del master.",
+    "images": [
+      "/records/nick-drake-bryter-layter/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 0,
+    "editionDetails": {
+      "label": "Island Records",
+      "country": "Europa",
+      "editionYear": 2013,
+      "barcode": "602537347551",
+      "discogsUrl": "https://www.discogs.com/release/4635606-Nick-Drake-Bryter-Layter",
+      "specialEdition": "Serie Back To Black, 180 gramos, tapa texturada que reproduce la original",
+      "extras": [
+        "Cupón de descarga"
+      ]
+    },
+    "subgenres": [
+      "Folk Rock",
+      "Folk"
+    ]
+  },
+  {
+    "id": 336,
+    "artist": "King Krule",
+    "album": "Man Alive!",
+    "price": 88000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2020,
+    "description": "Tercer álbum de King Krule, de 2020, con \"Cellular\", \"(Don't Let the Dragon) Draag On\", \"Stoned Again\" y \"Alone, Omen 3\". Edición de True Panther Sounds / Matador en LP, con tapa gatefold, funda interior impresa e inserto de arte (esta edición no incluye el flexi disc). Sellado de fábrica.",
+    "images": [
+      "/records/king-krule-man-alive/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 2,
+    "editionDetails": {
+      "label": "True Panther Sounds / Matador",
+      "country": "EE.UU.",
+      "editionYear": 2020,
+      "isGatefold": true,
+      "barcode": "191403013312",
+      "discogsUrl": "https://www.discogs.com/release/14830842-King-Krule-Man-Alive",
+      "specialEdition": "LP en tapa gatefold, sin el flexi disc",
+      "extras": [
+        "Inserto con arte",
+        "Funda interior impresa"
+      ]
+    },
+    "subgenres": [
+      "Alternative Rock",
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 337,
+    "artist": "The Stone Roses",
+    "album": "The Stone Roses",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1989,
+    "description": "Álbum debut de The Stone Roses, de 1989, con \"I Wanna Be Adored\", \"She Bangs the Drums\", \"Waterfall\", \"Made of Stone\" e \"I Am the Resurrection\". Reedición de 2014 de Silvertone en LP, con las letras doradas en relieve del primer prensado británico. Sellado de fábrica.",
+    "images": [
+      "/records/the-stone-roses-the-stone-roses/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Silvertone Records",
+      "country": "Europa",
+      "editionYear": 2014,
+      "barcode": "888430419919",
+      "discogsUrl": "https://www.discogs.com/release/5581078-The-Stone-Roses-The-Stone-Roses",
+      "specialEdition": "Reedición con las letras doradas en relieve, igual que el primer prensado del Reino Unido"
+    },
+    "subgenres": [
+      "Indie Rock"
+    ]
+  },
+  {
+    "id": 338,
+    "artist": "Steven Wilson",
+    "album": "The Raven That Refused to Sing (And Other Stories)",
+    "price": 110000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2013,
+    "description": "Tercer álbum solista de Steven Wilson, de 2013, grabado con Guthrie Govan, Nick Beggs y Marco Minnemann, con \"Luminol\", \"Drive Home\", \"The Holy Drinker\", \"The Pin Drop\", \"The Watchmaker\" y \"The Raven That Refused to Sing\". Reedición de 2023 de Transmission Recordings en doble LP. Sellado de fábrica.",
+    "images": [
+      "/records/steven-wilson-the-raven-that-refused-to-sing/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 0,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Transmission Recordings",
+      "country": "Europa",
+      "editionYear": 2023,
+      "barcode": "802644836218",
+      "discogsUrl": "https://www.discogs.com/release/26518511-Steven-Wilson-The-Raven-That-Refused-To-Sing-And-Other-Stories",
+      "specialEdition": "Reedición en doble LP"
+    },
+    "subgenres": [
+      "Prog Rock",
+      "Art Rock",
+      "Avant-garde Jazz"
+    ]
+  },
+  {
+    "id": 339,
+    "artist": "Frank Zappa",
+    "album": "Joe's Garage Acts I, II & III",
+    "price": 110000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1979,
+    "description": "Ópera rock de Frank Zappa, de 1979, publicada originalmente como dos discos (Act I y Acts II & III), con \"Joe's Garage\", \"Catholic Girls\", \"Packard Goose\" y \"Watermelon in Easter Hay\". Edición remasterizada de 2016 de Zappa Records en triple LP de 180 gramos.",
+    "images": [
+      "/records/frank-zappa-joes-garage/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 1,
+    "discCount": 3,
+    "editionDetails": {
+      "label": "Zappa Records",
+      "country": "EE.UU.",
+      "editionYear": 2016,
+      "barcode": "824302386118",
+      "discogsUrl": "https://www.discogs.com/release/9484648-Zappa-Joes-Garage-Acts-1-2-3",
+      "specialEdition": "Remasterizado en 2016, triple LP de 180 gramos"
+    },
+    "subgenres": [
+      "Prog Rock",
+      "Jazz-Rock",
+      "Art Rock"
+    ]
+  },
+  {
+    "id": 340,
+    "artist": "Cardiacs",
+    "album": "On Land and in the Sea",
+    "price": 92000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1989,
+    "description": "Álbum de Cardiacs, de 1989, grabado en el estudio The Slaughterhouse, en Yorkshire, durante el verano y el otoño de 1988. Reedición remasterizada de 2025 de The Alphabet Business Concern en LP de vinilo azul, con libreto de 8 páginas con letras y código de descarga.",
+    "images": [
+      "/records/cardiacs-on-land-and-in-the-sea/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 0,
+    "editionDetails": {
+      "label": "The Alphabet Business Concern",
+      "country": "Reino Unido",
+      "editionYear": 2025,
+      "vinylColor": "Azul",
+      "barcode": "199350501722",
+      "discogsUrl": "https://www.discogs.com/release/34635511-Cardiacs-On-Land-And-In-The-Sea",
+      "specialEdition": "Reedición remasterizada en vinilo azul",
+      "extras": [
+        "Libreto de 8 páginas con letras y material extra",
+        "Código de descarga"
+      ]
+    },
+    "subgenres": [
+      "Prog Rock",
+      "Synth-pop",
+      "Avantgarde"
+    ]
+  },
+  {
+    "id": 341,
+    "artist": "Minutemen",
+    "album": "What Makes a Man Start Fires?",
+    "price": 80000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1983,
+    "description": "Álbum de Minutemen, de 1983, cuyas bases se grabaron en la madrugada del 3 de julio de 1982 en Music Lab, en Hollywood, y que mezcló Spot. Reedición de SST Records en LP, con prensado Rainbo.",
+    "images": [
+      "/records/minutemen-what-makes-a-man-start-fires/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 1,
+    "editionDetails": {
+      "label": "SST Records",
+      "country": "EE.UU.",
+      "barcode": "018861001418",
+      "discogsUrl": "https://www.discogs.com/release/3277148-Minutemen-What-Makes-A-Man-Start-Fires",
+      "specialEdition": "Reedición, prensado Rainbo"
+    },
+    "subgenres": [
+      "Punk"
+    ]
+  },
+  {
+    "id": 342,
+    "artist": "Geese",
+    "album": "3D Country",
+    "price": 76000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2023,
+    "description": "Segundo álbum de Geese, de 2023, con \"2122\", \"Domino\" y \"Cowboy Nudist\". Edición limitada de Partisan / Play It Again Sam en LP de vinilo transparente (Crystal Clear), con obi y sticker.",
+    "images": [
+      "/records/geese-3d-country/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 1,
+    "editionDetails": {
+      "label": "Partisan Records / Play It Again Sam",
+      "country": "EE.UU. y Europa",
+      "editionYear": 2023,
+      "vinylColor": "Transparente (Crystal Clear)",
+      "barcode": "5400863093112",
+      "discogsUrl": "https://www.discogs.com/release/27518394-Geese-3D-Country",
+      "specialEdition": "Edición limitada",
+      "extras": [
+        "Obi",
+        "Sticker promocional"
+      ]
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Country Rock",
+      "Alternative Rock"
+    ]
+  },
+  {
+    "id": 343,
+    "artist": "Sleep",
+    "album": "Dopesmoker",
+    "price": 85000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 2003,
+    "description": "Álbum de Sleep con un único tema de más de una hora, \"Dopesmoker\" (1:03:29), grabado a mediados de los noventa y editado en 2003. Reedición remasterizada de 2022 de Third Man Records en doble LP, con \"Hot Lava Man\", tapa gatefold tip-on, fundas interiores impresas y póster.",
+    "images": [
+      "/records/sleep-dopesmoker/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Third Man Records",
+      "country": "EE.UU.",
+      "editionYear": 2022,
+      "isGatefold": true,
+      "barcode": "810074422215",
+      "discogsUrl": "https://www.discogs.com/release/25416709-Sleep-Dopesmoker",
+      "specialEdition": "Reedición remasterizada, doble LP con tapa gatefold tip-on",
+      "extras": [
+        "Fundas interiores impresas",
+        "Póster"
+      ]
+    },
+    "subgenres": [
+      "Stoner Rock",
+      "Doom Metal"
+    ]
+  },
+  {
+    "id": 344,
+    "artist": "Sade",
+    "album": "The Best of Sade",
+    "price": 96000,
+    "condition": "Nuevo",
+    "genre": "Soul",
+    "year": 1994,
+    "description": "Recopilatorio de Sade, de 1994, con \"Smooth Operator\", \"Your Love Is King\", \"The Sweetest Taboo\" y \"No Ordinary Love\". Reedición de 2016 de Sony Music / Epic, de la serie Legacy Vinyl, en doble LP de 180 gramos con tapa gatefold.",
+    "images": [
+      "/records/sade-the-best-of-sade/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Sony Music / Epic",
+      "country": "Europa",
+      "editionYear": 2016,
+      "isGatefold": true,
+      "barcode": "888751805910",
+      "discogsUrl": "https://www.discogs.com/release/8131475-Sade-The-Best-Of-Sade",
+      "specialEdition": "Serie Legacy Vinyl, doble LP de 180 gramos"
+    },
+    "subgenres": [
+      "Smooth Jazz",
+      "Soul"
+    ]
+  },
+  {
+    "id": 345,
+    "artist": "Michael Jackson",
+    "album": "Invincible",
+    "price": 88000,
+    "condition": "Nuevo",
+    "genre": "Pop",
+    "year": 2001,
+    "description": "Décimo álbum de estudio de Michael Jackson, de 2001, con \"You Rock My World\", \"Butterflies\", \"Cry\" y \"Heaven Can Wait\". Edición del 25.º aniversario de 2026 de Epic / Legacy en doble LP de vinilo negro. Sellado de fábrica.",
+    "images": [
+      "/records/michael-jackson-invincible/1.jpg",
+      "/records/michael-jackson-invincible/2.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 1,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Epic / MJJ Music / Legacy",
+      "country": "Europa",
+      "editionYear": 2026,
+      "vinylColor": "Negro",
+      "barcode": "0199584636818",
+      "discogsUrl": "https://www.discogs.com/release/39010373-Michael-Jackson-Invincible",
+      "specialEdition": "Edición 25.º aniversario, doble LP"
+    },
+    "subgenres": [
+      "Contemporary R&B",
+      "Neo Soul",
+      "New Jack Swing"
+    ]
+  },
+  {
+    "id": 346,
+    "artist": "Pavement",
+    "album": "Slanted and Enchanted",
+    "price": 75000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1992,
+    "description": "Álbum debut de Pavement, de 1992, con \"Summer Babe (Winter Version)\", \"Trigger Cut\", \"Here\" y \"Zurich Is Stained\". Repress de 2010 de Matador en LP de 120 gramos.",
+    "images": [
+      "/records/pavement-slanted-and-enchanted/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 2,
+    "editionDetails": {
+      "label": "Matador",
+      "country": "EE.UU.",
+      "editionYear": 2010,
+      "barcode": "744861003809",
+      "discogsUrl": "https://www.discogs.com/release/2299966-Pavement-Slanted-And-Enchanted",
+      "specialEdition": "Repress de 2010, 120 gramos"
+    },
+    "subgenres": [
+      "Indie Rock",
+      "Lo-Fi"
+    ]
+  },
+  {
+    "id": 347,
+    "artist": "Mogwai",
+    "album": "Come On Die Young",
+    "price": 89000,
+    "condition": "Nuevo",
+    "genre": "Rock",
+    "year": 1999,
+    "description": "Segundo álbum de Mogwai, de 1999, grabado con Dave Fridmann en Tarbox Road Studios, con \"Cody\", \"Christmas Steps\", \"Punk Rock/Puff Daddy/ANTICHRIST\" y \"Ex-Cowboy\". Edición especial de 2026 de Chemikal Underground en doble LP de vinilo gris. Sellado de fábrica.",
+    "images": [
+      "/records/mogwai-come-on-die-young/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 0,
+    "discCount": 2,
+    "editionDetails": {
+      "label": "Chemikal Underground",
+      "country": "Reino Unido, Europa y EE.UU.",
+      "editionYear": 2026,
+      "vinylColor": "Gris",
+      "barcode": "5063176129017",
+      "discogsUrl": "https://www.discogs.com/release/38877624-Mogwai-Come-On-Die-Young",
+      "specialEdition": "Edición especial, doble LP"
+    },
+    "subgenres": [
+      "Post Rock"
+    ]
+  },
+  {
+    "id": 348,
+    "artist": "Björk",
+    "album": "Debut",
+    "price": 86000,
+    "condition": "Nuevo",
+    "genre": "Electrónica",
+    "year": 1993,
+    "description": "Álbum debut solista de Björk, de 1993, producido por Nellee Hooper, con \"Human Behaviour\", \"Crying\", \"Venus as a Boy\", \"Big Time Sensuality\" y \"Come to Me\". Reedición de 2023 de One Little Independent en LP, prensada en Alemania por Polydor. Sellado de fábrica.",
+    "images": [
+      "/records/bjork-debut/1.jpg"
+    ],
+    "featured": false,
+    "createdAt": "2026-12-20",
+    "stock": 1,
+    "editionDetails": {
+      "label": "One Little Independent Records",
+      "country": "Reino Unido, Europa y EE.UU.",
+      "editionYear": 2023,
+      "barcode": "5016958018818",
+      "specialEdition": "Reedición, prensada en Alemania por Polydor"
+    },
+    "subgenres": [
+      "Leftfield",
+      "House"
+    ]
   }
 ]
